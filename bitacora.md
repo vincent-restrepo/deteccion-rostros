@@ -139,3 +139,5 @@
 - 2026-11-28 (11:30): Capturas de Vincent con pixelado de bloque grande (≈37 px) salían como 11–12 zonas de «Tapado»: las reglas solo conocían 9 tamaños de bloque. Ahora aceptan cualquier tamaño de 20 a 64 px si hay ≥3 bloques alineados (E30): una caja «Pixelado» por cara. Sin cambio en validación ni en las demás capturas. App apagada.
 
 - 2026-11-28 (11:25): App encendida otra vez en localhost:8765 con el pixelado de bloques libres (E30, ya en main). Vincent la prueba con la cámara; sigue pendiente el tapado en óvalo (trozos y zonas de más, captura 110749).
+
+- 2026-11-28 (11:55): Presentación: añadidas las diapositivas «Por qué cinco datasets» y «Cómo tratamos los datos» (qué se juntó, filtró, excluyó y no se tocó); tabla de datasets con el papel de cada uno. Respuesta a «¿por qué 5?»: 2 para entrenar, 2 para probar y 1 para puntos; son cuatro fuentes porque wider-yolo es el WIDER_train oficial. Anotado en `borradores/presentacion-final.md`.
