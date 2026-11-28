@@ -137,3 +137,5 @@
 - 2026-11-28 (11:15): Vincent tiene más capturas donde el pixelado se detecta mal; las revisaremos una por una con el reconocedor actual (app encendida, nuevas capturas en `salidas_demo/`, solo local). Pendiente: que las mande.
 
 - 2026-11-28 (11:30): Capturas de Vincent con pixelado de bloque grande (≈37 px) salían como 11–12 zonas de «Tapado»: las reglas solo conocían 9 tamaños de bloque. Ahora aceptan cualquier tamaño de 20 a 64 px si hay ≥3 bloques alineados (E30): una caja «Pixelado» por cara. Sin cambio en validación ni en las demás capturas. App apagada.
+
+- 2026-11-28 (11:25): App encendida otra vez en localhost:8765 con el pixelado de bloques libres (E30, ya en main). Vincent la prueba con la cámara; sigue pendiente el tapado en óvalo (trozos y zonas de más, captura 110749).
