@@ -133,3 +133,5 @@
 - 2026-11-28 (11:05): Lista de lo que falta de parte de Vincent: probar la app con cámara y el modelo nuevo; tomar 4 fotos de cámara (una por tipo: la app fija pixelado en rectángulo y el resto en óvalo; corrige el «10 fotos» anterior); preguntar al profesor por dlib y la fecha límite; revisar la presentación y definir portada y características; reunión de equipo, issues y umbral de 96 px; sí a la regla 4 de AGENTS.md.
 
 - 2026-11-28 (11:10): App encendida en localhost:8765 con el código de main y el revisor v2 de 4 tipos; la página ya no ofrece colores. Vincent la prueba con la cámara; sigue pendiente que mande las capturas que fallen.
+
+- 2026-11-28 (11:15): Vincent tiene más capturas donde el pixelado se detecta mal; las revisaremos una por una con el reconocedor actual (app encendida, nuevas capturas en `salidas_demo/`, solo local). Pendiente: que las mande.
