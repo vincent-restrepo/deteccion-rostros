@@ -257,3 +257,17 @@ E1, E2, … con configuración y resultado. (Los resultados E1, E3, E5 y E6 del 
 - Cambio: en `reconocer()`, las reglas (pixelado y tapado) se aplican a la foto original y el bosque (difusión, ruido, colores) a la reducida; las cajas del bosque vuelven a las coordenadas originales y el combinado sigue igual (el bosque aporta si IoU < 0,3 con las reglas). Fotos de 1024 px o menos: sin cambio.
 - Resultado en la captura de las caras pixeladas: dos zonas «Pixelado», una por cara; más 2 falsas pequeñas de «Tapado» sobre un portátil (confianza 0,36 y 0,67). Las capturas con ruido de E26 no cambian (2 caras de ruido + 3 falsas pequeñas; 3 zonas en la segunda).
 - Límites: una captura por caso, elegidas después de ver los fallos; no es medición. Falta medir sobre capturas de cámara de varias escenas, con cada tipo de alteración.
+
+## E28 · 2026-11-28 · Revisión de «Reconocer transformación» con las capturas reales de la cámara (todas las formas)
+- Qué se hizo: se corrió `reconocer()` (con E26 y E27) sobre las 13 capturas de 1920×1080 de la cámara de Vincent en `salidas_demo/` (no se alteró ninguna) y se miraron una por una. No hay verdad de terreno anotada: es una revisión visual, no una medición. Además, en validación sintética (200 imágenes de `val` v2, sin el paso de unir), se midió el efecto de descartar zonas pequeñas.
+- Por tipo y forma, en cámara:
+  - Pixelado en rectángulo (090250, 101327, 101910): bien, una caja por cara. En 092334 aparecen trozos sueltos de «Tapado» y «Pixelado» alrededor de un pixelado de fondo.
+  - Difusión en óvalo (093151, 093158, 093200, 103038, 210225): localiza la cara en las 5, pero la caja es el rectángulo que rodea al óvalo y arrastra fondo; en 103038 junta dos óvalos en una sola caja.
+  - Ruido en óvalo (100856, 100859): bien (cada cara con su caja).
+  - Tapado en óvalo negro (101209): se reconoce el tipo pero la cara sale partida en 3–4 cajas que no cubren el óvalo (límite ya conocido, E22).
+  - **Reducción de colores: ninguna captura de cámara; no se pudo revisar.** Tampoco hay capturas de cámara de desenfoque, ruido o tapado en rectángulo: la matriz tipo × forma no está completa.
+- Falsas alarmas: en casi todas las capturas, 2–5 cajas pequeñas de «Difusión» o «Tapado» sobre luces del techo, la pared y los portátiles.
+- Medición en validación sintética (200 imágenes, 314 zonas reales, sin unir): 360 zonas marcadas, 181 aciertos, 179 falsas (precisión 0,50, recall 0,58). Por tipo, falsas/marcadas: tapado 73/115, colores 37/51, pixelado 31/75, desenfoque 34/46, ruido 4/73 (**ruido es el tipo fiable; tapado y colores son los que más falsean**).
+- Filtro de tamaño mínimo (lado menor ≥ fracción del ancho): ≥0,04: precisión 0,54, recall 0,56; ≥0,05: 0,63 y 0,48; ≥0,06: 0,62 y 0,44; ≥0,08: 0,70 y 0,25. Se pierde casi tanto recall como se gana precisión (la mitad de las zonas reales miden menos de 0,072 del ancho, y 17 de los aciertos de ruido son pequeños). **No se aplicó.**
+- Siguientes pasos que parecen valer la pena (no hechos): (1) para el tapado, componentes conectados de color plano + elipse ajustada, en lugar de bloques sueltos; (2) ajustar la caja al óvalo; (3) capturar con la cámara cada tipo × forma (10 fotos) y anotar la verdad de terreno para medir de verdad.
+- Límites: revisión a ojo, sobre capturas que ya se habían visto fallar (sesgo); cifras sintéticas en imágenes de 1024 px, no de cámara.

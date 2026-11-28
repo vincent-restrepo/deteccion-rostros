@@ -119,3 +119,5 @@
 - 2026-11-28 (10:35): Capturas reales de la cámara dieron 21 y 15 zonas (casi todas falsas de difusión). El reconocedor ahora reduce las fotos de más de 1280 px antes de analizar (`ANCHO_TRABAJO`, E26): 5 y 3 zonas, con las caras de ruido bien marcadas. Quedan falsas pequeñas sobre superficies lisas; el ancho se eligió con solo dos capturas.
 
 - 2026-11-28 (10:30): Con caras pixeladas la captura real salía en trocitos: el ancho de trabajo (E26) rompía la cuadrícula de bloques. Las reglas de pixelado y tapado vuelven a la resolución original y solo el bosque usa la reducida (E27): una zona por cara.
+
+- 2026-11-28 (10:40): Revisión de «Reconocer transformación» con las 13 capturas de cámara (E28): ruido y pixelado en rectángulo bien; difusión en óvalo localizada pero con caja grande y a veces juntando dos; tapado en óvalo partido en trozos; colores sin capturas de cámara; falsas pequeñas en casi todas. Filtro de tamaño probado en validación y descartado (pierde casi tanto recall como gana precisión). App apagada.
