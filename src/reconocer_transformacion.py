@@ -7,7 +7,7 @@ import os, sys, pickle
 os.environ["REVISOR_V2"] = "1"
 import cv2, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import revisor_combinado, revisor
+import revisor_combinado, revisor, analisis_pixeles
 
 NOMBRES = {"desenfoque": "Difusión (desenfoque)", "pixelado": "Pixelado", "tapado": "Tapado", "ruido": "Ruido", "colores": "Colores reducidos"}
 SIN_TILDE = {"desenfoque": "Difusion (desenfoque)", "pixelado": "Pixelado", "tapado": "Tapado", "ruido": "Ruido", "colores": "Colores reducidos"}   # OpenCV no dibuja tildes
@@ -43,10 +43,13 @@ def _modelo():
 
 def reconocer(img, umbral=0.95, juntar=True):
     """Devuelve (imagen con contornos rojos, lista de regiones {region, tipo, nombre, confianza})."""
+    # Las reglas de píxeles (pixelado, tapado) miden la cuadrícula de bloques: se aplican a la foto original, porque al reducir una cuadrícula de 16 px
+    # a otra escala los bloques dejan de caer en enteros y se parten en trozos (E27). El bosque se aplica a la foto reducida (E26).
     k = min(1.0, ANCHO_TRABAJO / img.shape[1]); trabajo = img if k == 1.0 else cv2.resize(img, (ANCHO_TRABAJO, max(1, round(img.shape[0] * k))), interpolation=cv2.INTER_AREA)
-    regiones = revisor_combinado.revisar(trabajo, _modelo(), umbral)
-    if k != 1.0:   # las cajas se devuelven en las coordenadas de la foto original
-        for r in regiones: r["region"] = [min(v / k, lim - 1) for v, lim in zip(r["region"], (img.shape[1], img.shape[0]) * 2)]
+    reglas = [r for r in analisis_pixeles.analizar(img) if r["tipo"] in ("pixelado", "tapado")]; regiones = list(reglas)
+    for b in revisor.revisar(trabajo, _modelo(), umbral):
+        if k != 1.0: b["region"] = [min(v / k, lim - 1) for v, lim in zip(b["region"], (img.shape[1], img.shape[0]) * 2)]   # a coordenadas de la foto original
+        if all(revisor_combinado.iou(b["region"], r["region"]) < 0.3 for r in reglas): regiones.append(b)
     if juntar: regiones = unir(regiones)
     for r in regiones: r["nombre"] = NOMBRES.get(r["tipo"], r["tipo"])
     out = img.copy(); grosor = max(2, round(max(img.shape[:2]) / 400)); esc = max(0.5, max(img.shape[:2]) / 1100)

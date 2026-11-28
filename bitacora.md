@@ -117,3 +117,5 @@
 - 2026-11-28 (10:20): Botón «Comprobar metadatos» en la segunda pantalla de la app (`src/comprobar_metadatos.py`, ruta `/metadatos`, E25): muestra que el JPG capturado no trae EXIF, comentarios, bytes extra ni palabras de tipo o caja. Probado con la captura real de la app y con tres archivos trucados (se marcan los tres).
 
 - 2026-11-28 (10:35): Capturas reales de la cámara dieron 21 y 15 zonas (casi todas falsas de difusión). El reconocedor ahora reduce las fotos de más de 1280 px antes de analizar (`ANCHO_TRABAJO`, E26): 5 y 3 zonas, con las caras de ruido bien marcadas. Quedan falsas pequeñas sobre superficies lisas; el ancho se eligió con solo dos capturas.
+
+- 2026-11-28 (10:30): Con caras pixeladas la captura real salía en trocitos: el ancho de trabajo (E26) rompía la cuadrícula de bloques. Las reglas de pixelado y tapado vuelven a la resolución original y solo el bosque usa la reducida (E27): una zona por cara.
