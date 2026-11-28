@@ -127,3 +127,5 @@
 - 2026-11-28 (11:10): Vincent pidió que la reducción de colores no aparezca en la app «ni en ninguna parte» (D18). Quitada de la app, las ediciones, el generador v2 (ahora 4 tipos), el revisor (tipos y rasgos de posterización), el reconocedor, los documentos y la presentación; datos y modelo de 5 tipos respaldados en `respaldo-5tipos/` (local). Reentrenando el revisor v2 con 4 tipos; faltan las cifras nuevas (E29). E21–E24 y D12 quedan como historia.
 
 - 2026-11-28 (10:40): Revisor v2 reentrenado con 4 tipos y medido (E29): combinado recall 0,65, precisión 0,60, tipo correcto 0,96 (otro conjunto de imágenes: no comparable con E21–E24). En cámara, ruido y pixelado siguen bien y el tapado en óvalo ya sale en 1 zona. Se sube todo al repo por PR (autorizado por Vincent).
+
+- 2026-11-28 (10:50): PR #46 unido a main: la reducción de colores queda retirada de todo el proyecto (D18, E29) y el revisor v2 reentrenado con 4 tipos. Decidido: E21–E24 y D12 se conservan como historia; el respaldo de 5 tipos queda solo en local (`respaldo-5tipos/`). La app está apagada.
