@@ -121,3 +121,5 @@
 - 2026-11-28 (10:30): Con caras pixeladas la captura real salía en trocitos: el ancho de trabajo (E26) rompía la cuadrícula de bloques. Las reglas de pixelado y tapado vuelven a la resolución original y solo el bosque usa la reducida (E27): una zona por cara.
 
 - 2026-11-28 (10:40): Revisión de «Reconocer transformación» con las 13 capturas de cámara (E28): ruido y pixelado en rectángulo bien; difusión en óvalo localizada pero con caja grande y a veces juntando dos; tapado en óvalo partido en trozos; colores sin capturas de cámara; falsas pequeñas en casi todas. Filtro de tamaño probado en validación y descartado (pierde casi tanto recall como gana precisión). App apagada.
+
+- 2026-11-28 (10:55): Vincent quitó del alcance la reducción de colores: ya no está en la app ni en el reconocedor (E29). El generador y el modelo conservan los 5 tipos para no mover cifras ya medidas.
