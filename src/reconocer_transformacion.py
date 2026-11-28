@@ -14,6 +14,7 @@ SIN_TILDE = {"desenfoque": "Difusion (desenfoque)", "pixelado": "Pixelado", "tap
 GRUPO = {"tapado": "plano", "colores": "plano"}   # un tapado en óvalo se ve como rectángulos planos sueltos; se unen con los de colores vecinos
 
 HUECO_PLANO = 24   # hueco máximo (px) para unir trozos de tapado/colores
+ANCHO_TRABAJO = 1280   # el revisor se entrenó con fotos de 1024 px de ancho; una foto más ancha (la cámara da 1920) se reduce antes de analizar (E26)
 
 def unir(regiones, hueco=24, hueco_plano=None):
     """Une cajas del mismo grupo (mismo tipo; tapado y colores juntos) que se tocan o están a ≤ hueco píxeles; la unión toma el tipo de la caja más grande."""
@@ -42,7 +43,10 @@ def _modelo():
 
 def reconocer(img, umbral=0.95, juntar=True):
     """Devuelve (imagen con contornos rojos, lista de regiones {region, tipo, nombre, confianza})."""
-    regiones = revisor_combinado.revisar(img, _modelo(), umbral)
+    k = min(1.0, ANCHO_TRABAJO / img.shape[1]); trabajo = img if k == 1.0 else cv2.resize(img, (ANCHO_TRABAJO, max(1, round(img.shape[0] * k))), interpolation=cv2.INTER_AREA)
+    regiones = revisor_combinado.revisar(trabajo, _modelo(), umbral)
+    if k != 1.0:   # las cajas se devuelven en las coordenadas de la foto original
+        for r in regiones: r["region"] = [min(v / k, lim - 1) for v, lim in zip(r["region"], (img.shape[1], img.shape[0]) * 2)]
     if juntar: regiones = unir(regiones)
     for r in regiones: r["nombre"] = NOMBRES.get(r["tipo"], r["tipo"])
     out = img.copy(); grosor = max(2, round(max(img.shape[:2]) / 400)); esc = max(0.5, max(img.shape[:2]) / 1100)
