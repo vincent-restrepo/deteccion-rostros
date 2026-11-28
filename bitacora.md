@@ -101,3 +101,17 @@
 - 2026-11-25 (20:35): Conteo de datos para Vincent: 5 datasets descargados (WIDER 12.880 imágenes, Open Images 16.733, FDDB 28.204, Facial Keypoints 7.049, mksaad 16.106 solo para comprobar); en uso para la cara principal 11.334 / 2.353 / 2.407 (train / val / test). La app se encendió y apagó dos veces (sin cambios de código; 18,7 cuadros/s con cámara, 106 ms de detección). Sin decisiones nuevas.
 - 2026-11-25 (21:40): Revisor conectado a la app (E24): tras la captura hay una flecha a una segunda pantalla con «Reconocer transformación», que marca con contorno rojo difusión, ruido, pixelado, tapado y colores reducidos. Requisito de Vincent cumplido y comprobado: el reconocedor solo recibe los píxeles de la foto (nada de modo, cajas ni parámetros de la edición). Se añadió unir cajas vecinas (precisión sintética 0,54 → 0,63). Probado por las rutas de la app con una foto de WIDER (5 modos); falta la prueba con cámara real, que hace Vincent.
 - 2026-11-25 (21:15): Vincent confirmó que «Reconocer transformación» está bien y pidió subirlo y apagar la app: ya estaba en main (#42), app apagada. Aclarado a Vincent que la función ya marca dónde (contorno rojo) y de qué tipo (rótulo); solo hay capturas de prueba mías en salidas_demo/, ninguna con su cámara. Pendiente: que Vincent pruebe con cámara real y mande las capturas con fallos.
+
+- 2026-11-28 (08:25): Vincent empezó la lista de puntos para la presentación final en `borradores/presentacion-final.md`. Punto 1: queríamos un proyecto con ciertas características (por definir), una de ellas no usar métodos preentrenados. Solo local, sin subir al repo.
+
+- 2026-11-28 (08:35): Presentación final, punto 2: cada método con su porqué y su evidencia (`borradores/presentacion-final.md`). Se anotó el choque de dlib preentrenado con el punto 1, por confirmar con el profesor. Solo local.
+
+- 2026-11-28 (09:55): Vincent decidió que lo del dlib preentrenado se dice abiertamente en la presentación (lo importante era no usar YOLO ni redes). Anotado en `borradores/presentacion-final.md`. Solo local.
+
+- 2026-11-28 (10:00): Presentación final, punto 3: estructura propuesta en 7 bloques con las fórmulas (tomadas de `src/ediciones.py`), el diagrama de proceso y el trabajo con los datasets. Solo local.
+
+- 2026-11-28 (10:10): Vincent decidió que la presentación parte del dataset. Reordenada la estructura en `borradores/presentacion-final.md`: datos → transformaciones y fórmulas → diagrama de proceso → resultados → demo. Solo local.
+
+- 2026-11-28 (10:30): Primer borrador de la presentación como artifact de diapositivas (8: portada, objetivo, datasets, división, reglas de uso, alteradas, fórmulas, diagrama de proceso). Enlace privado: https://claude.ai/artifact/KDe71jbDLMJggxSV51iNRB. Faltan resultados, demo y trabajo futuro.
+
+- 2026-11-28 (10:20): Botón «Comprobar metadatos» en la segunda pantalla de la app (`src/comprobar_metadatos.py`, ruta `/metadatos`, E25): muestra que el JPG capturado no trae EXIF, comentarios, bytes extra ni palabras de tipo o caja. Probado con la captura real de la app y con tres archivos trucados (se marcan los tres).

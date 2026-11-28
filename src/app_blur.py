@@ -12,6 +12,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from detector_caras import Detector, _nms
 from ediciones import editar
 import reconocer_transformacion as RT
+import comprobar_metadatos as CM
 
 # --- parámetros (privacidad: falso negativo peor que falso positivo, D2) ---
 VENTANA, MIN_VOTOS = 4, 1   # en DETECCIONES (≈2,5 por segundo): se esconde desde la primera vez que se ve (falso negativo peor, D2)
@@ -223,9 +224,11 @@ button:hover{border-color:var(--acc)}#err{color:#c0392b;margin-top:8px}
 <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px">
 <button id="atras" style="width:auto;margin:0;padding:10px 16px">← Volver a la cámara</button>
 <button id="rec" style="width:auto;margin:0;padding:10px 18px;background:#d93030;color:#fff;border-color:#d93030;font-weight:600">Reconocer transformación</button>
+<button id="meta" style="width:auto;margin:0;padding:10px 16px">Comprobar metadatos</button>
 <span id="estado2" style="color:var(--mut)"></span></div>
 <div class="video" style="aspect-ratio:auto;min-height:240px"><img id="foto" alt="Foto capturada" style="width:100%;height:auto;max-height:78vh;object-fit:contain"></div>
 <ul id="lista" style="margin:12px 0 0;padding-left:20px"></ul>
+<div id="panelmeta" style="display:none;margin-top:16px;padding:14px 18px;border:1px solid var(--mut);border-radius:10px"></div>
 </section>
 <script>
 const $=id=>document.getElementById(id);
@@ -236,6 +239,19 @@ $('como').classList.toggle('apagado',!on);$('modo').disabled=!on;const m=$('modo
 ['esconder'].forEach(i=>$(i).onchange=()=>{vista();envia()});vista();envia();['modo','color'].forEach(i=>$(i).onchange=()=>{vista();envia()});['bloque','fuerza','ruido','niveles'].forEach(i=>$(i).oninput=()=>{vista();envia()});
 $('cap').onclick=async()=>{const r=await (await fetch('/captura',{method:'POST'})).json();$('msg').textContent=' '+(r.ruta||r.error);$('sig').style.display=r.ruta?'block':'none'}
 $('sig').onclick=()=>{document.querySelector('main').style.display='none';$('p2').style.display='block';$('foto').src='/captura.jpg?'+Date.now();$('lista').innerHTML='';$('estado2').textContent='Esta es la foto que tomaste. Pulsa «Reconocer transformación».'}
+$('meta').onclick=async()=>{const p=$('panelmeta');p.style.display='block';p.textContent='Leyendo el archivo…';
+try{const r=await (await fetch('/metadatos',{method:'POST'})).json();p.textContent='';
+const t=(x,s)=>{const e=document.createElement(x);e.textContent=s;p.appendChild(e);return e};
+if(r.error){t('p',r.error);return}
+t('h3',r.limpio?'Metadatos limpios: el archivo no trae pistas':'Atención: el archivo trae datos extra').style.margin='0 0 8px';
+t('p','Esto es lo único que recibe el reconocedor: '+r.archivo+' · '+r.bytes+' bytes · '+r.ancho+'×'+r.alto+' px.');
+t('p','Huella SHA-256: '+r.sha256).style.wordBreak='break-all';
+t('p','EXIF o XMP: '+(r.exif?'sí':'no')+' · Comentario: '+(r.comentario?'sí':'no')+' · Bytes después del final de la imagen: '+r.bytes_sobrantes+' · Palabras de tipo o de caja halladas: '+(r.palabras_halladas.length?r.palabras_halladas.join(', '):'ninguna'));
+r.problemas.forEach(g=>t('p','⚠ '+g));
+t('p','Partes del archivo: '+r.marcadores.map(g=>g.marcador+' ('+g.bytes+' B)').join('; '));
+t('p','Palabras buscadas: '+r.palabras_buscadas.join(', ')+'.').style.color='var(--mut)';
+t('p','El reconocedor recibe solo los píxeles de este archivo. La app no le pasa el modo, las cajas ni los parámetros con que escondió la cara.').style.fontWeight='600'}
+catch(e){p.textContent='Error: '+e}}
 $('atras').onclick=()=>{$('p2').style.display='none';document.querySelector('main').style.display='grid'}
 $('rec').onclick=async()=>{$('rec').disabled=true;$('estado2').textContent='Analizando la foto…';$('lista').innerHTML='';
 try{const r=await (await fetch('/reconocer',{method:'POST'})).json();
@@ -306,6 +322,11 @@ class H(BaseHTTPRequestHandler):
             t0 = time.time(); out, rs = RT.reconocer(cv2.imread(ruta)); ok, jpg = cv2.imencode(".jpg", out, [cv2.IMWRITE_JPEG_QUALITY, 90])
             with LOCK: RECONOCIDA = jpg.tobytes()
             self._json({"n": len(rs), "segundos": round(time.time() - t0, 1), "regiones": [{"tipo": r["tipo"], "nombre": r["nombre"], "caja": [int(v) for v in r["region"]]} for r in rs]})
+        elif self.path == "/metadatos":
+            with LOCK: ruta = ULTIMA_CAPTURA
+            if not ruta or not os.path.exists(ruta): return self._json({"error": "Primero toma una captura."})
+            try: self._json(CM.inspeccionar(ruta))
+            except ValueError as e: self._json({"error": str(e)})
         else: self.send_error(404)
 
 
