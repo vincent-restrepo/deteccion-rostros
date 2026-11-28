@@ -42,7 +42,7 @@ Vincent pidió agregar ruido y tapado sólido y cambiar los botones de modo por 
 ## D11 · 2026-11-14 · La prohibición de YOLO y del deep learning queda explícita en la documentación
 Vincent pidió dejar dicho que no se puede usar YOLO, porque ahora trabaja más gente (y sus asistentes de IA) y el dataset `wider-face-for-yolo-training` puede confundir por el nombre. Se agregó un aviso destacado al inicio de `README.md` y de `AGENTS.md`, y una línea al principio de «Reglas del curso» en `brief.md`: no se usa YOLO ni ninguna red neuronal, aunque venga preentrenada; el nombre del dataset solo se refiere al formato de sus etiquetas. La regla viene del profesor (D14 del proyecto anterior). **Razón (Vincent):** si estamos en visión artificial no deberíamos saltarnos todo para ir a YOLO; hay que hacerlo con las técnicas clásicas, que es lo que el curso enseña y lo que se puede explicar y defender.
 
-## D12 · 2026-11-14 · Nuevo filtro: reducción de colores (slider de intensidad de 1 a 10, en óvalo)
+## D12 · 2026-11-14 · Nuevo filtro: reducción de colores (slider de intensidad de 1 a 10, en óvalo) — **RETIRADO el 2026-11-28, ver D18**
 Vincent propuso un filtro de reducción de colores con un slider de 1 a 10. Se implementó como posterizado: cada canal (B, G, R) se cuantiza a N valores igualmente espaciados, N = valor del slider (1–10). Con 1 todo queda del mismo gris (128); con 2, 8 colores posibles; con 10, 1.000 colores y la cara sigue a la vista. Va en óvalo, igual que desenfoque, tapado y ruido (el pixelado sigue en rectángulo). Es un filtro débil para privacidad salvo con 1–2 niveles; la app lo avisa. El revisor de la parte B todavía no lo reconoce (pendiente, igual que el ruido y los óvalos).
 
 **Cambio el mismo día (Vincent):** el slider va «al revés»: 10 es la mayor reducción (1 color por canal: todo del mismo gris) y 1 la menor (10 colores por canal), como los demás sliders (más a la derecha, más escondido). La app envía `niveles = 11 − intensidad`; `ediciones.py` sigue usando `niveles` (1–10 colores por canal).
@@ -72,3 +72,6 @@ Vincent pidió cerrar hoy los dos datasets con los que se trabaja el resto del p
 ## D17 · 2026-11-19 · Landmarks: dataset y división
 - Facial Keypoints desde el espejo `drgilermo/face-images-with-marked-landmark-points` (Vincent dio permiso de descarga el 2026-11-19; licencia «desconocida», uso académico). División propia 70/15/15 por grupos con dHash ≤ 1 bit (no 6: encadena caras parecidas). Se reserva un `test` etiquetado propio porque el de la competencia no trae etiquetas. Piso: NME 0,148 (E23).
 - Por qué: la división sin fuga y el piso medido primero son la base de la comparación justa de M2–M6.
+
+## D18 · 2026-11-28 · Se retira la reducción de colores
+Vincent decidió que la reducción de colores no forma parte del proyecto («no debería aparecer en la app ni en ninguna parte»). Se quitó de la app, de las ediciones, del generador de alteradas (v2 pasa a 4 tipos), del revisor (tipos y rasgos de posterización) y del reconocedor, y se reentrenó el revisor v2 con 4 tipos (E29). D12 y los experimentos E21–E24 quedan como historia de lo que se hizo, marcados como previos. Aprobó: Vincent.

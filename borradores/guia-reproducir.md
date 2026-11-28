@@ -49,7 +49,7 @@ Para cargar los datos en tu código: cara principal → `from conjunto_principal
 ## 3. Regenerar lo derivado (en este orden)
 
 ```bash
-# Imágenes alteradas de la parte B (revisor). v1 = 3 tipos; v2 = 5 tipos + óvalos
+# Imágenes alteradas de la parte B (revisor). v1 = 3 tipos; v2 = 4 tipos + óvalos
 .venv/bin/python src/generar_alteraciones.py train 3000 1 && .venv/bin/python src/generar_alteraciones.py val 600 2 && .venv/bin/python src/generar_alteraciones.py test 600 3
 .venv/bin/python src/generar_alteraciones.py train 3000 1 v2 && .venv/bin/python src/generar_alteraciones.py val 600 2 v2    # (test v2 aún sin generar)
 
@@ -78,7 +78,8 @@ Si te salen muy distintas, algo está distinto en tu entorno. El error estadíst
 | Cara principal, versión rápida (umbral 0,1), WIDER / Open Images | recall 0,784 / 0,788; 0,3 falsos por imagen; 0,34 s | E15–E20 |
 | Cara principal, versión completa (umbral 0,2) | 0,806 / 0,795; 1,9 s | E18 |
 | Revisor por reglas de píxeles (3 tipos, v1) | recall 0,59; precisión 0,69 | E10b |
-| Revisor entrenado v2 (5 tipos, umbral 0,95; imágenes 150–300) | recall 0,51; precisión 0,59; tipo correcto 0,95 | E21 |
+| Revisor combinado v2 (4 tipos, umbral 0,95; imágenes 150–300, sin unir) | recall 0,65; precisión 0,60; tipo correcto 0,96 | E29 |
+| Revisor entrenado v2 con 5 tipos (versión anterior, ya retirada) | recall 0,51; precisión 0,59; tipo correcto 0,95 | E21 |
 | Revisor combinado (reglas + bosque) | recall 0,57; precisión 0,54 | E22 |
 | **Piso de landmarks** (forma media, 4 puntos básicos) | **NME 0,148**; RMSE 3,91 px (cara de 96×96; distancia entre ojos ≈ 36 px) | E23 |
 

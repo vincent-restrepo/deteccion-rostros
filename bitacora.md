@@ -117,3 +117,13 @@
 - 2026-11-28 (10:20): Botón «Comprobar metadatos» en la segunda pantalla de la app (`src/comprobar_metadatos.py`, ruta `/metadatos`, E25): muestra que el JPG capturado no trae EXIF, comentarios, bytes extra ni palabras de tipo o caja. Probado con la captura real de la app y con tres archivos trucados (se marcan los tres).
 
 - 2026-11-28 (10:35): Capturas reales de la cámara dieron 21 y 15 zonas (casi todas falsas de difusión). El reconocedor ahora reduce las fotos de más de 1280 px antes de analizar (`ANCHO_TRABAJO`, E26): 5 y 3 zonas, con las caras de ruido bien marcadas. Quedan falsas pequeñas sobre superficies lisas; el ancho se eligió con solo dos capturas.
+
+- 2026-11-28 (10:30): Con caras pixeladas la captura real salía en trocitos: el ancho de trabajo (E26) rompía la cuadrícula de bloques. Las reglas de pixelado y tapado vuelven a la resolución original y solo el bosque usa la reducida (E27): una zona por cara.
+
+- 2026-11-28 (10:40): Revisión de «Reconocer transformación» con las 13 capturas de cámara (E28): ruido y pixelado en rectángulo bien; difusión en óvalo localizada pero con caja grande y a veces juntando dos; tapado en óvalo partido en trozos; colores sin capturas de cámara; falsas pequeñas en casi todas. Filtro de tamaño probado en validación y descartado (pierde casi tanto recall como gana precisión). App apagada.
+
+- 2026-11-28 (10:55): Vincent quitó del alcance la reducción de colores: ya no está en la app ni en el reconocedor (E29). El generador y el modelo conservan los 5 tipos para no mover cifras ya medidas.
+
+- 2026-11-28 (11:10): Vincent pidió que la reducción de colores no aparezca en la app «ni en ninguna parte» (D18). Quitada de la app, las ediciones, el generador v2 (ahora 4 tipos), el revisor (tipos y rasgos de posterización), el reconocedor, los documentos y la presentación; datos y modelo de 5 tipos respaldados en `respaldo-5tipos/` (local). Reentrenando el revisor v2 con 4 tipos; faltan las cifras nuevas (E29). E21–E24 y D12 quedan como historia.
+
+- 2026-11-28 (10:40): Revisor v2 reentrenado con 4 tipos y medido (E29): combinado recall 0,65, precisión 0,60, tipo correcto 0,96 (otro conjunto de imágenes: no comparable con E21–E24). En cámara, ruido y pixelado siguen bien y el tapado en óvalo ya sale en 1 zona. Se sube todo al repo por PR (autorizado por Vincent).

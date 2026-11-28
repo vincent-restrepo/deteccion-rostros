@@ -8,7 +8,7 @@ from multiprocessing import Pool
 
 V = 32; PASO = 16
 BLOQUES = (4, 6, 8, 12, 16, 24, 32, 48, 64)
-TIPOS = ("desenfoque", "pixelado", "tapado", "ruido", "colores")   # los 3 primeros son los de la v1
+TIPOS = ("desenfoque", "pixelado", "tapado", "ruido")   # los 3 primeros son los de la v1
 V2 = os.environ.get("REVISOR_V2") == "1"   # datos y modelo de la versión 2 (5 tipos, óvalos)
 MODELO = "modelos/revisor_v2.pkl" if V2 else "modelos/revisor.pkl"
 CARPETA = "datos/alteradas_v2" if V2 else "datos/alteradas"
@@ -36,12 +36,9 @@ def rasgos_imagen(img):
     mapas = [np.log1p(caja(lap * lap)), np.log1p(caja(dx + dy)), caja(plano), np.log1p(np.sqrt(v))]
     razones = [_razon_bloque(dx, dy, b, caja) for b in BLOQUES]
     mapas += razones; mapas.append(np.min(razones, axis=0))
-    if V2:   # ruido (residuo frente a la mediana 3×3) y posterización (distancia a la rejilla de n niveles por canal, mejor n entre 2 y 6)
+    if V2:   # ruido (residuo frente a la mediana 3×3) y |dx − dy|
         res = np.abs(g - cv2.medianBlur(g.astype(np.uint8), 3).astype(np.float32)); mapas.append(np.log1p(caja(res)))
-        c = img.astype(np.float32); post = []
-        for n in range(2, 7):
-            paso = 255.0 / (n - 1); post.append(caja(np.abs(c - np.round(c / paso) * paso).mean(axis=2)))
-        mapas.append(np.min(post, axis=0)); mapas.append(np.log1p(caja(np.abs(dx - dy))))
+        mapas.append(np.log1p(caja(np.abs(dx - dy))))
     ys = np.arange(V // 2, H - V // 2 + 1, PASO); xs = np.arange(V // 2, W - V // 2 + 1, PASO)
     if len(ys) == 0 or len(xs) == 0: return None, xs, ys
     F = np.stack([mp[np.ix_(ys, xs)] for mp in mapas], axis=-1)
@@ -69,9 +66,8 @@ def rasgos_region(img, caja):
         f0 = _rasgos_region(img, caja); h_, w_ = r.shape[:2]; cy0, cx0 = int(h_ * 0.15), int(w_ * 0.15); c = r[cy0:h_ - cy0, cx0:w_ - cx0]
         if c.shape[0] < 4 or c.shape[1] < 4: c = r
         g = cv2.cvtColor(c, cv2.COLOR_BGR2GRAY); res = np.abs(g.astype(np.float32) - cv2.medianBlur(g, 3).astype(np.float32)); cf = c.astype(np.float32)
-        post = min(np.abs(cf - np.round(cf / (255.0 / (n - 1))) * (255.0 / (n - 1))).mean() for n in range(2, 7))
         lapc = cv2.Laplacian(g.astype(np.float32), cv2.CV_32F, ksize=1)
-        return None if f0 is None else np.concatenate([f0, np.array([np.log1p(res.mean()), post, np.log1p(lapc.var()), np.log(len({tuple(p) for p in (c.reshape(-1, 3) // 8)}) + 1), float(g.std()), len(np.unique(g)) / 256.0], np.float32)])
+        return None if f0 is None else np.concatenate([f0, np.array([np.log1p(res.mean()), np.log1p(lapc.var()), np.log(len({tuple(p) for p in (c.reshape(-1, 3) // 8)}) + 1), float(g.std()), len(np.unique(g)) / 256.0], np.float32)])
     return _rasgos_region(img, caja)
 
 def _rasgos_region(img, caja):
@@ -179,7 +175,7 @@ if __name__ == "__main__":
     if c == "entrenar": entrenar(int(sys.argv[2]) if len(sys.argv) > 2 else 3000)
     elif c == "evaluar": evaluar(sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 600)
     elif c == "ver":
-        mod = pickle.load(open(MODELO, "rb")); img = cv2.imread(sys.argv[2]); col = {"desenfoque": (0, 200, 255), "pixelado": (0, 255, 0), "tapado": (255, 0, 255), "ruido": (255, 128, 0), "colores": (0, 0, 255)}
+        mod = pickle.load(open(MODELO, "rb")); img = cv2.imread(sys.argv[2]); col = {"desenfoque": (0, 200, 255), "pixelado": (0, 255, 0), "tapado": (255, 0, 255), "ruido": (255, 128, 0)}
         for r in revisar(img, mod):
             a, b, c2, d = r["region"]; cv2.rectangle(img, (a, b), (c2, d), col[r["tipo"]], 3); cv2.putText(img, r["tipo"], (a, max(18, b - 6)), 0, 0.8, col[r["tipo"]], 2); print(r)
         cv2.imwrite("salidas_demo/revision.jpg", img)

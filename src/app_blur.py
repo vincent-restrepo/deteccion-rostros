@@ -26,7 +26,7 @@ ANCHO_FUSION = 640          # ancho de trabajo del detector combinado: a 640 px 
 FRONTAL_FUSION = None       # función de detección frontal del detector combinado, o None para usar Haar (se decide al arrancar)
 INTERVALO = 0.4             # segundos mínimos entre detecciones (≈ 2,5 por segundo): cada una cuesta ≈ 0,3 s de procesador (E8)
 
-ESTADO = {"esconder": True, "modo": "desenfoque", "bloque": 16, "fuerza": 1.0, "color": "negro", "ruido": 80, "niveles": 3,
+ESTADO = {"esconder": True, "modo": "desenfoque", "bloque": 16, "fuerza": 1.0, "color": "negro", "ruido": 80,
           "n_caras": 0, "fps": 0.0, "det_ms": 0, "fuente": "", "error": ""}
 LOCK = threading.Lock()
 ULTIMO_JPG = None
@@ -88,10 +88,10 @@ def unir(cajas, umbral=0.3):
     return [tuple(c) for c in cajas]
 
 
-def aplicar(img, cajas, modo, bloque=16, fuerza=1.0, color="negro", ruido=80, niveles=3):
+def aplicar(img, cajas, modo, bloque=16, fuerza=1.0, color="negro", ruido=80):
     forma = "rect" if modo == "pixelado" else "ovalo"   # D7/D10: desenfoque, tapado y ruido van en óvalo; el pixelado, en rectángulo (sus bloques son cuadros)
     for caja in unir(cajas):
-        editar(img, caja, modo, MARGEN, bloque, fuerza, color, forma, ruido, niveles)
+        editar(img, caja, modo, MARGEN, bloque, fuerza, color, forma, ruido)
 
 
 def hilo_deteccion():
@@ -162,7 +162,7 @@ def bucle(fuente):
         else: vivas = mover(prev, cur, vivas, pq)           # si no, las cajas siguen a la cara
         prev = cur; cajas = vivas
         salida = frame.copy()
-        if e["esconder"]: aplicar(salida, cajas, e["modo"], e["bloque"], e["fuerza"], e["color"], e["ruido"], e["niveles"])
+        if e["esconder"]: aplicar(salida, cajas, e["modo"], e["bloque"], e["fuerza"], e["color"], e["ruido"])
         ok, jpg = cv2.imencode(".jpg", salida, [cv2.IMWRITE_JPEG_QUALITY, 80])
         n += 1
         with LOCK:
@@ -203,7 +203,7 @@ button:hover{border-color:var(--acc)}#err{color:#c0392b;margin-top:8px}
 <div id="como">
 <h2>Cómo esconder</h2>
 <select id="modo" style="width:100%;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;margin-bottom:6px">
-<option value="desenfoque">Desenfoque (óvalo)</option><option value="pixelado">Pixelado (rectángulo)</option><option value="tapado">Tapado sólido (óvalo)</option><option value="ruido">Ruido (óvalo)</option><option value="colores">Reducción de colores (óvalo)</option></select>
+<option value="desenfoque">Desenfoque (óvalo)</option><option value="pixelado">Pixelado (rectángulo)</option><option value="tapado">Tapado sólido (óvalo)</option><option value="ruido">Ruido (óvalo)</option></select>
 <div id="tam"><label style="display:block"><small>Tamaño del bloque: <b id="bv">16</b> × <b id="bv2">16</b> píxeles de la imagen. Cada bloque se pinta con su color promedio.</small>
 <input type="range" id="bloque" min="4" max="64" step="1" value="16" style="width:100%"></label></div>
 <div id="fz"><label style="display:block"><small>Intensidad del desenfoque: <b id="fv">1.0</b> (kernel gaussiano relativo al tamaño de la cara)</small>
@@ -212,8 +212,6 @@ button:hover{border-color:var(--acc)}#err{color:#c0392b;margin-top:8px}
 <select id="color" style="width:100%;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit"><option value="negro">Negro</option><option value="blanco">Blanco</option><option value="promedio">Color promedio de la cara</option></select></label></div>
 <div id="rz"><label style="display:block"><small>Intensidad del ruido: <b id="rv">80</b> %. Al 100 % es ruido puro (no queda nada de la cara); con poco ruido la cara se puede recuperar.</small>
 <input type="range" id="ruido" min="10" max="100" step="5" value="80" style="width:100%"></label></div>
-<div id="cl"><label style="display:block"><small>Intensidad: <b id="nv">8</b> de 10 (<b id="nc">3</b> colores por canal). Con 10 todo queda del mismo gris; con 1 casi no cambia y la cara sigue a la vista.</small>
-<input type="range" id="niveles" min="1" max="10" step="1" value="8" style="width:100%"></label></div>
 <h2>Detectado ahora</h2>
 <div><span class="num" id="n">0</span> <span>caras</span> · <small id="fps"></small></div>
 <button id="cap">Guardar captura</button><small id="msg"></small>
@@ -233,10 +231,10 @@ button:hover{border-color:var(--acc)}#err{color:#c0392b;margin-top:8px}
 <script>
 const $=id=>document.getElementById(id);
 async function envia(){await fetch('/estado',{method:'POST',body:JSON.stringify({esconder:$('esconder').checked,
-modo:$('modo').value,bloque:+$('bloque').value,fuerza:+$('fuerza').value,color:$('color').value,ruido:+$('ruido').value,niveles:11-(+$('niveles').value)})})}
+modo:$('modo').value,bloque:+$('bloque').value,fuerza:+$('fuerza').value,color:$('color').value,ruido:+$('ruido').value})})}
 function vista(){const on=$('esconder').checked;$('txtesc').textContent=on?'Sí, esconder':'No, mostrar todo';
-$('como').classList.toggle('apagado',!on);$('modo').disabled=!on;const m=$('modo').value;$('tam').classList.toggle('apagado',m!=='pixelado');$('fz').classList.toggle('apagado',m!=='desenfoque');$('tp').classList.toggle('apagado',m!=='tapado');$('rz').classList.toggle('apagado',m!=='ruido');$('cl').classList.toggle('apagado',m!=='colores');$('nv').textContent=$('niveles').value;$('nc').textContent=11-(+$('niveles').value);$('rv').textContent=$('ruido').value;$('bv').textContent=$('bv2').textContent=$('bloque').value;$('fv').textContent=(+$('fuerza').value).toFixed(1)}
-['esconder'].forEach(i=>$(i).onchange=()=>{vista();envia()});vista();envia();['modo','color'].forEach(i=>$(i).onchange=()=>{vista();envia()});['bloque','fuerza','ruido','niveles'].forEach(i=>$(i).oninput=()=>{vista();envia()});
+$('como').classList.toggle('apagado',!on);$('modo').disabled=!on;const m=$('modo').value;$('tam').classList.toggle('apagado',m!=='pixelado');$('fz').classList.toggle('apagado',m!=='desenfoque');$('tp').classList.toggle('apagado',m!=='tapado');$('rz').classList.toggle('apagado',m!=='ruido');$('rv').textContent=$('ruido').value;$('bv').textContent=$('bv2').textContent=$('bloque').value;$('fv').textContent=(+$('fuerza').value).toFixed(1)}
+['esconder'].forEach(i=>$(i).onchange=()=>{vista();envia()});vista();envia();['modo','color'].forEach(i=>$(i).onchange=()=>{vista();envia()});['bloque','fuerza','ruido'].forEach(i=>$(i).oninput=()=>{vista();envia()});
 $('cap').onclick=async()=>{const r=await (await fetch('/captura',{method:'POST'})).json();$('msg').textContent=' '+(r.ruta||r.error);$('sig').style.display=r.ruta?'block':'none'}
 $('sig').onclick=()=>{document.querySelector('main').style.display='none';$('p2').style.display='block';$('foto').src='/captura.jpg?'+Date.now();$('lista').innerHTML='';$('estado2').textContent='Esta es la foto que tomaste. Pulsa «Reconocer transformación».'}
 $('meta').onclick=async()=>{const p=$('panelmeta');p.style.display='block';p.textContent='Leyendo el archivo…';
@@ -303,8 +301,7 @@ class H(BaseHTTPRequestHandler):
                     if k in d: ESTADO[k] = bool(d[k])
                 if isinstance(d.get("bloque"), int) and 4 <= d["bloque"] <= 64: ESTADO["bloque"] = d["bloque"]
                 if isinstance(d.get("fuerza"), (int, float)) and 0.2 <= d["fuerza"] <= 3.0: ESTADO["fuerza"] = float(d["fuerza"])
-                if d.get("modo") in ("desenfoque", "pixelado", "tapado", "ruido", "colores"): ESTADO["modo"] = d["modo"]
-                if isinstance(d.get("niveles"), int) and 1 <= d["niveles"] <= 10: ESTADO["niveles"] = d["niveles"]
+                if d.get("modo") in ("desenfoque", "pixelado", "tapado", "ruido"): ESTADO["modo"] = d["modo"]
                 if d.get("color") in ("negro", "blanco", "promedio"): ESTADO["color"] = d["color"]
                 if isinstance(d.get("ruido"), (int, float)) and 10 <= d["ruido"] <= 100: ESTADO["ruido"] = float(d["ruido"])
             self._json({"ok": True})
