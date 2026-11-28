@@ -11,13 +11,13 @@ import revisor_combinado, revisor, analisis_pixeles
 
 NOMBRES = {"desenfoque": "Difusión (desenfoque)", "pixelado": "Pixelado", "tapado": "Tapado", "ruido": "Ruido"}
 SIN_TILDE = {"desenfoque": "Difusion (desenfoque)", "pixelado": "Pixelado", "tapado": "Tapado", "ruido": "Ruido"}   # OpenCV no dibuja tildes
-GRUPO = {}   # (antes tapado y colores se unían; ya no se reconoce «colores»: Vincent lo quitó del alcance, E29)
+GRUPO = {"tapado": "plano"}   # un tapado en óvalo se ve como rectángulos planos sueltos; se unen entre sí
 
-HUECO_PLANO = 24   # hueco máximo (px) para unir trozos de tapado/colores
+HUECO_PLANO = 24   # hueco máximo (px) para unir trozos de tapado
 ANCHO_TRABAJO = 1280   # el revisor se entrenó con fotos de 1024 px de ancho; una foto más ancha (la cámara da 1920) se reduce antes de analizar (E26)
 
 def unir(regiones, hueco=24, hueco_plano=None):
-    """Une cajas del mismo grupo (mismo tipo; tapado y colores juntos) que se tocan o están a ≤ hueco píxeles; la unión toma el tipo de la caja más grande."""
+    """Une cajas del mismo grupo (mismo tipo) que se tocan o están a ≤ hueco píxeles; la unión toma el tipo de la caja más grande."""
     rs = [dict(r) for r in regiones]; cambio = True
     while cambio:
         cambio = False
@@ -48,7 +48,6 @@ def reconocer(img, umbral=0.95, juntar=True):
     k = min(1.0, ANCHO_TRABAJO / img.shape[1]); trabajo = img if k == 1.0 else cv2.resize(img, (ANCHO_TRABAJO, max(1, round(img.shape[0] * k))), interpolation=cv2.INTER_AREA)
     reglas = [r for r in analisis_pixeles.analizar(img) if r["tipo"] in ("pixelado", "tapado")]; regiones = list(reglas)
     for b in revisor.revisar(trabajo, _modelo(), umbral):
-        if b["tipo"] == "colores": continue   # fuera del alcance (E29); el bosque todavía lo conoce porque se entrenó con 5 tipos
         if k != 1.0: b["region"] = [min(v / k, lim - 1) for v, lim in zip(b["region"], (img.shape[1], img.shape[0]) * 2)]   # a coordenadas de la foto original
         if all(revisor_combinado.iou(b["region"], r["region"]) < 0.3 for r in reglas): regiones.append(b)
     if juntar: regiones = unir(regiones)

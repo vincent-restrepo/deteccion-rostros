@@ -4,7 +4,7 @@ Datos de la parte B (revisor). Crea imágenes de WIDER con caras alteradas y gua
 
 | Campo | Valor |
 |---|---|
-| Comando | `python src/generar_alteraciones.py <train\|val\|test> <N> [semilla] [v2]` (v2: 5 tipos y óvalos, salida en `datos/alteradas_v2/`; ver E21) |
+| Comando | `python src/generar_alteraciones.py <train\|val\|test> <N> [semilla] [v2]` (v2: 4 tipos y óvalos, salida en `datos/alteradas_v2/`; ver E21) |
 | Entrada | `entradas/wider-yolo` (imágenes y etiquetas) y `datos/division_wider.csv` (la división sin fuga; solo toma imágenes de la división pedida) |
 | Salida | `datos/alteradas/<división>/imgs/*.jpg` y `etiquetas.jsonl` (una línea por imagen). Fuera de git |
 | Generadas | `train` 3.000 (semilla 1), `val` 600 (semilla 2), `test` 600 (semilla 3; no se toca hasta la evaluación final) = 4.200 |
@@ -24,7 +24,7 @@ Por línea: `archivo`, `origen`, `ancho`, `alto`, `jpeg_q`, `regiones` (lista de
 
 ## Límites conocidos (lo que NO genera todavía)
 - **Todas las regiones son rectángulos.** La app edita desenfoque, tapado y ruido en óvalo (D7, D10): el revisor no se mide con óvalos (pendiente).
-- **No produce ruido ni reducción de colores** (D9, D12) ni mosaico (propuesta del equipo): el revisor no se mide con ellos (pendiente).
+- **La v1 no produce ruido** (D9; la v2 sí) ni mosaico (propuesta del equipo): el revisor no se mide con ellos (pendiente).
 - Las caras vienen de WIDER, con pocos rostros grandes y de frente: sirven menos para el enfoque de cara principal (D13), donde las caras son mayores.
 - No hay ediciones superpuestas ni recompresión doble.
 - Las cifras del revisor sobre estas imágenes (E9, E10, E10b) están en `experimentos.md`.

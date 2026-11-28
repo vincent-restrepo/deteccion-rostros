@@ -26,7 +26,7 @@ ANCHO_FUSION = 640          # ancho de trabajo del detector combinado: a 640 px 
 FRONTAL_FUSION = None       # función de detección frontal del detector combinado, o None para usar Haar (se decide al arrancar)
 INTERVALO = 0.4             # segundos mínimos entre detecciones (≈ 2,5 por segundo): cada una cuesta ≈ 0,3 s de procesador (E8)
 
-ESTADO = {"esconder": True, "modo": "desenfoque", "bloque": 16, "fuerza": 1.0, "color": "negro", "ruido": 80, "niveles": 3,
+ESTADO = {"esconder": True, "modo": "desenfoque", "bloque": 16, "fuerza": 1.0, "color": "negro", "ruido": 80,
           "n_caras": 0, "fps": 0.0, "det_ms": 0, "fuente": "", "error": ""}
 LOCK = threading.Lock()
 ULTIMO_JPG = None
@@ -88,10 +88,10 @@ def unir(cajas, umbral=0.3):
     return [tuple(c) for c in cajas]
 
 
-def aplicar(img, cajas, modo, bloque=16, fuerza=1.0, color="negro", ruido=80, niveles=3):
+def aplicar(img, cajas, modo, bloque=16, fuerza=1.0, color="negro", ruido=80):
     forma = "rect" if modo == "pixelado" else "ovalo"   # D7/D10: desenfoque, tapado y ruido van en óvalo; el pixelado, en rectángulo (sus bloques son cuadros)
     for caja in unir(cajas):
-        editar(img, caja, modo, MARGEN, bloque, fuerza, color, forma, ruido, niveles)
+        editar(img, caja, modo, MARGEN, bloque, fuerza, color, forma, ruido)
 
 
 def hilo_deteccion():
@@ -302,7 +302,6 @@ class H(BaseHTTPRequestHandler):
                 if isinstance(d.get("bloque"), int) and 4 <= d["bloque"] <= 64: ESTADO["bloque"] = d["bloque"]
                 if isinstance(d.get("fuerza"), (int, float)) and 0.2 <= d["fuerza"] <= 3.0: ESTADO["fuerza"] = float(d["fuerza"])
                 if d.get("modo") in ("desenfoque", "pixelado", "tapado", "ruido"): ESTADO["modo"] = d["modo"]
-                if isinstance(d.get("niveles"), int) and 1 <= d["niveles"] <= 10: ESTADO["niveles"] = d["niveles"]
                 if d.get("color") in ("negro", "blanco", "promedio"): ESTADO["color"] = d["color"]
                 if isinstance(d.get("ruido"), (int, float)) and 10 <= d["ruido"] <= 100: ESTADO["ruido"] = float(d["ruido"])
             self._json({"ok": True})

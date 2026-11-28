@@ -4,7 +4,7 @@ Proyecto final de Visión por Computador (Universidad Nacional). Solo visión cl
 
 Dos partes:
 
-- **A · App que esconde caras.** Abre la cámara, un video o una foto, detecta la **cara principal** (1 a 3 caras; ver D13: las del fondo no son el objetivo) y las esconde con desenfoque, pixelado, tapado sólido, ruido o reducción de colores, con un slider de intensidad por filtro. Corre en tu computador y solo escucha en `127.0.0.1`: el video nunca sale de tu máquina.
+- **A · App que esconde caras.** Abre la cámara, un video o una foto, detecta la **cara principal** (1 a 3 caras; ver D13: las del fondo no son el objetivo) y las esconde con desenfoque, pixelado, tapado sólido o ruido, con un slider de intensidad por filtro. Corre en tu computador y solo escucha en `127.0.0.1`: el video nunca sale de tu máquina.
 - **B · Revisor de imágenes alteradas.** Dada una imagen guardada, dice **dónde** se alteró una cara y **de qué tipo** (desenfoque, pixelado, tapado), analizando los píxeles.
 
 Antes de tocar nada, lee `brief.md` (objetivo y reglas) y `borradores/decisiones.md` (qué se decidió y por qué). **Si trabajas con un asistente de IA (Claude Code, Codex, Cursor…), él lee `AGENTS.md`**: ahí están las reglas, los datasets que hay que descargar y el protocolo para entrenar y evaluar.
@@ -45,7 +45,7 @@ Por defecto la app usa el **detector combinado** de la cara principal (E15) si e
 
 **Reconocer transformación (parte B en la app):** tras «Guardar captura» aparece el botón «Siguiente: reconocer transformación →». Abre una segunda pantalla con la foto capturada; «Reconocer transformación» la analiza y dibuja un contorno rojo, con rótulo, donde detecta difusión (desenfoque), ruido, pixelado, tapado o colores reducidos. El reconocedor recibe **solo los píxeles de la foto** (no el modo, ni los parámetros, ni las cajas de la edición): `src/reconocer_transformacion.py`. Necesita `modelos/revisor_v2.pkl` (ver `borradores/guia-reproducir.md`); sin él, la app avisa. Sus límites están en E24. El botón «Comprobar metadatos» muestra lo que lleva el archivo (EXIF, comentarios, bytes extra, palabras de tipo o de caja) para demostrar que no hay pistas: `src/comprobar_metadatos.py`, E25.
 
-Abre <http://localhost:8765>. A la derecha eliges el filtro en un menú (desenfoque, pixelado, tapado sólido, ruido; la reducción de colores se quitó, E29) y mueves su slider. «Guardar captura» deja la imagen en `salidas_demo/` (esa carpeta **no** se sube a git). En macOS, la primera vez el sistema te pide permiso para usar la cámara.
+Abre <http://localhost:8765>. A la derecha eliges el filtro en un menú (desenfoque, pixelado, tapado sólido, ruido) y mueves su slider. «Guardar captura» deja la imagen en `salidas_demo/` (esa carpeta **no** se sube a git). En macOS, la primera vez el sistema te pide permiso para usar la cámara.
 
 ## 3. Datos (no vienen en el repo)
 
@@ -59,7 +59,7 @@ python src/descargar_kaggle.py fareselmenshawii/face-detection-dataset=entradas/
 python3 src/descargar_kaggle.py drgilermo/face-images-with-marked-landmark-points=entradas/keypoints-fkd   # Facial Keypoints (landmarks, 0,5 GB)
 python src/dividir_wider.py                    # división sin fuga → datos/division_wider.csv (ya viene en el repo)
 python src/generar_alteraciones.py train 3000 1 && python src/generar_alteraciones.py val 600 2 && python src/generar_alteraciones.py test 600 3
-# versión 2 (5 tipos + óvalos): añade «v2» a cada comando; el revisor la usa con REVISOR_V2=1
+# versión 2 (4 tipos + óvalos): añade «v2» a cada comando; el revisor la usa con REVISOR_V2=1
 ```
 
 **Guía completa para reproducir todo (datasets, hashes, divisiones, cifras esperadas): `borradores/guia-reproducir.md`.**

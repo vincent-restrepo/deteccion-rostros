@@ -8,7 +8,7 @@ import hashlib, os, re, struct
 NOMBRES = {0xC0: "SOF0 (tamaño y tipo de imagen)", 0xC1: "SOF1", 0xC2: "SOF2 (progresivo)", 0xC4: "DHT (tablas de compresión)", 0xDB: "DQT (tablas de calidad)",
            0xDA: "SOS (datos de la imagen)", 0xDD: "DRI", 0xFE: "COM (comentario)", 0xE0: "APP0 (JFIF, cabecera estándar)", 0xE1: "APP1 (EXIF o XMP)"}
 SIN_LONGITUD = set(range(0xD0, 0xD8)) | {0x01, 0xD8, 0xD9}
-PALABRAS = [b"desenfoque", b"pixelado", b"tapado", b"ruido", b"colores", b"ovalo", b"rect", b"caja", b"bbox", b"region", b"transform", b"alter", b"margen", b"fuerza", b"bloque"]
+PALABRAS = [b"desenfoque", b"pixelado", b"tapado", b"ruido", b"ovalo", b"rect", b"caja", b"bbox", b"region", b"transform", b"alter", b"margen", b"fuerza", b"bloque"]
 
 
 def _nombre(m):
