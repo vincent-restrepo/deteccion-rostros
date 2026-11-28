@@ -11,6 +11,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from revisor import cargar, iou, TIPOS as TIPOS_REV
 
 BLOQUES = (4, 6, 8, 12, 16, 24, 32, 48, 64)
+LIBRES = tuple(b for b in range(20, 65) if b not in BLOQUES)   # la app deja elegir cualquier bloque de 4 a 64 px (E30); los tamaños grandes que no están en BLOQUES se aceptan si hay ≥ MIN_VALIDOS_LIBRE bloques alineados
+MIN_VALIDOS_LIBRE = 3
 TAU = 6            # rango máximo (niveles de gris) en 3×3 para llamar «plano» a un píxel
 RELLENO = 0.80     # fracción mínima del rectángulo que debe estar plana
 LADO_MIN = 4       # lado mínimo de un bloque (px)
@@ -40,7 +42,7 @@ def _bloques_planos(g, tau=None):
 def _cuadricula(c):
     """Lado b (de BLOQUES) si la caja es un bloque cuadrado alineado a la cuadrícula del (0,0); si no, None."""
     x0, y0, x1, y1 = c["caja"]; w, h = x1 - x0, y1 - y0
-    for b in BLOQUES:
+    for b in BLOQUES + LIBRES:
         if abs(w - b) <= TOL and abs(h - b) <= TOL and min(x0 % b, b - x0 % b) <= TOL and min(y0 % b, b - y0 % b) <= TOL: return b
     return None
 
@@ -76,7 +78,7 @@ def analizar(img):
         validos_b = sum(1 for i in grupo if bl[i]["b"] == b)
         colores = len({round(bl[i]["color"] / 4) for i in grupo})
         xs = [bl[i]["caja"] for i in grupo]
-        if len(grupo) >= 2 and colores >= 2 and validos_b >= (MIN_VALIDOS_GRANDE if b >= 24 else MIN_VALIDOS_PEQ) and _prop_ok((min(c[0] for c in xs), min(c[1] for c in xs), max(c[2] for c in xs), max(c[3] for c in xs))):
+        if len(grupo) >= 2 and colores >= 2 and validos_b >= (MIN_VALIDOS_LIBRE if b in LIBRES else MIN_VALIDOS_GRANDE if b >= 24 else MIN_VALIDOS_PEQ) and _prop_ok((min(c[0] for c in xs), min(c[1] for c in xs), max(c[2] for c in xs), max(c[3] for c in xs))):
             sal.append({"region": [min(c[0] for c in xs), min(c[1] for c in xs), max(c[2] for c in xs), max(c[3] for c in xs)], "tipo": "pixelado", "bloque": b, "bloques": len(grupo), "validos": validos_b, "colores": colores,
                         "relleno": round(sum((bl[i]["caja"][2]-bl[i]["caja"][0])*(bl[i]["caja"][3]-bl[i]["caja"][1]) for i in grupo) / max(1, (max(c[2] for c in xs)-min(c[0] for c in xs))*(max(c[3] for c in xs)-min(c[1] for c in xs))), 3)})
             usado |= set(grupo)
