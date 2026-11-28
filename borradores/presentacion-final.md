@@ -39,3 +39,10 @@ Lista viva: se agrega un punto cada vez que a Vincent se le ocurre algo.
    5. Resultados, con intervalo de error (±1,5 puntos) y límites honestos (recall del revisor ≈0,5; cámara real sin probar).
    6. Demo en vivo: captura → «Reconocer transformación».
    7. Trabajo futuro: landmarks M2–M6.
+
+4. **Tratamiento de los datasets y «¿por qué cinco?»** (pedido de Vincent, 2026-11-28; le van a preguntar). Ya están en la presentación como diapositivas «Por qué cinco datasets» y «Cómo tratamos los datos».
+   - Respuesta corta: dos para entrenar (WIDER y Open Images), dos para probar sin trampa (WIDER oficial `val` y FDDB) y uno para los puntos de la cara (Facial Keypoints).
+   - Honestidad: son cinco descargas pero cuatro fuentes; `wider-yolo` es el `WIDER_train` oficial (D14), no se puede «sumar» al oficial.
+   - Se modificó: nada de los píxeles originales; las alteraciones van en copias. Se unificó el formato de las cajas (FDDB trae x1 y1 x2 y2). Se filtró al conjunto de la cara principal (1–3 caras, la mayor ≥ 96 px; el umbral de 96 px sigue sin confirmar).
+   - Se juntó: WIDER + Open Images en un solo conjunto (11.334 de entrenamiento = 3.809 + 7.525), agrupando casi repetidas con dHash antes de dividir. FDDB, WIDER oficial y Keypoints quedan aparte.
+   - Se excluyó: 19 imágenes del WIDER oficial y 74 de Open Images (casi idénticas a las de prueba); 34 de Open Images heredan la división de WIDER.
