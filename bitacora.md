@@ -129,3 +129,5 @@
 - 2026-11-28 (10:40): Revisor v2 reentrenado con 4 tipos y medido (E29): combinado recall 0,65, precisión 0,60, tipo correcto 0,96 (otro conjunto de imágenes: no comparable con E21–E24). En cámara, ruido y pixelado siguen bien y el tapado en óvalo ya sale en 1 zona. Se sube todo al repo por PR (autorizado por Vincent).
 
 - 2026-11-28 (10:50): PR #46 unido a main: la reducción de colores queda retirada de todo el proyecto (D18, E29) y el revisor v2 reentrenado con 4 tipos. Decidido: E21–E24 y D12 se conservan como historia; el respaldo de 5 tipos queda solo en local (`respaldo-5tipos/`). La app está apagada.
+
+- 2026-11-28 (11:05): Lista de lo que falta de parte de Vincent: probar la app con cámara y el modelo nuevo; tomar 4 fotos de cámara (una por tipo: la app fija pixelado en rectángulo y el resto en óvalo; corrige el «10 fotos» anterior); preguntar al profesor por dlib y la fecha límite; revisar la presentación y definir portada y características; reunión de equipo, issues y umbral de 96 px; sí a la regla 4 de AGENTS.md.
