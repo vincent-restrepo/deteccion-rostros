@@ -141,3 +141,21 @@
 - 2026-11-28 (11:25): App encendida otra vez en localhost:8765 con el pixelado de bloques libres (E30, ya en main). Vincent la prueba con la cámara; sigue pendiente el tapado en óvalo (trozos y zonas de más, captura 110749).
 
 - 2026-11-28 (11:55): Presentación: añadidas las diapositivas «Por qué cinco datasets» y «Cómo tratamos los datos» (qué se juntó, filtró, excluyó y no se tocó); tabla de datasets con el papel de cada uno. Respuesta a «¿por qué 5?»: 2 para entrenar, 2 para probar y 1 para puntos; son cuatro fuentes porque wider-yolo es el WIDER_train oficial. Anotado en `borradores/presentacion-final.md`.
+
+- 2026-11-29: Registrado E31 para evaluar recuperación de desenfoques y rechazo de falsas alarmas, con la referencia E29 de cuatro tipos.
+
+- 2026-11-29: Implementado el comparador de E31 en `src/experimento_desenfoque.py`, con calibración y comprobación separadas y candidatos clásicos de las reglas de píxeles.
+
+- 2026-11-29: Ejecutado E31 con el paquete verificado del equipo. E29 reproducido. Verificar solo quitó cinco falsas cajas y perdió un desenfoque correcto. Rescatar cajas no pasó calibración. Resultados y salida cruda registrados.
+
+- 2026-11-29: E32 revisó las falsas cajas de tapado de calibración. El bosque originó 77 de 94. La comprobación de bordes quitó muchas falsas, pero también demasiados tapados correctos. Los datos de comprobación quedaron reservados.
+
+- 2026-11-29: Ejecutado E33. En 300 fotos reservadas el respaldo de contorno o confianza redujo 61 falsas cajas, a cambio de un tapado correcto. Resultados archivados y variante disponible como experimento.
+
+- 2026-11-29: E34 añadió cuatro aciertos ovalados y dos falsas cajas en 300 fotos, con cortes fijados en calibración. La variante se mantiene en evaluación.
+
+- 2026-11-29: E35 combinó los cambios de tapado y búsqueda de desenfoque. En 300 fotos recuperó cuatro desenfoques y eliminó 59 cajas falsas. Con semilla 37 redujo las falsas en 37, sin recuperar desenfoques adicionales. Resultados archivados.
+
+- 2026-11-29: E36 conectó E35 a la app con una opción experimental. En 60 fotos, la unión de cajas conservó los aciertos y dejó 18 falsas menos. Verificadas las rutas HTTP y el reescalado.
+
+- 2026-11-29: E37 evaluó la variante de la app en 90 escenas externas de Open Images. Hubo 37 cajas falsas menos, cuatro tapados correctos menos y los mismos aciertos de desenfoque. Se conserva el modo opcional.

@@ -1,0 +1,203 @@
+Comprobación E35 en las imágenes 301–600
+{
+  "base": {
+    "imagenes": 300,
+    "por_tipo": {
+      "desenfoque": {
+        "reales": 109,
+        "localizadas": 48,
+        "tipo_correcto": 46
+      },
+      "pixelado": {
+        "reales": 102,
+        "localizadas": 84,
+        "tipo_correcto": 83
+      },
+      "tapado": {
+        "reales": 112,
+        "localizadas": 76,
+        "tipo_correcto": 74
+      },
+      "ruido": {
+        "reales": 110,
+        "localizadas": 86,
+        "tipo_correcto": 86
+      }
+    },
+    "falsas": 220,
+    "falsas_por_imagen": 0.733,
+    "falsas_por_tipo": {
+      "desenfoque": 32,
+      "pixelado": 48,
+      "tapado": 128,
+      "ruido": 12
+    },
+    "desenfoque_por_forma": {
+      "rectangulo": {
+        "reales": 63,
+        "sin_caja": 35,
+        "otro_tipo": 1,
+        "tipo_correcto": 27
+      },
+      "ovalo": {
+        "reales": 46,
+        "sin_caja": 26,
+        "otro_tipo": 1,
+        "tipo_correcto": 19
+      }
+    },
+    "sin_edicion": 116,
+    "sin_edicion_con_alarma": 23
+  },
+  "conjunta": {
+    "imagenes": 300,
+    "por_tipo": {
+      "desenfoque": {
+        "reales": 109,
+        "localizadas": 52,
+        "tipo_correcto": 50
+      },
+      "pixelado": {
+        "reales": 102,
+        "localizadas": 84,
+        "tipo_correcto": 83
+      },
+      "tapado": {
+        "reales": 112,
+        "localizadas": 75,
+        "tipo_correcto": 73
+      },
+      "ruido": {
+        "reales": 110,
+        "localizadas": 86,
+        "tipo_correcto": 86
+      }
+    },
+    "falsas": 161,
+    "falsas_por_imagen": 0.537,
+    "falsas_por_tipo": {
+      "desenfoque": 34,
+      "pixelado": 48,
+      "tapado": 67,
+      "ruido": 12
+    },
+    "desenfoque_por_forma": {
+      "rectangulo": {
+        "reales": 63,
+        "sin_caja": 35,
+        "otro_tipo": 1,
+        "tipo_correcto": 27
+      },
+      "ovalo": {
+        "reales": 46,
+        "sin_caja": 22,
+        "otro_tipo": 1,
+        "tipo_correcto": 23
+      }
+    },
+    "sin_edicion": 116,
+    "sin_edicion_con_alarma": 13
+  }
+}
+
+Prueba complementaria E35 con semilla 37
+{
+  "base": {
+    "imagenes": 116,
+    "por_tipo": {
+      "desenfoque": {
+        "reales": 35,
+        "localizadas": 20,
+        "tipo_correcto": 16
+      },
+      "pixelado": {
+        "reales": 0,
+        "localizadas": 0,
+        "tipo_correcto": 0
+      },
+      "tapado": {
+        "reales": 35,
+        "localizadas": 23,
+        "tipo_correcto": 23
+      },
+      "ruido": {
+        "reales": 0,
+        "localizadas": 0,
+        "tipo_correcto": 0
+      }
+    },
+    "falsas": 82,
+    "falsas_por_imagen": 0.707,
+    "falsas_por_tipo": {
+      "desenfoque": 18,
+      "pixelado": 7,
+      "tapado": 56,
+      "ruido": 1
+    },
+    "desenfoque_por_forma": {
+      "rectangulo": {
+        "reales": 18,
+        "sin_caja": 6,
+        "otro_tipo": 4,
+        "tipo_correcto": 8
+      },
+      "ovalo": {
+        "reales": 17,
+        "sin_caja": 9,
+        "otro_tipo": 0,
+        "tipo_correcto": 8
+      }
+    },
+    "sin_edicion": 46,
+    "sin_edicion_con_alarma": 9
+  },
+  "conjunta": {
+    "imagenes": 116,
+    "por_tipo": {
+      "desenfoque": {
+        "reales": 35,
+        "localizadas": 20,
+        "tipo_correcto": 16
+      },
+      "pixelado": {
+        "reales": 0,
+        "localizadas": 0,
+        "tipo_correcto": 0
+      },
+      "tapado": {
+        "reales": 35,
+        "localizadas": 22,
+        "tipo_correcto": 22
+      },
+      "ruido": {
+        "reales": 0,
+        "localizadas": 0,
+        "tipo_correcto": 0
+      }
+    },
+    "falsas": 45,
+    "falsas_por_imagen": 0.388,
+    "falsas_por_tipo": {
+      "desenfoque": 18,
+      "pixelado": 7,
+      "tapado": 19,
+      "ruido": 1
+    },
+    "desenfoque_por_forma": {
+      "rectangulo": {
+        "reales": 18,
+        "sin_caja": 6,
+        "otro_tipo": 4,
+        "tipo_correcto": 8
+      },
+      "ovalo": {
+        "reales": 17,
+        "sin_caja": 9,
+        "otro_tipo": 0,
+        "tipo_correcto": 8
+      }
+    },
+    "sin_edicion": 46,
+    "sin_edicion_con_alarma": 5
+  }
+}

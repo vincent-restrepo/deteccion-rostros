@@ -8,6 +8,7 @@ os.environ["REVISOR_V2"] = "1"
 import cv2, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import revisor_combinado, revisor, analisis_pixeles
+from revisor_variantes import borde_rectangular, puntuar, revisar_conjunto
 
 NOMBRES = {"desenfoque": "Difusión (desenfoque)", "pixelado": "Pixelado", "tapado": "Tapado", "ruido": "Ruido"}
 SIN_TILDE = {"desenfoque": "Difusion (desenfoque)", "pixelado": "Pixelado", "tapado": "Tapado", "ruido": "Ruido"}   # OpenCV no dibuja tildes
@@ -41,15 +42,32 @@ def _modelo():
     if _MODELO is None: _MODELO = pickle.load(open(revisor.MODELO, "rb"))
     return _MODELO
 
-def reconocer(img, umbral=0.95, juntar=True):
+def reconocer(img, umbral=0.95, juntar=True, experimental=False):
     """Devuelve (imagen con contornos rojos, lista de regiones {region, tipo, nombre, confianza})."""
     # Las reglas de píxeles (pixelado, tapado) miden la cuadrícula de bloques: se aplican a la foto original, porque al reducir una cuadrícula de 16 px
     # a otra escala los bloques dejan de caer en enteros y se parten en trozos (E27). El bosque se aplica a la foto reducida (E26).
     k = min(1.0, ANCHO_TRABAJO / img.shape[1]); trabajo = img if k == 1.0 else cv2.resize(img, (ANCHO_TRABAJO, max(1, round(img.shape[0] * k))), interpolation=cv2.INTER_AREA)
     reglas = [r for r in analisis_pixeles.analizar(img) if r["tipo"] in ("pixelado", "tapado")]; regiones = list(reglas)
-    for b in revisor.revisar(trabajo, _modelo(), umbral):
-        if k != 1.0: b["region"] = [min(v / k, lim - 1) for v, lim in zip(b["region"], (img.shape[1], img.shape[0]) * 2)]   # a coordenadas de la foto original
-        if all(revisor_combinado.iou(b["region"], r["region"]) < 0.3 for r in reglas): regiones.append(b)
+    modelo = _modelo()
+    bosque = revisor.revisar(trabajo, modelo, umbral)
+    if experimental:
+        reglas_trabajo = [
+            dict(r, region=[v * k for v in r["region"]]) for r in reglas
+        ] if k != 1.0 else reglas
+        grises = cv2.cvtColor(trabajo, cv2.COLOR_BGR2GRAY)
+        for b in bosque:
+            if b["tipo"] == "tapado":
+                b["borde"] = borde_rectangular(grises, b["region"])
+        puntuar(trabajo, bosque)
+        aceptadas = [
+            b for b in bosque
+            if all(revisor.iou(b["region"], r["region"]) < 0.3 for r in reglas_trabajo)
+        ]
+        variantes = revisar_conjunto(trabajo, reglas_trabajo + aceptadas, modelo["m2"])
+        bosque = variantes[len(reglas_trabajo):]
+    for b in bosque:
+        if k != 1.0: b["region"] = [min(v / k, lim - 1) for v, lim in zip(b["region"], (img.shape[1], img.shape[0]) * 2)]
+        if experimental or all(revisor.iou(b["region"], r["region"]) < 0.3 for r in reglas): regiones.append(b)
     if juntar: regiones = unir(regiones)
     for r in regiones: r["nombre"] = NOMBRES.get(r["tipo"], r["tipo"])
     out = img.copy(); grosor = max(2, round(max(img.shape[:2]) / 400)); esc = max(0.5, max(img.shape[:2]) / 1100)
