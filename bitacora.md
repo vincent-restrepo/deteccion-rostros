@@ -141,3 +141,5 @@
 - 2026-11-28 (11:25): App encendida otra vez en localhost:8765 con el pixelado de bloques libres (E30, ya en main). Vincent la prueba con la cámara; sigue pendiente el tapado en óvalo (trozos y zonas de más, captura 110749).
 
 - 2026-11-28 (11:55): Presentación: añadidas las diapositivas «Por qué cinco datasets» y «Cómo tratamos los datos» (qué se juntó, filtró, excluyó y no se tocó); tabla de datasets con el papel de cada uno. Respuesta a «¿por qué 5?»: 2 para entrenar, 2 para probar y 1 para puntos; son cuatro fuentes porque wider-yolo es el WIDER_train oficial. Anotado en `borradores/presentacion-final.md`.
+
+- 2026-11-30 (18:55): Landmarks M2 (Carlos): nuevo `src/landmarks.py` (HOG/LBP + Ridge, k-NN, ExtraTrees; líneas base forma media y Haar de ojos) y E31 registrado antes de correr. Falta correrlo con Facial Keypoints y anotar el resultado (puerta: superar claramente el piso 0,148).
