@@ -143,7 +143,7 @@ def comparar(semilla=1):
            f"\n\nMejor en val: {nombre} (NME {valor:.3f}; piso {nme(P0, V):.3f}) → {puerta}. Guardado en {RUTA_MODELO}.\n"
            f"Nota: el mejor se eligió mirando val (optimismo pequeño, se compararon {len(METODOS)} métodos); test sin tocar.\n"
            f"Tiempo total: {time.time() - t0:.0f} s\n")
-    print("\n" + txt); open(RESUMEN, "w").write(txt)
+    print("\n" + txt); open(RESUMEN, "w", encoding="utf-8").write(txt)   # utf-8: en Windows el predeterminado (cp1252) no guarda «→»
 
 def cargar_modelo(ruta=RUTA_MODELO):
     """Devuelve pred(gris96) → (4, 2) en píxeles de la cara 96×96 (orden BASICOS). La cara debe venir recortada y en gris, como en el dataset."""
