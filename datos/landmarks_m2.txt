@@ -1,0 +1,17 @@
+Landmarks M2 · 4 puntos básicos · medido en val (nunca test) · semilla 1
+caras: train 4899 (con espejo 9798), val 1048
+
+| Método | NME 4 puntos | NME ojos | NME por punto (ojo izq, ojo der, nariz, labio inf.) | caras con error < 0,10 | mejora contra el piso (IC 95 %) | ms por cara |
+|---|---|---|---|---|---|---|
+| Piso: forma media de train (E23) | 0.148 | 0.113 | 0.116 0.109 0.179 0.186 | 0.385 | +0.000 a +0.000 | 0.0 |
+| Haar de ojos (2 ojos en 979 de 1048; resto forma media) | 0.161 | 0.140 | 0.149 0.130 0.179 0.186 | 0.419 | -0.018 a -0.009 | 27.3 |
+| Ridge · HOG | 0.094 | 0.076 | 0.080 0.072 0.111 0.114 | 0.839 | +0.050 a +0.057 | 0.2 |
+| Ridge · LBP | 0.098 | 0.081 | 0.086 0.077 0.111 0.118 | 0.832 | +0.047 a +0.053 | 0.5 |
+| Ridge · HOG+LBP | 0.088 | 0.072 | 0.076 0.068 0.100 0.108 | 0.887 | +0.056 a +0.064 | 0.7 |
+| k-NN · HOG (PCA 100) | 0.101 | 0.085 | 0.090 0.081 0.111 0.123 | 0.783 | +0.044 a +0.049 | 0.3 |
+| ExtraTrees · HOG (PCA 100) | 0.106 | 0.089 | 0.091 0.087 0.118 0.126 | 0.761 | +0.039 a +0.045 | 0.3 |
+| Ridge · HOG + espejo | 0.098 | 0.081 | 0.084 0.078 0.114 0.116 | 0.825 | +0.047 a +0.053 | 0.3 |
+
+Mejor en val: Ridge · HOG+LBP (NME 0.088; piso 0.148) → SÍ supera claramente el piso (el intervalo de la mejora no incluye 0). Guardado en modelos/landmarks_m2.pkl.
+Nota: el mejor se eligió mirando val (optimismo pequeño, se compararon 6 métodos); test sin tocar.
+Tiempo total: 261 s
