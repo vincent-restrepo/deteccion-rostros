@@ -181,3 +181,5 @@
 - 2026-11-29: E47 conectó E46 a la app con una opción experimental. En 60 fotos, la unión de cajas conservó los aciertos y dejó 18 falsas menos. Verificadas las rutas HTTP y el reescalado.
 
 - 2026-11-29: E48 evaluó la variante de la app en 90 escenas externas de Open Images. Hubo 37 cajas falsas menos, cuatro tapados correctos menos y los mismos aciertos de desenfoque. Se conserva el modo opcional.
+
+- 2026-12-01 (12:50): Unidos los PRs #56, #57, #58 y #54 (con #55 ya unido, quedan 0 abiertos). Por petición de Vincent resolví yo los conflictos (se conservaron ambas partes en bitacora, experimentos y decisiones; app_blur.py con el modelo nuevo y --revisor-experimental). Renumeración para que no se repitan: #58 pasó a E41, D21 y D22; #54 pasó de E31–E37 a E42–E48. Todo compila.
