@@ -1,0 +1,8 @@
+LATENCIA (cuadros) = 6 ( 0.3 s ) | secuencias: 60 | K=0.3 BETA=0.3 | semilla 22
+  V0 cob 0.7142 frac95 0.3574 temblor 0.1123 | rapido: {'cobertura': 0.3775, 'frac95': 0.0371, 'temblor': 0.2345}
+  V1 cob 0.8007 frac95 0.665 temblor 0.071 | rapido: {'cobertura': 0.4274, 'frac95': 0.1441, 'temblor': 0.2019}
+  V2 cob 0.8095 frac95 0.6979 temblor 0.0711 | rapido: {'cobertura': 0.4425, 'frac95': 0.1353, 'temblor': 0.2022}
+LATENCIA (cuadros) = 2 ( 0.1 s ) | secuencias: 60 | K=0.3 BETA=0.3 | semilla 22
+  V0 cob 0.7809 frac95 0.4953 temblor 0.0971 | rapido: {'cobertura': 0.4668, 'frac95': 0.1566, 'temblor': 0.2133}
+  V1 cob 0.8342 frac95 0.7879 temblor 0.0569 | rapido: {'cobertura': 0.5134, 'frac95': 0.3857, 'temblor': 0.1625}
+  V2 cob 0.8419 frac95 0.8034 temblor 0.0566 | rapido: {'cobertura': 0.5299, 'frac95': 0.4151, 'temblor': 0.1616}

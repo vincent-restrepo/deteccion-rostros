@@ -75,3 +75,9 @@ Vincent pidió cerrar hoy los dos datasets con los que se trabaja el resto del p
 
 ## D18 · 2026-11-28 · Se retira la reducción de colores
 Vincent decidió que la reducción de colores no forma parte del proyecto («no debería aparecer en la app ni en ninguna parte»). Se quitó de la app, de las ediciones, del generador de alteradas (v2 pasa a 4 tipos), del revisor (tipos y rasgos de posterización) y del reconocedor, y se reentrenó el revisor v2 con 4 tipos (E29). D12 y los experimentos E21–E24 quedan como historia de lo que se hizo, marcados como previos. Aprobó: Vincent.
+
+## D20 · 2026-11-30 · Margen de la caja por forma: óvalo 0,25, rectángulo 0,10
+Qué: `MARGEN` deja de ser uno solo. El óvalo (desenfoque, tapado, ruido) sigue en 0,25; el rectángulo (pixelado) baja de 0,25 a 0,10.
+Por qué: E38 (toda la validación). Con 0,25 el óvalo cubre en media 0,989 / 0,979 de la caja etiquetada (WIDER / Open Images) y el 93 % / 87 % de las caras quedan cubiertas al 95 % o más; con 0,20 (el menor que cumplía el criterio de media ≥ 0,95) esas fracciones bajan a 85 % / 74 %, y la prioridad de privacidad (D2) pesa más que ahorrar un 13 % de área. En el rectángulo, 0,10 cubre 0,983 / 0,971 y tapa ≈ 35 % menos área que 0,25. Es un hallazgo exploratorio para el rectángulo (el criterio de E38 se fijó solo para el óvalo).
+Quién: la responsable del frente 2 (App e integración) eligió la opción (a) tras ver la tabla de E38. Pendiente: que el equipo lo confirme.
+Límites: se midió dado que la cara principal se detectó (79 % de las imágenes de `val`), contra la caja etiquetada, en foto fija; no dice nada del movimiento.
