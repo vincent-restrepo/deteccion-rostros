@@ -17,7 +17,12 @@ import comprobar_metadatos as CM
 # --- parámetros (privacidad: falso negativo peor que falso positivo, D2) ---
 VENTANA, MIN_VOTOS = 4, 1   # en DETECCIONES (≈2,5 por segundo): se esconde desde la primera vez que se ve (falso negativo peor, D2)
 RETENER = 4                 # detecciones (≈1,6 s) que se sigue escondiendo una cara tras perderla
-MARGEN = 0.25               # se agranda la caja un 25 % para cubrir frente y mentón
+MARGEN_OVALO = 0.25         # desenfoque, tapado y ruido (óvalo): se agranda la caja un 25 % para cubrir frente y mentón. Con 0,20 el 74–85 % de las caras quedaban cubiertas al 95 %, contra 87–93 % con 0,25 (E38, D20)
+MARGEN_RECT = 0.10          # pixelado (rectángulo): con 0,10 se cubre 0,97–0,98 de la cara y se tapa ≈ 35 % menos área que con 0,25 (E38, D20)
+ALFA_DET = 1.0              # peso de la detección al actualizar una pista (antes 0,5: mezclaba con una caja vieja y desfasada); el suavizado ahora lo hace CajasVivas (E39)
+BETA = 0.3                  # al llegar una detección, el objetivo mezcla la caja que ya se sigue (peso 1 − BETA) con la detección (peso BETA); la detección es de ≈ 0,3 s antes (E39)
+K_ACERCAR = 0.3             # fracción de la distancia que la caja mostrada avanza hacia el objetivo en cada cuadro: no salta (E39)
+ESCALA_LK = True            # el flujo óptico también sigue el cambio de tamaño de la cara (acercarse o alejarse), no solo el desplazamiento (E39)
 ANCHO_DET = 960             # frontal y perfil se buscan a este ancho; a 480 se perdían las caras del fondo (E8)
 ANCHO_GIROS = 480           # los giros (lo más caro) se prueban solo a este ancho: las cabezas inclinadas cercanas son grandes
 FPS_MAX = 20                # tope de cuadros por segundo del video mostrado
@@ -46,7 +51,7 @@ class Pista:
 
 class Seguimiento:
     """Une detecciones con pistas por cercanía y suaviza con votación en ventana."""
-    def __init__(self): self.pistas = []
+    def __init__(self, alfa=None): self.pistas = []; self.alfa = ALFA_DET if alfa is None else alfa
 
     def actualizar(self, dets):
         usadas = set()
@@ -62,7 +67,7 @@ class Seguimiento:
                 p.votos.append(0); p.sin_ver += 1
             else:
                 usadas.add(mejor); p.votos.append(1); p.sin_ver = 0
-                p.caja = 0.5 * p.caja + 0.5 * np.array(dets[mejor], float)   # suaviza posición
+                p.caja = (1 - self.alfa) * p.caja + self.alfa * np.array(dets[mejor], float)   # con alfa = 1 la pista toma la detección; el suavizado va en CajasVivas
             if sum(p.votos) >= MIN_VOTOS: p.confirmada = True
         for j, d in enumerate(dets):
             if j not in usadas:
@@ -90,8 +95,9 @@ def unir(cajas, umbral=0.3):
 
 def aplicar(img, cajas, modo, bloque=16, fuerza=1.0, color="negro", ruido=80):
     forma = "rect" if modo == "pixelado" else "ovalo"   # D7/D10: desenfoque, tapado y ruido van en óvalo; el pixelado, en rectángulo (sus bloques son cuadros)
+    margen = MARGEN_RECT if forma == "rect" else MARGEN_OVALO   # D20
     for caja in unir(cajas):
-        editar(img, caja, modo, MARGEN, bloque, fuerza, color, forma, ruido)
+        editar(img, caja, modo, margen, bloque, fuerza, color, forma, ruido)
 
 
 def hilo_deteccion():
@@ -122,8 +128,11 @@ def hilo_deteccion():
         time.sleep(max(0.0, INTERVALO - dt))
 
 
-def mover(prev, cur, cajas, esc):
-    """Entre detecciones, las cajas siguen a la cara con flujo óptico (Lucas-Kanade) sobre 16 puntos de cada caja."""
+def mover(prev, cur, cajas, esc, escala=None):
+    """Entre detecciones, las cajas siguen a la cara con flujo óptico (Lucas-Kanade) sobre 16 puntos de cada caja.
+    Con `escala`, además del desplazamiento (mediana) se sigue el cambio de tamaño: raíz de la relación entre la dispersión de los puntos
+    de ahora y la de antes, limitada a ±10 % por cuadro y solo si al menos 8 de los 16 puntos se siguieron bien."""
+    escala = ESCALA_LK if escala is None else escala
     out = []
     for (x, y, w, h) in cajas:
         xs = np.linspace(x + w * 0.2, x + w * 0.8, 4); ys = np.linspace(y + h * 0.2, y + h * 0.8, 4)
@@ -132,9 +141,45 @@ def mover(prev, cur, cajas, esc):
         ok = st.ravel() == 1
         if ok.sum() >= 4:
             d = np.median((p1 - p0)[ok].reshape(-1, 2), axis=0) / esc
-            if abs(d[0]) < w and abs(d[1]) < h: x, y = x + d[0], y + d[1]
+            if abs(d[0]) < w and abs(d[1]) < h:
+                s = 1.0
+                if escala and ok.sum() >= 8:
+                    q0 = p0[ok].reshape(-1, 2); q1 = p1[ok].reshape(-1, 2)
+                    den = float(((q0 - q0.mean(0)) ** 2).sum())
+                    if den > 1e-6: s = float(np.clip(np.sqrt(((q1 - q1.mean(0)) ** 2).sum() / den), 0.9, 1.1))
+                cx, cy = x + w / 2 + d[0], y + h / 2 + d[1]; w, h = w * s, h * s; x, y = cx - w / 2, cy - h / 2
         out.append((x, y, w, h))
     return out
+
+
+def acercar(origen, destino, k):
+    """Para cada caja de `destino`, la caja de `origen` más cercana (a menos de 0,8 de su lado mayor) avanza una fracción k hacia ella.
+    Una caja de destino sin pareja aparece tal cual; una de origen sin pareja desaparece (la retención ya la hace Seguimiento)."""
+    out = []; libres = list(range(len(origen)))
+    for t in destino:
+        tx, ty = t[0] + t[2] / 2, t[1] + t[3] / 2; mejor, md = None, 1e9
+        for i in libres:
+            o = origen[i]; dist = ((o[0] + o[2] / 2 - tx) ** 2 + (o[1] + o[3] / 2 - ty) ** 2) ** 0.5
+            if dist < md and dist < max(t[2], t[3]) * 0.8: mejor, md = i, dist
+        if mejor is None: out.append(tuple(float(v) for v in t))
+        else: libres.remove(mejor); out.append(tuple(float((1 - k) * a + k * b) for a, b in zip(origen[mejor], t)))
+    return out
+
+
+class CajasVivas:
+    """Las cajas que se muestran, cuadro a cuadro (E39). `vivas` es lo que se esconde; `objetivo` es hacia donde van.
+    Cada cuadro, las dos siguen a la cara con el flujo óptico. Al llegar una detección (que es de ≈ 0,3 s antes) el objetivo pasa a ser una mezcla
+    de la caja que ya se sigue y de la detección (BETA), y la caja mostrada avanza K_ACERCAR de la distancia por cuadro en vez de saltar."""
+    def __init__(self, beta=None, k=None, escala=None):
+        self.beta = BETA if beta is None else beta; self.k = K_ACERCAR if k is None else k; self.escala = escala
+        self.vivas = []; self.objetivo = []; self.ver = -1
+
+    def paso(self, prev, cur, esc, cajas, v):
+        if prev is not None:
+            self.vivas = mover(prev, cur, self.vivas, esc, self.escala); self.objetivo = mover(prev, cur, self.objetivo, esc, self.escala)
+        if v != self.ver: self.ver = v; self.objetivo = acercar(self.vivas, cajas, self.beta)
+        self.vivas = acercar(self.vivas, self.objetivo, self.k)
+        return self.vivas
 
 
 def bucle(fuente):
@@ -145,7 +190,7 @@ def bucle(fuente):
     if not es_foto and not cam.isOpened():
         ESTADO["error"] = "No se pudo abrir la fuente de video (¿permiso de cámara?)"; return
     threading.Thread(target=hilo_deteccion, daemon=True).start()
-    t0 = time.time(); n = 0; prev = None; vivas = []; ver = -1
+    t0 = time.time(); n = 0; prev = None; seguidor = CajasVivas()
     while True:
         t_cuadro = time.time()
         if es_foto: frame = foto.copy(); time.sleep(0.05)
@@ -158,9 +203,7 @@ def bucle(fuente):
         with LOCK:
             ULTIMO_CRUDO = frame; N_CRUDO += 1; e = dict(ESTADO); cajas, v = list(CAJAS), VCAJAS
         pq = 480 / frame.shape[1]; cur = cv2.cvtColor(cv2.resize(frame, (480, int(frame.shape[0] * pq))), cv2.COLOR_BGR2GRAY)
-        if v != ver or prev is None: vivas, ver = cajas, v   # detección nueva: se parte de sus cajas
-        else: vivas = mover(prev, cur, vivas, pq)           # si no, las cajas siguen a la cara
-        prev = cur; cajas = vivas
+        cajas = seguidor.paso(prev, cur, pq, cajas, v); prev = cur   # las cajas siguen a la cara y se acercan a cada detección nueva sin saltar (E39)
         salida = frame.copy()
         if e["esconder"]: aplicar(salida, cajas, e["modo"], e["bloque"], e["fuerza"], e["color"], e["ruido"])
         ok, jpg = cv2.imencode(".jpg", salida, [cv2.IMWRITE_JPEG_QUALITY, 80])

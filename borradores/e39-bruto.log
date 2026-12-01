@@ -1,0 +1,6 @@
+pares de ruido del detector: 1867
+secuencias finales: 60 K 0.3 BETA 0.3
+V0 {"cobertura": 0.7142, "frac95": 0.3574, "err_pos": 0.4892, "err_tam": 0.116, "temblor": 0.1123, "por_escenario": {"lento": {"cobertura": 0.9706, "frac95": 0.8011, "temblor": 0.0243}, "medio": {"cobertura": 0.7944, "frac95": 0.2338, "temblor": 0.0781}, "rapido": {"cobertura": 0.3775, "frac95": 0.0371, "temblor": 0.2345}}}
+V1 {"cobertura": 0.8007, "frac95": 0.665, "err_pos": 0.3467, "err_tam": 0.1316, "temblor": 0.071, "por_escenario": {"lento": {"cobertura": 0.994, "frac95": 0.9853, "temblor": 0.0033}, "medio": {"cobertura": 0.9807, "frac95": 0.8654, "temblor": 0.0078}, "rapido": {"cobertura": 0.4274, "frac95": 0.1441, "temblor": 0.2019}}}
+V2 {"cobertura": 0.8095, "frac95": 0.6979, "err_pos": 0.3473, "err_tam": 0.0848, "temblor": 0.0711, "por_escenario": {"lento": {"cobertura": 0.997, "frac95": 1.0, "temblor": 0.0033}, "medio": {"cobertura": 0.989, "frac95": 0.9585, "temblor": 0.0078}, "rapido": {"cobertura": 0.4425, "frac95": 0.1353, "temblor": 0.2022}}}
+fin 0
