@@ -1,4 +1,4 @@
-"""Cascada propia de clasificadores con boosting sobre rasgos LBP multibloque (MB-LBP), al estilo Viola-Jones / opencv_traincascade en modo LBP (D19).
+"""Cascada propia de clasificadores con boosting sobre rasgos LBP multibloque (MB-LBP), al estilo Viola-Jones / opencv_traincascade en modo LBP (D21).
 Solo técnicas clásicas: imagen integral, rasgos LBP, AdaBoost suave («Gentle») con tablas de 256 entradas, cascada con rechazo temprano y
 ventana deslizante en pirámide. No usa opencv_traincascade (no viene en opencv-python 4.x) ni redes neuronales.
 
@@ -16,7 +16,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 RUTA_MODELO = "modelos/cascada_lbp.pkl"
 VENT = 24; MARGEN = 0.125          # MARGEN igual que hog_svm_cara: la ventana es la caja de la cara, cuadrada y con 12,5 % de margen
 ESCALA = 1.1; PASO = 2; MIN_CARA = 40   # pirámide como detectMultiScale de OpenCV; el ENTRENAMIENTO usa caras desde 40 px, como las Haar del combinado
-MIN_CARA_DET = 80   # al DETECTAR se buscan caras desde 80 px: mejor recall de la cara principal y 4 veces más rápido que con 40 (E31, D20)
+MIN_CARA_DET = 80   # al DETECTAR se buscan caras desde 80 px: mejor recall de la cara principal y 4 veces más rápido que con 40 (E41, D22)
 TOPE = 15; NMS_IOU = 0.3; ETAPAS_MENOS = 2; ANCHO = 640
 DENSO_MIN = 0.2   # mientras siga viva más de esta fracción de ventanas, la etapa se evalúa en bloque sobre toda la cuadrícula (mismo resultado, más rápido)
 _cache = {}
@@ -145,7 +145,7 @@ def cargar_modelo(ruta=RUTA_MODELO):
 
 
 def cargar_detector(ruta=RUTA_MODELO, tope=TOPE, min_cara=None):
-    """min_cara: cara mínima buscada en píxeles; por defecto, la variable de entorno LBP_MIN_CARA o MIN_CARA_DET (80). Más grande = más rápido (E31)."""
+    """min_cara: cara mínima buscada en píxeles; por defecto, la variable de entorno LBP_MIN_CARA o MIN_CARA_DET (80). Más grande = más rápido (E41)."""
     cas = cargar_modelo(ruta); mc = min_cara or int(os.environ.get("LBP_MIN_CARA", MIN_CARA_DET))
     return lambda g: detectar(g, cas, tope, mc)
 
@@ -290,7 +290,7 @@ def _cli():
     for flujo in (sys.stdout, sys.stderr):   # en consolas de Windows sin UTF-8 (p. ej. cp932) los mensajes con tildes fallarían
         try: flujo.reconfigure(encoding="utf-8", errors="replace")
         except (AttributeError, ValueError): pass
-    ap = argparse.ArgumentParser(description="Cascada LBP propia (D19): entrenar o detectar.")
+    ap = argparse.ArgumentParser(description="Cascada LBP propia (D21): entrenar o detectar.")
     sp = ap.add_subparsers(dest="orden", required=True)
     e = sp.add_parser("entrenar", help="entrena la cascada con partir_train() partes 1 y 2")
     e.add_argument("--semilla", type=int, default=1); e.add_argument("--etapas", type=int, default=20)

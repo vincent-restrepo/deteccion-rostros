@@ -1,7 +1,7 @@
 """Detector combinado de cara principal (solo técnicas clásicas): varias fuentes de candidatas -> agrupar -> un segundo paso (árboles con boosting,
 parada temprana) que decide cuáles son caras -> tope de MAX_CARAS cajas por imagen (D13).
 Fuentes: dlib HOG (umbral bajo) sobre la imagen normal, con contraste igualado (CLAHE), espejada y rotada ±15°; Haar frontal; y el HOG+SVM propio.
-Más las de E17 (NUEVAS: perfil, borde reflejado, giros de 90°) y E31 (dlib rotada ±30° y la cascada LBP propia, src/cascada_lbp.py).
+Más las de E17 (NUEVAS: perfil, borde reflejado, giros de 90°) y E41 (dlib rotada ±30° y la cascada LBP propia, src/cascada_lbp.py).
 El segundo paso se entrena con imágenes de entrenamiento que el HOG+SVM no vio (partir_train(...)[2]); val y test no se tocan.
 Uso:  .venv/bin/python src/detector_fusion.py entrenar [imgs_por_dataset=1000] [semilla=1]
 Como módulo:  from detector_fusion import cargar_detector; det = cargar_detector(umbral=0.5); cajas = det(gris)  # (x, y, ancho, alto)"""
@@ -13,7 +13,7 @@ import hog_svm_cara as hs
 RUTA = "modelos/fusion.pkl"; MAX_CARAS = 3; UMBRAL_DLIB = -1.0; AUSENTE = -3.0
 FUENTES = ("dlib", "dlib_clahe", "dlib_espejo", "dlib_rot_mas", "dlib_rot_menos", "haar", "hogsvm")   # las 7 de E14/E15 (modelos viejos)
 NUEVAS = ("haar_perfil", "dlib_pad", "dlib_rot_90", "dlib_rot_270",   # E17: perfiles, caras cortadas por el borde, cabezas giradas 90°
-          "dlib_rot_mas30", "dlib_rot_menos30", "lbp_propia")       # E31 (D19): giros de ±30° y cascada LBP propia. Siempre AL FINAL: los modelos viejos guardan su orden
+          "dlib_rot_mas30", "dlib_rot_menos30", "lbp_propia")       # E41 (D21): giros de ±30° y cascada LBP propia. Siempre AL FINAL: los modelos viejos guardan su orden
 ORDEN = FUENTES + NUEVAS
 _c = {}
 
@@ -52,7 +52,7 @@ def candidatas(g, usar=None):
         for b, s in _dlib(cv2.rotate(g, cv2.ROTATE_90_COUNTERCLOCKWISE)): out.append(((W - 1 - (b[1] + b[3]), b[0], b[3], b[2]), "dlib_rot_270", s))
     if ok("haar"):
         for r in c["haar"].detectMultiScale(g, 1.1, 3, minSize=(40, 40)): out.append((tuple(int(v) for v in r), "haar", 1.0))
-    if ok("lbp_propia"):   # E31: cascada LBP propia (src/cascada_lbp.py); el modelo se carga solo si se pide esta fuente
+    if ok("lbp_propia"):   # E41: cascada LBP propia (src/cascada_lbp.py); el modelo se carga solo si se pide esta fuente
         import cascada_lbp
         out += [(b, "lbp_propia", s) for b, s in cascada_lbp.cargar_detector()(g)]
     if ok("hogsvm"):
@@ -117,7 +117,7 @@ def cargar_detector(umbral=0.5, ruta=RUTA, max_caras=MAX_CARAS):
     clf, usar = (obj["clf"], set(obj["fuentes"])) if isinstance(obj, dict) else (obj, set(FUENTES))   # modelos viejos (E14): solo sus 7 fuentes
     extra = bool(obj.get("extra", False)) if isinstance(obj, dict) else False; orden = tuple(obj.get("orden_fuentes", FUENTES)) if isinstance(obj, dict) else FUENTES
     tabla = obj.get("correccion") if isinstance(obj, dict) else None   # tabla de corrección de cajas guardada con el modelo (E18), o None
-    if "lbp_propia" in usar:   # falla al cargar, no al detectar: el segundo paso se entrenó contando con esta fuente (D19)
+    if "lbp_propia" in usar:   # falla al cargar, no al detectar: el segundo paso se entrenó contando con esta fuente (D21)
         import cascada_lbp; cascada_lbp.cargar_modelo()
     def det(g):
         cs = candidatas(g, usar); cs = corregir(cs, tabla) if tabla else cs

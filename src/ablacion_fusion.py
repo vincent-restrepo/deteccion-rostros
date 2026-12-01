@@ -14,7 +14,7 @@ for _kv in filter(None, os.environ.get("HGB", "").split(",")): _k, _v = _kv.spli
 CACHE = os.environ.get("CACHE_FUSION", "datos/cache_fusion.pkl"); AUSENTE = df.AUSENTE; FUENTES = df.FUENTES
 
 def _fuentes_cache():
-    """Todas las fuentes; sin modelos/cascada_lbp.pkl, todas menos lbp_propia (se suma después con AGREGAR=lbp_propia … agregar, E31)."""
+    """Todas las fuentes; sin modelos/cascada_lbp.pkl, todas menos lbp_propia (se suma después con AGREGAR=lbp_propia … agregar, E41)."""
     import cascada_lbp
     return set(df.ORDEN) if os.path.exists(cascada_lbp.RUTA_MODELO) else set(df.ORDEN) - {"lbp_propia"}
 
@@ -23,7 +23,7 @@ def _cands(m):
     if g is None: return None
     return {"ruta": m["ruta"], "dataset": m["dataset"], "cajas": cajas, "cands": df.candidatas(g, _fuentes_cache())}
 
-AGREGAR = tuple(f for f in os.environ.get("AGREGAR", "").split(",") if f) or df.NUEVAS   # AGREGAR="dlib_rot_mas30,lbp_propia": calcula solo esas (E31); por defecto, todas las NUEVAS
+AGREGAR = tuple(f for f in os.environ.get("AGREGAR", "").split(",") if f) or df.NUEVAS   # AGREGAR="dlib_rot_mas30,lbp_propia": calcula solo esas (E41); por defecto, todas las NUEVAS
 
 def _nuevas(d):
     g, _, _ = hs.cargar_img({"ruta": d["ruta"], "cajas": []})

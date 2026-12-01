@@ -36,7 +36,7 @@ def detector(nombre):
     elif nombre.startswith("fusion"):
         from detector_fusion import cargar_detector as cf
         base, u = nombre.split("_t"); f = cf(float(u), {"fusion": "modelos/fusion.pkl", "fusionrapido": "modelos/fusion_rapido.pkl", "fusioneq": "modelos/fusion_equilibrado.pkl", "fusioncompleto": "modelos/fusion_completo.pkl",
-            "fusionbase31": "modelos/fusion_base_e31.pkl", "fusionlbp": "modelos/fusion_lbp.pkl", "fusiongiros30": "modelos/fusion_giros30.pkl", "fusionlbpgiros30": "modelos/fusion_lbp_giros30.pkl"}[base])   # los cuatro últimos: E31
+            "fusionbase31": "modelos/fusion_base_e31.pkl", "fusionlbp": "modelos/fusion_lbp.pkl", "fusiongiros30": "modelos/fusion_giros30.pkl", "fusionlbpgiros30": "modelos/fusion_lbp_giros30.pkl"}[base])   # los cuatro últimos: E41
     else: raise SystemExit("Detector desconocido: " + nombre)
     _det[nombre] = f; return f
 

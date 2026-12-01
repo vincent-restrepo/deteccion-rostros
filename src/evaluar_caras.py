@@ -1,7 +1,7 @@
 """Evalúa detectores de caras clásicos sobre WIDER (formato YOLO: images/*.jpg + labels/*.txt) con IoU>=0,5.
 Reporta recall y precisión en total y por tamaño de cara (alto en píxeles de la imagen original) y por número de caras.
 Uso: python src/evaluar_caras.py [N] [semilla] [detectores separados por coma: haar_0grados,giros_y_perfil,dlib_hog_x0,dlib_hog_x1,dlib_hog_x2,fusion,fusionmodelo_t<umbral>]
-DIVISION_EVAL=val (o train): la muestra sale solo de esa división de datos/division_wider.csv (E31). Sin la variable, de TODO WIDER, como en E7
+DIVISION_EVAL=val (o train): la muestra sale solo de esa división de datos/division_wider.csv (E41). Sin la variable, de TODO WIDER, como en E7
 (incluye train y test: por eso E7 no es estrictamente «de validación»). «test» no se acepta: es la prueba final.
 fusionmodelo_t<umbral>: detector combinado (src/detector_fusion.py) con el modelo de MODELO_EVAL (por defecto modelos/fusion_rapido.pkl)."""
 import sys, os, glob, random, json, time
@@ -60,7 +60,7 @@ if __name__ == "__main__":
     todos = {"haar_0grados": haar_solo, "giros_y_perfil": nuevo, "dlib_hog_x0": None, "dlib_hog_x1": None, "dlib_hog_x2": None, "fusion": fusion}
     for nombre in elegidos:
         fn = todos.get(nombre)
-        if nombre.startswith("fusionmodelo_t"):   # detector combinado de la cara principal con un modelo dado (E31)
+        if nombre.startswith("fusionmodelo_t"):   # detector combinado de la cara principal con un modelo dado (E41)
             from detector_fusion import cargar_detector; fn = cargar_detector(float(nombre.split("_t")[1]), os.environ.get("MODELO_EVAL", "modelos/fusion_rapido.pkl"))
         elif nombre not in todos: sys.exit("Detector desconocido: " + nombre)
         if nombre.startswith("dlib_hog_x"): fn = dlib_hog(int(nombre[-1]))
