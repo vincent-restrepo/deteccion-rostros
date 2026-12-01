@@ -189,3 +189,5 @@
 - 2026-12-01 (17:55): App: si la cámara no entrega cuadros (apagada, sin permiso u ocupada) la página muestra «Por favor activar cámara», y si el servicio se apaga muestra «La aplicación está apagada» en vez de dejar el último cuadro congelado; al volver, el video se reconecta solo. `/estado` trae el campo nuevo `camara` (ok o sin_camara, 2 s sin cuadros). Probado: app encendida, app apagada y fuente inexistente.
 
 - 2026-12-01 (17:20): Portada de la presentación: universidad definida (Universidad Nacional de Colombia, sede Medellín); se quita la fecha. Faltan los integrantes.
+
+- 2026-12-01 (17:30): Presentación: contraste de la barra superior arreglado. La barra, las cabeceras de tabla y los pasos oscuros usaban un color que se invertía con el modo oscuro del sistema (texto claro sobre fondo claro); ahora tienen un verde oscuro fijo y el texto de las pestañas es más claro. Revisado en modo claro y oscuro.
