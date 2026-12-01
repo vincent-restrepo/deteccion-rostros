@@ -10,6 +10,8 @@ Entrena con train, mide en val y **nunca toca test**. Puerta de M3: ser mejor qu
 Comandos (desde la raíz del repo; tarda ≈ 10–20 min y usa ≈ 2 GB de memoria):
   .venv/bin/python src/landmarks_m3.py comparar [semilla=1]          Windows: .venv\\Scripts\\python src\\landmarks_m3.py comparar 1
       → tablas en pantalla y copia en borradores/e32-bruto.log; resumen en datos/landmarks_m3.txt; mejor modelo en modelos/landmarks_m3.pkl (fuera de git)
+Modelo adoptado (D19, elegido después de ver val en E32): Ridge por punto + 1 paso de refinamiento. Para entrenarlo y guardarlo sin volver a elegir:
+  .venv/bin/python src/landmarks_m3.py entrenar [semilla=1] [pasos=1]   → modelos/landmarks_m3.pkl; repite su medición en val solo como comprobación
 Como biblioteca (para M4):  from landmarks_m3 import cargar_modelo;  pred = cargar_modelo();  P = pred(gris96)  # (15, 2) en píxeles, orden NOMBRES"""
 import sys, os, time
 import numpy as np, cv2
@@ -196,6 +198,26 @@ def cargar_modelo(ruta=RUTA_MODELO):
         return predecir_modelo(d, rasgos(g[None]), con_borde(g[None]))[0]
     return pred
 
+def entrenar(semilla=1, pasos=1):
+    """D19: entrena solo el método adoptado (Ridge por punto + `pasos` pasos de refinamiento) con train y lo guarda. No elige nada:
+    la medición en val se repite solo para comprobar que reproduce E32 (con 1 paso: 0,042 en los 15 puntos y 0,082 en los 4 básicos)."""
+    import joblib
+    t0 = time.time(); X, Y, nombres = cargar(); tr, va = indices("train"), indices("val")
+    ojos = (nombres.index("left_eye_center"), nombres.index("right_eye_center")); bas = [nombres.index(b) for b in BASICOS]
+    Xt, Yt, Xv, Yv = X[tr], Y[tr].astype(np.float64), X[va], Y[va].astype(np.float64)
+    anotar(f"Entrenando el modelo de D19: Ridge por punto + {pasos} paso(s) de refinamiento · semilla {semilla} · train {len(tr)} caras")
+    Ft, Fv, Xbt, Xbv = rasgos(Xt), rasgos(Xv), con_borde(Xt), con_borde(Xv)
+    mod_pp, hon = por_punto(Ft, Yt); P = np.stack([m.predict(Fv) for m in mod_pp], 1); lista = []
+    for n_paso in range(1, pasos + 1):
+        anotar(f"refinamiento, paso {n_paso}…"); mod_r, hon = refinar(Xbt, Yt, hon); lista.append(mod_r); P = aplicar_refinamiento(mod_r, Xbv, P)
+    nombre = f"Ridge por punto + {pasos} paso{'s' if pasos > 1 else ''} de refinamiento (D19)"; os.makedirs("modelos", exist_ok=True)
+    joblib.dump({"tipo": "por_punto", "puntos": mod_pp, "pasos": lista, "metodo": nombre, "nombres": nombres, "lado": LADO, "semilla": semilla}, RUTA_MODELO)
+    e = errores(P, Yv, ojos); comp = ~np.isnan(Yv).any((1, 2)); b = ~np.isnan(Yv[:, bas]).any((1, 2))
+    anotar(f"Guardado {RUTA_MODELO}: {nombre}. Comprobación en val (no se elige nada): NME 15 puntos {e[comp].mean():.3f} ({int(comp.sum())} caras), "
+           f"NME 4 básicos {e[b][:, bas].mean():.3f} ({int(b.sum())} caras); E32 dio 0,042 y 0,082 con 1 paso. {time.time() - t0:.0f} s")
+
 if __name__ == "__main__":
-    if len(sys.argv) < 2 or sys.argv[1] != "comparar": sys.exit(__doc__)
-    comparar(int(sys.argv[2]) if len(sys.argv) > 2 else 1)
+    import landmarks_m3 as mod   # así el modelo se guarda como landmarks_m3.RidgeLOO (con __main__ no se podría cargar desde otro script)
+    ordenes = {"comparar": mod.comparar, "entrenar": mod.entrenar}
+    if len(sys.argv) < 2 or sys.argv[1] not in ordenes: sys.exit(__doc__)
+    ordenes[sys.argv[1]](*[int(a) for a in sys.argv[2:]])
