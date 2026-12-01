@@ -183,3 +183,5 @@
 - 2026-11-29: E48 evaluó la variante de la app en 90 escenas externas de Open Images. Hubo 37 cajas falsas menos, cuatro tapados correctos menos y los mismos aciertos de desenfoque. Se conserva el modo opcional.
 
 - 2026-12-01 (12:50): Unidos los PRs #56, #57, #58 y #54 (con #55 ya unido, quedan 0 abiertos). Por petición de Vincent resolví yo los conflictos (se conservaron ambas partes en bitacora, experimentos y decisiones; app_blur.py con el modelo nuevo y --revisor-experimental). Renumeración para que no se repitan: #58 pasó a E41, D21 y D22; #54 pasó de E31–E37 a E42–E48. Todo compila.
+
+- 2026-12-01 (17:40): Base HTML de la presentación en `presentacion/index.html` (7 pestañas: portada, datos, modelos y métricas, transformaciones, arquitectura, límites, demo) según la reunión del 30 de nov: sin sección de resultados, demo al final, cada pestaña con su responsable por definir. La pestaña Demo incrusta la app local (probado con la cámara). Pendiente: imágenes antes/después sin personas, universidad/fecha/integrantes, que Fernán confirme la lectura de la tabla de la cascada, repartir pestañas.
