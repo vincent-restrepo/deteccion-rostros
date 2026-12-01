@@ -333,7 +333,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--fuente", default="0"); ap.add_argument("--puerto", type=int, default=8765)
     ap.add_argument("--detector", choices=["fusion", "haar"], default="fusion", help="fusion: detector combinado (E15, hace falta el modelo); haar: el anterior")
     ap.add_argument("--modelo", default="modelos/fusion_rapido.pkl"); ap.add_argument("--umbral", type=float, default=0.1, help="0,1 = modo privacidad (E14); 0,2 = menos falsos positivos")
-    ap.add_argument("--revisor-experimental", action="store_true", help="Activa la variante de reconocimiento E35")
+    ap.add_argument("--revisor-experimental", action="store_true", help="Activa la variante de reconocimiento E46")
     a = ap.parse_args(); fuente = int(a.fuente) if a.fuente.isdigit() else a.fuente
     ESTADO["fuente"] = str(fuente)
     REVISOR_EXPERIMENTAL = a.revisor_experimental

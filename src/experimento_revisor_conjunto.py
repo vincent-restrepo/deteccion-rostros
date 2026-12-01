@@ -1,4 +1,4 @@
-"""E35: compara el revisor original con las dos variantes combinadas."""
+"""E46: compara el revisor original con las dos variantes combinadas."""
 import argparse
 import json
 import random
@@ -77,12 +77,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     modos = parser.add_mutually_exclusive_group()
     modos.add_argument("--segunda-semilla", action="store_true")
-    modos.add_argument("--app", action="store_true", help="Comprueba la variante por el flujo de la app (E36)")
+    modos.add_argument("--app", action="store_true", help="Comprueba la variante por el flujo de la app (E47)")
     args = parser.parse_args()
     cv2.setNumThreads(1)
     datos = revisor.cargar("val", 600)
     if len(datos) != 600:
-        raise SystemExit("E35 requiere 600 imágenes de validación.")
+        raise SystemExit("E46 requiere 600 imágenes de validación.")
     modelo = cargar_modelo()
     if args.app:
         print(json.dumps(evaluar_app(datos, modelo), ensure_ascii=False, indent=2))

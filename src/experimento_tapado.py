@@ -1,4 +1,4 @@
-"""E33: prueba de contorno ovalado en candidatas de tapado del bosque."""
+"""E44: prueba de contorno ovalado en candidatas de tapado del bosque."""
 import argparse
 import json
 import pickle
@@ -46,7 +46,7 @@ def predecir(dato, modelo, img=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--calibracion", help="Predicciones opcionales de E32, en JSONL")
+    parser.add_argument("--calibracion", help="Predicciones opcionales de E43, en JSONL")
     parser.add_argument("--solo-calibracion", action="store_true")
     args = parser.parse_args()
     datos = revisor.cargar("val", 600)

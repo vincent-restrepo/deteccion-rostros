@@ -1,4 +1,4 @@
-"""E34: candidatas multiescala de desenfoque, evaluadas sobre calibración v2."""
+"""E45: candidatas multiescala de desenfoque, evaluadas sobre calibración v2."""
 import argparse
 import json
 import pickle
@@ -55,7 +55,7 @@ def comprobar(modelo, umbral, confianza):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--calibracion", help="Predicciones opcionales del combinado, en JSONL")
-    parser.add_argument("--comprobar", action="store_true", help="Ejecuta E34 con los cortes ya congelados")
+    parser.add_argument("--comprobar", action="store_true", help="Ejecuta E45 con los cortes ya congelados")
     args = parser.parse_args()
     with open(revisor.MODELO, "rb") as archivo:
         modelo = pickle.load(archivo)
@@ -66,7 +66,7 @@ def main():
         return
     datos = revisor.cargar("val", 150)
     if len(datos) != 150:
-        raise SystemExit("E34 requiere 150 imágenes de calibración.")
+        raise SystemExit("E45 requiere 150 imágenes de calibración.")
     if args.calibracion:
         with open(args.calibracion, encoding="utf-8") as archivo:
             previas = [json.loads(l) for l in archivo]

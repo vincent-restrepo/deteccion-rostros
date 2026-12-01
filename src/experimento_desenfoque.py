@@ -138,7 +138,7 @@ def main():
         raise SystemExit("Faltan archivos: " + ", ".join(faltan))
     muestras = revisor.cargar("val", 300)
     if len(muestras) != 300:
-        raise SystemExit("E31 requiere las primeras 300 imágenes de validación v2.")
+        raise SystemExit("E42 requiere las primeras 300 imágenes de validación v2.")
     with modelo.open("rb") as archivo:
         mod = pickle.load(archivo)
     calibracion = [preparar(m, mod) for m in muestras[:150]]

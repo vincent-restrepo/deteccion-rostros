@@ -1,4 +1,4 @@
-Calibración E34
+Calibración E45
 {
   "base": {
     "imagenes": 150,
@@ -1542,7 +1542,7 @@ Calibración E34
   ]
 }
 
-Comprobación E34
+Comprobación E45
 {
   "imagenes": 300,
   "imagenes_con_cambios": 6,

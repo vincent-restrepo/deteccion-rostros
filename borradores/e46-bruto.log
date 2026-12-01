@@ -1,4 +1,4 @@
-Comprobación E35 en las imágenes 301–600
+Comprobación E46 en las imágenes 301–600
 {
   "base": {
     "imagenes": 300,
@@ -100,7 +100,7 @@ Comprobación E35 en las imágenes 301–600
   }
 }
 
-Prueba complementaria E35 con semilla 37
+Prueba complementaria E46 con semilla 37
 {
   "base": {
     "imagenes": 116,

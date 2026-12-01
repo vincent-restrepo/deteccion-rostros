@@ -1,4 +1,4 @@
-"""Señales y candidatas de píxeles de los experimentos E33–E35."""
+"""Señales y candidatas de píxeles de los experimentos E44–E46."""
 import cv2
 import numpy as np
 
