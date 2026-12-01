@@ -1,0 +1,106 @@
+{
+  "base": {
+    "imagenes": 90,
+    "por_tipo": {
+      "desenfoque": {
+        "reales": 40,
+        "localizadas": 33,
+        "tipo_correcto": 30
+      },
+      "pixelado": {
+        "reales": 0,
+        "localizadas": 0,
+        "tipo_correcto": 0
+      },
+      "tapado": {
+        "reales": 25,
+        "localizadas": 22,
+        "tipo_correcto": 22
+      },
+      "ruido": {
+        "reales": 0,
+        "localizadas": 0,
+        "tipo_correcto": 0
+      }
+    },
+    "falsas": 120,
+    "falsas_por_imagen": 1.333,
+    "falsas_por_tipo": {
+      "desenfoque": 28,
+      "pixelado": 5,
+      "tapado": 81,
+      "ruido": 6
+    },
+    "desenfoque_por_forma": {
+      "rectangulo": {
+        "reales": 27,
+        "sin_caja": 3,
+        "otro_tipo": 3,
+        "tipo_correcto": 21
+      },
+      "ovalo": {
+        "reales": 13,
+        "sin_caja": 4,
+        "otro_tipo": 0,
+        "tipo_correcto": 9
+      }
+    },
+    "sin_edicion": 25,
+    "sin_edicion_con_alarma": 9
+  },
+  "experimental": {
+    "imagenes": 90,
+    "por_tipo": {
+      "desenfoque": {
+        "reales": 40,
+        "localizadas": 33,
+        "tipo_correcto": 30
+      },
+      "pixelado": {
+        "reales": 0,
+        "localizadas": 0,
+        "tipo_correcto": 0
+      },
+      "tapado": {
+        "reales": 25,
+        "localizadas": 18,
+        "tipo_correcto": 18
+      },
+      "ruido": {
+        "reales": 0,
+        "localizadas": 0,
+        "tipo_correcto": 0
+      }
+    },
+    "falsas": 83,
+    "falsas_por_imagen": 0.922,
+    "falsas_por_tipo": {
+      "desenfoque": 28,
+      "pixelado": 5,
+      "tapado": 44,
+      "ruido": 6
+    },
+    "desenfoque_por_forma": {
+      "rectangulo": {
+        "reales": 27,
+        "sin_caja": 3,
+        "otro_tipo": 3,
+        "tipo_correcto": 21
+      },
+      "ovalo": {
+        "reales": 13,
+        "sin_caja": 4,
+        "otro_tipo": 0,
+        "tipo_correcto": 9
+      }
+    },
+    "sin_edicion": 25,
+    "sin_edicion_con_alarma": 8
+  },
+  "formas": {
+    "desenfoque_rect": 27,
+    "desenfoque_ovalo": 13,
+    "tapado_rect": 16,
+    "tapado_ovalo": 9
+  }
+}

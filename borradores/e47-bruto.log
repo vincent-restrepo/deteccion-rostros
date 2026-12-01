@@ -1,0 +1,103 @@
+{
+  "base": {
+    "imagenes": 60,
+    "por_tipo": {
+      "desenfoque": {
+        "reales": 17,
+        "localizadas": 8,
+        "tipo_correcto": 8
+      },
+      "pixelado": {
+        "reales": 16,
+        "localizadas": 14,
+        "tipo_correcto": 14
+      },
+      "tapado": {
+        "reales": 16,
+        "localizadas": 9,
+        "tipo_correcto": 9
+      },
+      "ruido": {
+        "reales": 15,
+        "localizadas": 13,
+        "tipo_correcto": 13
+      }
+    },
+    "falsas": 44,
+    "falsas_por_imagen": 0.733,
+    "falsas_por_tipo": {
+      "desenfoque": 11,
+      "pixelado": 3,
+      "tapado": 30,
+      "ruido": 0
+    },
+    "desenfoque_por_forma": {
+      "rectangulo": {
+        "reales": 13,
+        "sin_caja": 6,
+        "otro_tipo": 0,
+        "tipo_correcto": 7
+      },
+      "ovalo": {
+        "reales": 4,
+        "sin_caja": 3,
+        "otro_tipo": 0,
+        "tipo_correcto": 1
+      }
+    },
+    "sin_edicion": 23,
+    "sin_edicion_con_alarma": 1
+  },
+  "experimental": {
+    "imagenes": 60,
+    "por_tipo": {
+      "desenfoque": {
+        "reales": 17,
+        "localizadas": 8,
+        "tipo_correcto": 8
+      },
+      "pixelado": {
+        "reales": 16,
+        "localizadas": 14,
+        "tipo_correcto": 14
+      },
+      "tapado": {
+        "reales": 16,
+        "localizadas": 9,
+        "tipo_correcto": 9
+      },
+      "ruido": {
+        "reales": 15,
+        "localizadas": 13,
+        "tipo_correcto": 13
+      }
+    },
+    "falsas": 26,
+    "falsas_por_imagen": 0.433,
+    "falsas_por_tipo": {
+      "desenfoque": 11,
+      "pixelado": 3,
+      "tapado": 12,
+      "ruido": 0
+    },
+    "desenfoque_por_forma": {
+      "rectangulo": {
+        "reales": 13,
+        "sin_caja": 6,
+        "otro_tipo": 0,
+        "tipo_correcto": 7
+      },
+      "ovalo": {
+        "reales": 4,
+        "sin_caja": 3,
+        "otro_tipo": 0,
+        "tipo_correcto": 1
+      }
+    },
+    "sin_edicion": 23,
+    "sin_edicion_con_alarma": 0
+  },
+  "prueba_1920": {
+    "cajas_en_limites": 1
+  }
+}

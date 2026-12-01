@@ -1,0 +1,155 @@
+{
+  "base": {
+    "fotos_limpias_con_alarma": 9,
+    "localizadas_total": 158,
+    "aciertos_pixelado": 47,
+    "aciertos_ruido": 55,
+    "aciertos_desenfoque": 16,
+    "falsas_total": 147,
+    "falsas_tapado": 94,
+    "falsas_pixelado": 20,
+    "aciertos_tapado": 35,
+    "falsas_desenfoque": 23,
+    "falsas_ruido": 10
+  },
+  "barrido": {
+    "5": {
+      "fotos_limpias_con_alarma": 4,
+      "localizadas_total": 144,
+      "aciertos_pixelado": 47,
+      "aciertos_ruido": 55,
+      "aciertos_desenfoque": 16,
+      "falsas_total": 70,
+      "falsas_tapado": 17,
+      "falsas_pixelado": 20,
+      "aciertos_tapado": 21,
+      "falsas_desenfoque": 23,
+      "falsas_ruido": 10
+    },
+    "10": {
+      "fotos_limpias_con_alarma": 4,
+      "localizadas_total": 144,
+      "aciertos_pixelado": 47,
+      "aciertos_ruido": 55,
+      "aciertos_desenfoque": 16,
+      "falsas_total": 69,
+      "falsas_tapado": 16,
+      "falsas_pixelado": 20,
+      "aciertos_tapado": 21,
+      "falsas_desenfoque": 23,
+      "falsas_ruido": 10
+    },
+    "15": {
+      "fotos_limpias_con_alarma": 4,
+      "localizadas_total": 142,
+      "aciertos_pixelado": 47,
+      "aciertos_ruido": 55,
+      "aciertos_desenfoque": 16,
+      "falsas_total": 69,
+      "falsas_tapado": 16,
+      "falsas_pixelado": 20,
+      "aciertos_tapado": 21,
+      "falsas_desenfoque": 23,
+      "falsas_ruido": 10
+    },
+    "20": {
+      "fotos_limpias_con_alarma": 4,
+      "localizadas_total": 142,
+      "aciertos_pixelado": 47,
+      "aciertos_ruido": 55,
+      "aciertos_desenfoque": 16,
+      "falsas_total": 68,
+      "falsas_tapado": 15,
+      "falsas_pixelado": 20,
+      "aciertos_tapado": 21,
+      "falsas_desenfoque": 23,
+      "falsas_ruido": 10
+    },
+    "25": {
+      "fotos_limpias_con_alarma": 4,
+      "localizadas_total": 141,
+      "aciertos_pixelado": 47,
+      "aciertos_ruido": 55,
+      "aciertos_desenfoque": 16,
+      "falsas_total": 68,
+      "falsas_tapado": 15,
+      "falsas_pixelado": 20,
+      "aciertos_tapado": 20,
+      "falsas_desenfoque": 23,
+      "falsas_ruido": 10
+    },
+    "30": {
+      "fotos_limpias_con_alarma": 4,
+      "localizadas_total": 141,
+      "aciertos_pixelado": 47,
+      "aciertos_ruido": 55,
+      "aciertos_desenfoque": 16,
+      "falsas_total": 66,
+      "falsas_tapado": 13,
+      "falsas_pixelado": 20,
+      "aciertos_tapado": 20,
+      "falsas_desenfoque": 23,
+      "falsas_ruido": 10
+    },
+    "40": {
+      "fotos_limpias_con_alarma": 3,
+      "localizadas_total": 140,
+      "aciertos_pixelado": 47,
+      "aciertos_ruido": 55,
+      "aciertos_desenfoque": 16,
+      "falsas_total": 64,
+      "falsas_tapado": 11,
+      "falsas_pixelado": 20,
+      "aciertos_tapado": 19,
+      "falsas_desenfoque": 23,
+      "falsas_ruido": 10
+    },
+    "50": {
+      "fotos_limpias_con_alarma": 2,
+      "localizadas_total": 140,
+      "aciertos_pixelado": 47,
+      "aciertos_ruido": 55,
+      "aciertos_desenfoque": 16,
+      "falsas_total": 61,
+      "falsas_tapado": 8,
+      "falsas_pixelado": 20,
+      "aciertos_tapado": 19,
+      "falsas_desenfoque": 23,
+      "falsas_ruido": 10
+    }
+  },
+  "origen_y_categoria": [
+    {
+      "Count": 15,
+      "Name": "bosque, acierto"
+    },
+    {
+      "Count": 1,
+      "Name": "bosque, otro_tipo"
+    },
+    {
+      "Count": 66,
+      "Name": "bosque, sin_solape_sustancial"
+    },
+    {
+      "Count": 11,
+      "Name": "bosque, solapa_tapado"
+    },
+    {
+      "Count": 20,
+      "Name": "regla, acierto"
+    },
+    {
+      "Count": 3,
+      "Name": "regla, otro_tipo"
+    },
+    {
+      "Count": 13,
+      "Name": "regla, sin_solape_sustancial"
+    },
+    {
+      "Count": 4,
+      "Name": "regla, solapa_pixelado"
+    }
+  ]
+}

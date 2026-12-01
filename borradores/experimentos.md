@@ -465,3 +465,95 @@ NME por punto (selección; cada punto sobre las caras de val que lo tienen):
 
   Coincide con la medición sobre el caché (0,817 / 0,811), dentro del margen.
 - **Resultado:** gana «LBP 80 px + giros ±30°»: +2,5 puntos en WIDER y +2,6 en Open Images, con los mismos falsos positivos. **Cumple la meta de recall de D21 y no cumple la de tiempo** (+0,87 s en un hilo, alrededor de +50 %). El equipo eligió priorizar la métrica (D22) y pasa a ser el modelo de la app. La mayor parte de la mejora viene de los giros; lo que agrega la cascada está dentro del margen. `test`, `WIDER_val` y FDDB siguen sin tocar.
+
+## E42 · 2026-11-29 · Candidatas y verificación de desenfoque
+
+- Pregunta: ¿sumar las cajas de desenfoque de las reglas y verificar la caída de nitidez en el contorno recupera zonas con menos falsas alarmas?
+- Método: comparar el combinado E29, el combinado con verificación de desenfoque y el combinado con verificación más candidatas de reglas. La verificación compara la energía del Laplaciano en bandas dentro y fuera de la caja, exige respaldo en varios lados y usa dos escalas de suavizado.
+- Datos: v2 de cuatro tipos, validación generada con semilla 2. Calibración en las primeras 150 imágenes y comprobación en las siguientes 150, con el umbral congelado. No se usa test.
+- Métricas: localización a IoU ≥ 0,5, aciertos de ubicación y tipo por clase, falsas por imagen y fotos naturales con alarma. Se informa por separado si cada desenfoque carece de caja con IoU suficiente o tiene una caja con otro tipo.
+- Resultado (Windows, OpenCV 4.10.0, scikit-learn 1.9.1 y predicción en un hilo): se reprodujo E29 en las 150 imágenes de comprobación, con 158/242 zonas localizadas, 106 falsas, precisión 0,598, tipo correcto 0,962 y alarma en 7/45 fotos sin edición. De los 62 desenfoques, 24 tuvieron caja con IoU ≥ 0,5 y 21 también tuvieron el tipo correcto.
+- Verificación sola, umbral 0 elegido en calibración: en comprobación, desenfoques localizados 23/62, tipo correcto 20/62, cajas falsas 101 (0,673 por imagen, frente a 0,707), de las cuales 11 fueron etiquetadas como desenfoque (antes 16). Hubo alarma en las mismas 7/45 fotos sin editar.
+- Verificación más rescate: ningún umbral pasó el criterio en calibración. Las fotos sin edición con alarma fueron 10–12 según el umbral, frente a 9 en la base. No se probó esta variante en la partición de comprobación.
+- Diagnóstico y decisión de integración: de los 41 desenfoques sin acierto completo en la base, 38 quedaron sin caja emparejada y 3 tuvieron otro tipo. Entre óvalos, 7/26 tuvieron ubicación y tipo correctos, frente a 14/36 en rectángulos. Tapado concentró 71 de las 106 cajas falsas. El filtro solo intercambia un desenfoque correcto por cinco falsas menos y el rescate no pasó calibración. Las variantes quedan como experimento. El siguiente ensayo debe medir la cobertura de candidatas ovaladas y estudiar por separado las falsas cajas de tapado.
+- Límites: el paquete contiene 600 imágenes y los orígenes registrados apuntan a WIDER. E42 usa 300 imágenes de una sola semilla. Sin prueba con otra semilla ni evaluación final. Salida cruda: `borradores/e42-bruto.log`.
+
+### Ejecutar E42 en PowerShell
+
+Con las imágenes de validación v2 y el modelo local de cuatro tipos indicados en [la guía de reproducción](guia-reproducir.md), correr desde la raíz:
+
+```powershell
+python src/experimento_desenfoque.py
+```
+
+El informe JSON muestra los resultados del revisor combinado original y de las dos variantes. En cada variante se elige el umbral que más desenfoques localiza y etiqueta correctamente en las primeras 150 imágenes, sujeto a que no suban ni las cajas falsas ni las fotos limpias con alarma. El desempate favorece menos cajas falsas. Si ninguna configuración pasa, el umbral queda en `null`. En las siguientes 150 imágenes se aplica el umbral elegido una sola vez. Evaluar el resultado por clase y por forma antes de integrar un cambio en la app.
+
+## E43 · 2026-11-29 · Diagnóstico exploratorio de falsas cajas de tapado
+
+- Datos: primeras 150 imágenes de validación v2 del paquete verificado en E42. Las 300 últimas quedan reservadas.
+- Método: registrar cada caja del combinado, distinguir si provino de las reglas o del bosque y emparejar a IoU ≥ 0,5. Para las cajas de tapado se midió la segunda mayor diferencia absoluta de medianas en bandas de 6 px, interior y exterior, en el tramo central de los cuatro lados.
+- Base: 35 tapados bien localizados y etiquetados; 147 falsas en total, 94 como tapado. De esas 94, 77 fueron del bosque (66 sin solape sustancial y 11 con solape parcial con un tapado real); 17 salieron de las reglas (13 sin solape sustancial y 4 con solape parcial con un pixelado real). Solape sustancial significa IoU ≥ 0,1 para este diagnóstico.
+- Resultado exploratorio: exigir al menos 5 niveles de gris en el segundo lado con mayor contraste en todas las cajas de tapado redujo las falsas de tapado de 94 a 17 y las alarmas en fotos limpias de 9 a 4, pero perdió 14 de 35 aciertos de tapado. Incluso un corte de 1 nivel perdió 11 aciertos. Aplicar un corte de 10 solo a cajas de las reglas conservó los 35 aciertos y quitó una falsa. Son resultados sobre las fotos usadas para explorar los umbrales.
+- Conclusión: priorizar las cajas de tapado del bosque, pero considerar una señal que también acepte tapados reales cuyo contraste no acompaña a los lados de la caja, como puede ocurrir con óvalos. El filtro directo queda descartado por la pérdida de aciertos. No se integraron cambios ni se usó la reserva.
+
+## E44 · 2026-11-29 · Contraste en contorno ovalado para tapado
+
+- Pregunta: ¿comparar bandas a ambos lados de un contorno elíptico permite rechazar falsas cajas de tapado del bosque conservando los aciertos?
+- Protocolo: comparar el contraste rectangular de E43 con un contraste elíptico a distintas escalas de la caja, tomando el mejor respaldo de ambos. Calibrar sobre las primeras 150 fotos. Solo se evalúa en las últimas 300 si, en calibración, conserva los aciertos de tapado y reduce falsas sin aumentar las fotos sin edición con alarma.
+
+- Extensión exploratoria tras el barrido inicial: si el contorno carece de contraste, se permite que una confianza alta del clasificador de tipo respalde la caja. Se calibra este segundo umbral en las mismas 150 fotos y se mantiene el criterio de paso a la reserva.
+
+- Calibración: con contorno solo, el umbral más bajo (0,01) perdió un tapado correcto. Con el respaldo de confianza, se eligieron contorno ≥ 0,01 o confianza de tipo ≥ 0,95. Se conservaron 35 tapados correctos y bajaron las falsas de 147 a 82 y las fotos limpias con alarma de 9 a 6.
+- Comprobación: últimas 300 fotos (301–600), con el criterio congelado. Falsas totales 220 → 159 (0,733 → 0,530 por foto), falsas de tapado 128 → 67, fotos limpias con alarma 23/116 → 13/116. Tapados bien localizados y etiquetados 74/112 → 73/112. Desenfoque 46/109, pixelado 83/102 y ruido 86/110 en ambas variantes.
+- Conclusión: el cambio reduce falsas alarmas con un costo de un tapado correcto en la reserva. Queda como candidato de evaluación. La app tiene un paso de unión y puede reescalar fotos grandes, por lo que las cifras corresponden al combinado evaluado y falta confirmar el efecto en el flujo de la app y con otra semilla.
+- Reproducción: desde la raíz, `python src/experimento_tapado.py` con los datos y modelo de E42. Salida cruda en `borradores/e44-bruto.log`.
+
+### Diagnóstico de candidatas de desenfoque en calibración
+
+Con las mismas 150 fotos y buscando la mejor coincidencia por etiqueta real (sin emparejamiento exclusivo), 14 de 22 desenfoques ovalados quedaron sin ninguna caja con IoU ≥ 0,1. Otros dos solo tuvieron coincidencia parcial (0,1 ≤ IoU < 0,5) y seis tuvieron caja de desenfoque con IoU ≥ 0,5. En rectángulos, de 39 casos hubo 15 sin solape sustancial, nueve parciales, cinco con caja de otro tipo a IoU ≥ 0,5 y diez con caja de desenfoque a IoU ≥ 0,5. En esta muestra, el problema dominante en óvalos fue que el combinado no propuso una caja cercana.
+
+## E45 · 2026-11-29 · Candidatas multiescala para desenfoque
+
+- Pregunta: ¿se recuperan desenfoques ovalados usando componentes de baja nitidez a varias escalas, sin exigir el relleno rectangular de las reglas actuales?
+- Exploración: mapear la caída local de energía del Laplaciano, agrupar las zonas de baja nitidez, medir consistencia del contraste centro-contorno y añadir cajas sin duplicar las del revisor. Usar las primeras 150 fotos del paquete y el combinado como referencia. Solo pasar a otra partición si aumentan los desenfoques correctos sin aumentar las falsas ni las fotos limpias con alarma.
+
+- Extensión exploratoria en calibración: verificar las candidatas con el bosque de tipo ya entrenado, usando como segundo corte su probabilidad de desenfoque. El resto de detecciones conserva su orden y prioridad.
+
+- Tras calibración se congela respaldo ≥ 4 y probabilidad de desenfoque ≥ 0,8. Entre los cortes empatados se eligió el primer par del barrido. Comparar los cambios en las últimas 300 fotos, previamente utilizadas en E44 para tapado, con predicción pareada solo donde pueda aparecer una candidata nueva. Fuera de esas fotos el cambio es cero por construcción. Esta comprobación es sobre la misma semilla.
+
+- Resultado de calibración: las propuestas geométricas cubrieron 9 de 16 óvalos sin caja a IoU ≥ 0,5 y 10 de 24 rectángulos sin caja. La cobertura ignora filtros y duplicados. En el barrido geométrico el corte 5 sumó un acierto y una falsa. Con el clasificador y el par congelado se pasó de 16 a 17 desenfoques correctos, con 147 falsas y nueve fotos limpias con alarma en ambos casos.
+- Resultado en las 300 fotos de comprobación: seis cambiaron. Cuatro candidatas nuevas acertaron (todas ovaladas) y dos fueron falsas, sin alarmas nuevas en fotos limpias. Sumado a la base de E44, equivale a 46 → 50 de 109 desenfoques bien ubicados y etiquetados y 220 → 222 falsas totales. La variante de tapado E44 se midió por separado, por lo que no se suman sus resultados para inferir una métrica conjunta.
+- Conclusión: se recuperaron óvalos, con un costo de dos falsas cajas. El cambio queda experimental y requiere otra semilla antes de considerarlo confirmado.
+- Reproducción: `python src/experimento_candidatas_desenfoque.py` y `python src/experimento_candidatas_desenfoque.py --comprobar`. Datos y modelo de E42. Salida cruda en `borradores/e45-bruto.log`.
+
+## E46 · 2026-11-29 · Revisor con las dos variantes
+
+- Pregunta: ¿aplicar el filtro de tapado de E44 y añadir las candidatas de E45 recupera desenfoques y reduce las falsas alarmas en la misma corrida?
+- Protocolo: combinado base a 0,95 frente a la variante conjunta en las imágenes 301–600. Primero se verifica el tapado del bosque con contorno ≥ 0,01 o confianza ≥ 0,95; luego se añaden cajas de desenfoque con respaldo ≥ 4, probabilidad ≥ 0,8 e IoU < 0,3 con las cajas aceptadas. Ambos cortes se congelaron en sus experimentos. La muestra ya se usó en E44 y E45, por lo que falta otra semilla para confirmar generalización.
+
+- Prueba complementaria de semilla 37: reutilizar únicamente las fotos sin ediciones de las últimas 300 que tengan una caja facial anotada. Barajar sin reemplazo; aplicar un desenfoque a las primeras 35 y un tapado a las siguientes 35, con forma, intensidad y margen sorteados. Conservar el resto limpias. Usar las ediciones de la app, codificar las editadas en JPEG y evaluar los mismos cortes. Esto prueba otras alteraciones sobre escenas conocidas y no sustituye una validación con escenas nuevas.
+
+- Resultado con semilla 37: 116 imágenes (35 con desenfoque, 35 con tapado y 46 intactas). Falsas totales 82 → 45 (0,707 → 0,388 por imagen), falsas de tapado 56 → 19, fotos limpias con alarma 9/46 → 5/46. Desenfoques correctos 16/35 en ambas variantes; tapados correctos 23/35 → 22/35. Esta prueba respalda la reducción de falsas y no reproduce una ganancia de desenfoque.
+
+- Resultado en las 300 fotos: desenfoques bien localizados y etiquetados 46/109 → 50/109; los aciertos nuevos fueron cuatro ovalados (19/46 → 23/46). Cajas falsas totales 220 → 161 (0,733 → 0,537 por foto); falsas de tapado 128 → 67, falsas de desenfoque 32 → 34. Fotos limpias con alarma 23/116 → 13/116. Tapados correctos 74/112 → 73/112. Pixelado (83/102) y ruido (86/110) conservaron sus aciertos.
+- Interpretación: la variante conjunta logró ambos objetivos en las 300 fotos. La reducción de cajas falsas volvió a aparecer con ediciones nuevas de semilla 37, pero en esa prueba la recuperación de desenfoques fue nula. Queda pendiente validar con escenas nuevas y por el flujo de la app, que puede reescalar y unir cajas.
+- Reproducción desde la raíz: `python src/experimento_revisor_conjunto.py` y `python src/experimento_revisor_conjunto.py --segunda-semilla`. Salida cruda en `borradores/e46-bruto.log`.
+
+## E47 · 2026-11-29 · Variante experimental en Reconocer transformación
+
+- Protocolo: habilitar E46 mediante `--revisor-experimental` y comparar el flujo de reconocimiento con unión de cajas en 60 fotos (una de cada cinco desde la 301), con cortes de E46 congelados. Además ejecutar una prueba técnica a 1920 px para comprobar que las cajas vuelven a las coordenadas originales. Esta muestra reutiliza escenas de E46.
+
+- Resultados: cajas falsas 44 → 26 (0,733 → 0,433 por foto) y fotos limpias con alarma 1/23 → 0/23. Los aciertos por tipo fueron iguales: desenfoque 8/17, tapado 9/16, pixelado 14/16 y ruido 13/15. Las 18 falsas menos fueron de tapado.
+- Verificación técnica: la imagen de 1920 × 1080 mantuvo sus dimensiones y la caja obtenida quedó dentro de sus límites. El modo predeterminado produjo los mismos píxeles y regiones que el código anterior en una foto del paquete y en su versión a 1920 px. El servidor local devolvió HTTP 200 para POST /reconocer y GET /reconocida.jpg con el modo experimental y el modelo cargado.
+- Reproducción: `python src/experimento_revisor_conjunto.py --app`. Salida cruda en `borradores/e47-bruto.log`. Para usar el modo desde la app, `python src/app_blur.py --revisor-experimental`. Falta medir en escenas nuevas anotadas.
+
+## E48 · 2026-11-29 · Reconocimiento en una muestra externa de Open Images
+
+- Protocolo congelado antes de la evaluación: 90 imágenes de la partición de validación pública de Open Images, escogidas sin reemplazo con semilla 73, de escenas con caja facial humana. Excluir cajas de grupo y exigir cara de al menos 48 px de alto. Asignar 40 desenfoques, 25 tapados y 25 fotos intactas. Las ediciones usan la función de la app y se conservan las cajas exactas para IoU ≥ 0,5. Comparar el revisor original y el experimental por el flujo de la app, con unión y cortes de E46, sin reajustarlos. Guardar imágenes y registros individuales fuera del repositorio. Las ediciones son sintéticas.
+
+- Selección: ordenar por ID, barajar con semilla 73, usar la caja facial de mayor área entre las no agrupadas que cubren al menos el 6 % de la altura y exigir ≥48 px de alto y ≥16 px de ancho tras descargar. Se comprobaron los 90 ID contra `division_openimages.csv` y los dHash contra ambas divisiones versionadas. Cero ID repetidos y cero distancias ≤6 bits (mínima: 8). Los ID y los JPG quedan en el espacio local de trabajo.
+- Fuente: [descarga oficial de Open Images V7](https://storage.googleapis.com/openimages/web/download_v7.html), [anotaciones de cajas de validación](https://storage.googleapis.com/openimages/v5/validation-annotations-bbox.csv) y archivos de CVDF. Un segundo sorteo con semilla 73 asignó el tipo, la forma, los parámetros de edición y la calidad JPEG de las fotos editadas.
+
+- Resultado en la app: 90 fotos, con 40 desenfoques (13 óvalos), 25 tapados (9 óvalos) y 25 intactas. Cajas falsas 120 → 83 (1,333 → 0,922 por foto), todas las descartadas tenían etiqueta de tapado (81 → 44). Fotos intactas con alarma 9/25 → 8/25. Desenfoques correctos 30/40 → 30/40, con 9/13 óvalos correctos en ambos casos. Tapados correctos 22/25 → 18/25.
+- Conclusión: el descenso de falsas se repite en escenas externas, pero se pierden cuatro tapados correctos y no se reproduce la mejora de desenfoque. La variante sigue siendo opcional y no se ajustaron umbrales con esta muestra. Las ediciones se aplicaron a una cara por foto, con un solo sorteo; quedaron fuera pixelado y ruido como ediciones reales.
+- Salida cruda en `borradores/e48-bruto.log`. Las utilidades locales de selección y evaluación son `preparar_open_images_e37.py` y `evaluar_open_images_e37.py` en la carpeta de trabajo de la sesión.

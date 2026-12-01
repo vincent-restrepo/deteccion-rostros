@@ -163,3 +163,21 @@
 - 2026-11-30 (19:00): E41: cascada LBP 2–3 veces más rápida con numpy en bloque (mismo resultado bit a bit), pero no basta. Prueba de concepto con el motor LBP de OpenCV en C++ (exportación verificada): con cara mínima ~80 px quedaría cerca de la meta, pero exige reentrenar con clasificadores de dos hojas (cambia D21). Pendiente decidir.
 - 2026-11-30 (21:20): E41 medido sin reentrenar (val completa, umbral 0,1). Base 0,786/0,789; + giros ±30° 0,810/0,808 (+0,58 s); + LBP 80 px 0,803/0,793 (+0,29 s); + LBP 80 + giros 0,817/0,811 (+0,87 s). Ninguna variante cumple +0,1 s. Decisión para el equipo.
 - 2026-12-01: D22/E41 cerrado: el equipo elige «LBP 80 px + giros ±30°» (modelos/fusion_lbp_giros30.pkl, ahora el de la app). De punta a punta en val completa, umbral 0,1: 0,812 / 0,813 frente a 0,787 / 0,787 de la base, mismos falsos positivos; ~50 % más lento (no cumple la meta de tiempo).
+
+- 2026-11-29: Registrado E42 para evaluar recuperación de desenfoques y rechazo de falsas alarmas, con la referencia E29 de cuatro tipos.
+
+- 2026-11-29: Implementado el comparador de E42 en `src/experimento_desenfoque.py`, con calibración y comprobación separadas y candidatos clásicos de las reglas de píxeles.
+
+- 2026-11-29: Ejecutado E42 con el paquete verificado del equipo. E29 reproducido. Verificar solo quitó cinco falsas cajas y perdió un desenfoque correcto. Rescatar cajas no pasó calibración. Resultados y salida cruda registrados.
+
+- 2026-11-29: E43 revisó las falsas cajas de tapado de calibración. El bosque originó 77 de 94. La comprobación de bordes quitó muchas falsas, pero también demasiados tapados correctos. Los datos de comprobación quedaron reservados.
+
+- 2026-11-29: Ejecutado E44. En 300 fotos reservadas el respaldo de contorno o confianza redujo 61 falsas cajas, a cambio de un tapado correcto. Resultados archivados y variante disponible como experimento.
+
+- 2026-11-29: E45 añadió cuatro aciertos ovalados y dos falsas cajas en 300 fotos, con cortes fijados en calibración. La variante se mantiene en evaluación.
+
+- 2026-11-29: E46 combinó los cambios de tapado y búsqueda de desenfoque. En 300 fotos recuperó cuatro desenfoques y eliminó 59 cajas falsas. Con semilla 37 redujo las falsas en 37, sin recuperar desenfoques adicionales. Resultados archivados.
+
+- 2026-11-29: E47 conectó E46 a la app con una opción experimental. En 60 fotos, la unión de cajas conservó los aciertos y dejó 18 falsas menos. Verificadas las rutas HTTP y el reescalado.
+
+- 2026-11-29: E48 evaluó la variante de la app en 90 escenas externas de Open Images. Hubo 37 cajas falsas menos, cuatro tapados correctos menos y los mismos aciertos de desenfoque. Se conserva el modo opcional.

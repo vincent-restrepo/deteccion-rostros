@@ -45,6 +45,8 @@ Por defecto la app usa el **detector combinado** de la cara principal (E15) si e
 
 **Reconocer transformación (parte B en la app):** tras «Guardar captura» aparece el botón «Siguiente: reconocer transformación →». Abre una segunda pantalla con la foto capturada; «Reconocer transformación» la analiza y dibuja un contorno rojo, con rótulo, donde detecta difusión (desenfoque), ruido, pixelado, tapado o colores reducidos. El reconocedor recibe **solo los píxeles de la foto** (no el modo, ni los parámetros, ni las cajas de la edición): `src/reconocer_transformacion.py`. Necesita `modelos/revisor_v2.pkl` (ver `borradores/guia-reproducir.md`); sin él, la app avisa. Sus límites están en E24. El botón «Comprobar metadatos» muestra lo que lleva el archivo (EXIF, comentarios, bytes extra, palabras de tipo o de caja) para demostrar que no hay pistas: `src/comprobar_metadatos.py`, E25.
 
+Para probar la variante experimental del revisor (E46–E47), inicia con `python src/app_blur.py --revisor-experimental` y usa el mismo botón «Reconocer transformación».
+
 Abre <http://localhost:8765>. A la derecha eliges el filtro en un menú (desenfoque, pixelado, tapado sólido, ruido) y mueves su slider. «Guardar captura» deja la imagen en `salidas_demo/` (esa carpeta **no** se sube a git). En macOS, la primera vez el sistema te pide permiso para usar la cámara.
 
 ## 3. Datos (no vienen en el repo)

@@ -14,6 +14,8 @@ from ediciones import editar
 import reconocer_transformacion as RT
 import comprobar_metadatos as CM
 
+REVISOR_EXPERIMENTAL = False
+
 # --- parámetros (privacidad: falso negativo peor que falso positivo, D2) ---
 VENTANA, MIN_VOTOS = 4, 1   # en DETECCIONES (≈2,5 por segundo): se esconde desde la primera vez que se ve (falso negativo peor, D2)
 RETENER = 4                 # detecciones (≈1,6 s) que se sigue escondiendo una cara tras perderla
@@ -359,7 +361,7 @@ class H(BaseHTTPRequestHandler):
             with LOCK: ruta = ULTIMA_CAPTURA
             if not ruta or not os.path.exists(ruta): return self._json({"error": "Primero toma una captura."})
             if not RT.disponible(): return self._json({"error": "Falta el modelo del revisor (modelos/revisor_v2.pkl). Cómo entrenarlo: borradores/guia-reproducir.md."})
-            t0 = time.time(); out, rs = RT.reconocer(cv2.imread(ruta)); ok, jpg = cv2.imencode(".jpg", out, [cv2.IMWRITE_JPEG_QUALITY, 90])
+            t0 = time.time(); out, rs = RT.reconocer(cv2.imread(ruta), experimental=REVISOR_EXPERIMENTAL); ok, jpg = cv2.imencode(".jpg", out, [cv2.IMWRITE_JPEG_QUALITY, 90])
             with LOCK: RECONOCIDA = jpg.tobytes()
             self._json({"n": len(rs), "segundos": round(time.time() - t0, 1), "regiones": [{"tipo": r["tipo"], "nombre": r["nombre"], "caja": [int(v) for v in r["region"]]} for r in rs]})
         elif self.path == "/metadatos":
@@ -374,8 +376,10 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--fuente", default="0"); ap.add_argument("--puerto", type=int, default=8765)
     ap.add_argument("--detector", choices=["fusion", "haar"], default="fusion", help="fusion: detector combinado (E15, hace falta el modelo); haar: el anterior")
     ap.add_argument("--modelo", default="modelos/fusion_lbp_giros30.pkl", help="por defecto LBP 80 px + giros ±30° (D22); si falta, modelos/fusion_rapido.pkl"); ap.add_argument("--umbral", type=float, default=0.1, help="0,1 = modo privacidad (E14); 0,2 = menos falsos positivos")
+    ap.add_argument("--revisor-experimental", action="store_true", help="Activa la variante de reconocimiento E46")
     a = ap.parse_args(); fuente = int(a.fuente) if a.fuente.isdigit() else a.fuente
     ESTADO["fuente"] = str(fuente)
+    REVISOR_EXPERIMENTAL = a.revisor_experimental
     if a.detector == "fusion":
         if a.modelo == "modelos/fusion_lbp_giros30.pkl" and not os.path.exists(a.modelo) and os.path.exists("modelos/fusion_rapido.pkl"):
             print(f"AVISO: falta {a.modelo} (D22, ver borradores/guia-reproducir.md); uso modelos/fusion_rapido.pkl.", flush=True); a.modelo = "modelos/fusion_rapido.pkl"
