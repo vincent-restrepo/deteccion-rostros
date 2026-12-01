@@ -191,3 +191,5 @@
 - 2026-12-01 (17:20): Portada de la presentación: universidad definida (Universidad Nacional de Colombia, sede Medellín); se quita la fecha. Faltan los integrantes.
 
 - 2026-12-01 (17:30): Presentación: contraste de la barra superior arreglado. La barra, las cabeceras de tabla y los pasos oscuros usaban un color que se invertía con el modo oscuro del sistema (texto claro sobre fondo claro); ahora tienen un verde oscuro fijo y el texto de las pestañas es más claro. Revisado en modo claro y oscuro.
+
+- 2026-12-01 (17:50): Presentación: las fórmulas de las cuatro transformaciones y de la región R pasaron a MathML (renderizadas como matemáticas, sin librerías ni internet). Desenfoque con la definición del núcleo gaussiano y la regla de k; revisadas contra src/ediciones.py. Revisado en el navegador.

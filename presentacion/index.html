@@ -66,6 +66,9 @@ td.n,th.n{text-align:right;white-space:nowrap}
 .pared{border-top:4px dashed var(--verde);margin:28px 0 8px}
 .pared+p{color:var(--verde);font-weight:700;margin:0 0 20px}
 .formula{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--tarjeta);border:1px solid var(--borde);border-left:6px solid var(--verde);padding:12px 16px;font-size:16px;overflow-x:auto;margin:10px 0}
+.formula-m{background:var(--tarjeta);border:1px solid var(--borde);border-left:6px solid var(--verde);padding:12px 16px;margin:10px 0;overflow-x:auto}
+.formula-m math{font-size:1.45em;margin:6px 0}
+.formula-m p{font-size:15px;color:var(--suave);margin:8px 0 0}
 .marco{display:flex;align-items:center;justify-content:center;min-height:150px;border:2px dashed var(--borde);color:var(--suave);background:var(--tarjeta);font-size:15px;text-align:center;padding:12px}
 .pendiente{background:var(--aviso);border:1px solid var(--avisoborde);border-radius:6px;padding:12px 16px;margin:16px 0;font-size:16px}
 .pendiente b{color:inherit}
@@ -220,19 +223,55 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--tarjeta)
   <h2>Foto y fórmula de cada una</h2>
   <p class="sub">La región alterada es la caja de la cara agrandada por un margen (x ± ancho·margen), en rectángulo o en óvalo.</p>
 
-  <div class="tarjetas">
+  <div class="tarjetas" style="grid-template-columns:repeat(auto-fit,minmax(480px,1fr))">
     <div class="tarjeta"><h3>Pixelado</h3>
       <div class="marco">[imagen antes / después]</div>
-      <div class="formula">cada píxel del bloque b×b = media(píxeles del bloque), b = 16 por defecto</div></div>
+      <div class="formula-m"><math display="block"><mrow>
+<msup><mi>I</mi><mo>′</mo></msup><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo><mo>=</mo>
+<mfrac><mn>1</mn><msup><mi>b</mi><mn>2</mn></msup></mfrac>
+<munder><mo>∑</mo><mrow><mo>(</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo>)</mo><mo>∈</mo><mi>B</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo></mrow></munder>
+<mi>I</mi><mo>(</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo>)</mo></mrow></math>
+<p>B(x, y) es el bloque de b × b píxeles que contiene al píxel (x, y). Por defecto b = 16.</p></div></div>
     <div class="tarjeta"><h3>Desenfoque</h3>
       <div class="marco">[imagen antes / después]</div>
-      <div class="formula">reducir a 1/4 → Gauss dos veces con núcleo k = máx(3, ancho·fuerza/8), impar → volver al tamaño</div></div>
+      <div class="formula-m"><math display="block"><mrow>
+<msup><mi>I</mi><mo>′</mo></msup><mo>=</mo>
+<msub><mo>↑</mo><mn>4</mn></msub><mo>(</mo><msub><mi>G</mi><mi>k</mi></msub><mo>∗</mo><mo>(</mo><msub><mi>G</mi><mi>k</mi></msub><mo>∗</mo><msub><mo>↓</mo><mn>4</mn></msub><mi>I</mi><mo>)</mo><mo>)</mo></mrow></math>
+<math display="block"><mrow>
+<msub><mi>G</mi><mi>σ</mi></msub><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo><mo>=</mo>
+<mfrac><mn>1</mn><mrow><mn>2</mn><mi>π</mi><msup><mi>σ</mi><mn>2</mn></msup></mrow></mfrac>
+<msup><mi>e</mi><mrow><mo>−</mo><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn><msup><mi>σ</mi><mn>2</mn></msup></mrow></mfrac></mrow></msup></mrow></math>
+<math display="block"><mrow>
+<mi>k</mi><mo>=</mo><mi mathvariant="normal">máx</mi><mo>(</mo><mn>3</mn><mo>,</mo><mo>⌊</mo><mfrac><mrow><mi>w</mi><mo>·</mo><mi>f</mi></mrow><mn>8</mn></mfrac><mo>⌋</mo><mo>)</mo><mo>,</mo>
+<mspace width="1em"/><mi>σ</mi><mo>=</mo><mn>0,3</mn><mo>(</mo><mfrac><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow><mn>2</mn></mfrac><mo>−</mo><mn>1</mn><mo>)</mo><mo>+</mo><mn>0,8</mn></mrow></math>
+<p>↓<sub>4</sub> reduce la región a 1/4 (promedio por área) y ↑<sub>4</sub> la devuelve a su tamaño (interpolación bilineal). ∗ es la convolución, w el ancho de la región, f la fuerza y k el tamaño del núcleo, que se redondea al siguiente impar.</p></div></div>
     <div class="tarjeta"><h3>Tapado</h3>
       <div class="marco">[imagen antes / después]</div>
-      <div class="formula">todos los píxeles de la región = un color fijo (negro, blanco, promedio o aleatorio)</div></div>
+      <div class="formula-m"><math display="block"><mrow>
+<msup><mi>I</mi><mo>′</mo></msup><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo><mo>=</mo>
+<mo>{</mo><mtable columnalign="left left">
+<mtr><mtd><mi>c</mi></mtd><mtd><mtext>si </mtext><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo><mo>∈</mo><mi>R</mi></mtd></mtr>
+<mtr><mtd><mi>I</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo></mtd><mtd><mtext>si no</mtext></mtd></mtr>
+</mtable></mrow></math>
+<p>c es un color fijo (negro, blanco, el promedio de la región o uno aleatorio) y R es la región de la cara.</p></div></div>
     <div class="tarjeta"><h3>Ruido</h3>
       <div class="marco">[imagen antes / después]</div>
-      <div class="formula">salida = (1 − a)·imagen + a·ruido, con a = ruido/100 y ruido uniforme en 0–255</div></div>
+      <div class="formula-m"><math display="block"><mrow>
+<msup><mi>I</mi><mo>′</mo></msup><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo><mo>=</mo>
+<mo>(</mo><mn>1</mn><mo>−</mo><mi>a</mi><mo>)</mo><mo>·</mo><mi>I</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo><mo>+</mo><mi>a</mi><mo>·</mo><mi>N</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo></mrow></math>
+<math display="block"><mrow>
+<mi>N</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo><mo>∼</mo><mi>U</mi><mo>{</mo><mn>0</mn><mo>,</mo><mo>…</mo><mo>,</mo><mn>255</mn><mo>}</mo><mo>,</mo>
+<mspace width="1em"/><mi>a</mi><mo>=</mo><mfrac><mtext>ruido</mtext><mn>100</mn></mfrac></mrow></math>
+<p>Con a = 1 no queda nada de la cara; con a = 0 la imagen no cambia. El ruido se saca por separado para cada píxel y canal.</p></div></div>
+  </div>
+
+
+  <div class="bloque">
+    <h3>La región R</h3>
+    <div class="formula-m"><math display="block"><mrow>
+    <msup><mrow><mo>(</mo><mfrac><mrow><mi>x</mi><mo>−</mo><msub><mi>c</mi><mi>x</mi></msub></mrow><msub><mi>r</mi><mi>x</mi></msub></mfrac><mo>)</mo></mrow><mn>2</mn></msup><mo>+</mo>
+    <msup><mrow><mo>(</mo><mfrac><mrow><mi>y</mi><mo>−</mo><msub><mi>c</mi><mi>y</mi></msub></mrow><msub><mi>r</mi><mi>y</mi></msub></mfrac><mo>)</mo></mrow><mn>2</mn></msup><mo>≤</mo><mn>1</mn></mrow></math>
+    <p>Óvalo (desenfoque, tapado y ruido): la elipse inscrita en la caja de la cara agrandada, con centro (c<sub>x</sub>, c<sub>y</sub>) y semiejes r<sub>x</sub>, r<sub>y</sub>. En el pixelado la región es el rectángulo, alineado a la cuadrícula de bloques.</p></div>
   </div>
 
   <div class="bloque">
