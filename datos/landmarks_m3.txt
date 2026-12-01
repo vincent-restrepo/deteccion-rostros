@@ -1,0 +1,36 @@
+Landmarks M3 · 15 puntos · medido en val (nunca test) · semilla 1
+train 4935 caras (1508 completas); val 1057 (321 completas, 1048 con los 4 básicos)
+
+| Método | NME 15 puntos (321 caras completas) | NME 4 básicos (1048 caras) | mejora en los 4 básicos contra M2 (IC 95 %) | caras completas con error < 0,10 | RMSE px | ms por cara |
+|---|---|---|---|---|---|---|
+| Piso: forma media | 0.104 | 0.148 | -0.063 a -0.056 | 0.583 | 3.91 | 0.0 |
+| M2: Ridge · HOG+LBP, 4 puntos (E31) | — | 0.088 | — | — | — | 0.7 |
+| Ridge por punto | 0.046 | 0.088 | -0.001 a +0.000 | 0.944 | 2.45 | 1.0 |
+| Ridge, solo caras completas | 0.041 | 0.121 | -0.035 a -0.030 | 0.956 | 3.07 | 0.7 |
+| PCA de la forma (12 componentes) | 0.044 | 0.120 | -0.035 a -0.029 | 0.953 | 3.07 | 0.7 |
+| Ridge por punto + 1 paso de refinamiento | 0.042 | 0.082 | +0.005 a +0.007 | 0.960 | 2.32 | 1.7 |
+| Ridge por punto + 2 pasos de refinamiento | 0.042 | 0.082 | +0.005 a +0.007 | 0.960 | 2.31 | 2.3 |
+
+NME por punto (cada punto sobre las caras de val que lo tienen):
+
+| Punto | caras en val | Piso: forma media | M2: Ridge · HOG+LBP, 4 puntos (E31) | Ridge por punto | Ridge, solo caras completas | PCA de la forma (12 componentes) | Ridge por punto + 1 paso de refinamiento | Ridge por punto + 2 pasos de refinamiento |
+|---|---|---|---|---|---|---|---|---|
+| left_eye_center | 1056 | 0.118 | 0.078 | 0.078 | 0.089 | 0.089 | 0.071 | 0.071 |
+| right_eye_center | 1056 | 0.111 | 0.070 | 0.071 | 0.079 | 0.079 | 0.065 | 0.065 |
+| left_eye_inner_corner | 338 | 0.067 | — | 0.033 | 0.030 | 0.035 | 0.031 | 0.031 |
+| left_eye_outer_corner | 339 | 0.085 | — | 0.040 | 0.036 | 0.040 | 0.035 | 0.035 |
+| right_eye_inner_corner | 338 | 0.066 | — | 0.035 | 0.032 | 0.036 | 0.032 | 0.032 |
+| right_eye_outer_corner | 338 | 0.091 | — | 0.041 | 0.038 | 0.041 | 0.036 | 0.036 |
+| left_eyebrow_inner_end | 338 | 0.095 | — | 0.051 | 0.047 | 0.050 | 0.048 | 0.048 |
+| left_eyebrow_outer_end | 332 | 0.106 | — | 0.055 | 0.052 | 0.053 | 0.052 | 0.052 |
+| right_eyebrow_inner_end | 338 | 0.097 | — | 0.050 | 0.049 | 0.051 | 0.047 | 0.047 |
+| right_eyebrow_outer_end | 333 | 0.114 | — | 0.055 | 0.053 | 0.056 | 0.052 | 0.052 |
+| nose_tip | 1057 | 0.181 | 0.102 | 0.102 | 0.190 | 0.188 | 0.096 | 0.096 |
+| mouth_left_corner | 338 | 0.133 | — | 0.052 | 0.051 | 0.054 | 0.042 | 0.040 |
+| mouth_right_corner | 339 | 0.135 | — | 0.053 | 0.053 | 0.055 | 0.042 | 0.040 |
+| mouth_center_top_lip | 338 | 0.133 | — | 0.052 | 0.051 | 0.054 | 0.044 | 0.044 |
+| mouth_center_bottom_lip | 1050 | 0.186 | 0.108 | 0.108 | 0.131 | 0.130 | 0.103 | 0.103 |
+
+Mejor en val (por NME de los 15 puntos): Ridge, solo caras completas (NME 0.041). Puerta de M3: NO: en los 4 básicos da 0.121 contra 0.088 de M2 (intervalo de la mejora -0.035 a -0.030); según la estrategia, se para en M3 y se documenta. Guardado en modelos/landmarks_m3.pkl.
+Nota: el mejor se eligió mirando val (se compararon 5 métodos: optimismo pequeño); test sin tocar.
+Tiempo total: 156 s

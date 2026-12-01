@@ -318,5 +318,32 @@ E1, E2, … con configuración y resultado. (Los resultados E1, E3, E5 y E6 del 
 - Método: `src/landmarks_m3.py comparar 1`. Rasgos de M2 (HOG + LBP uniforme). Ridge con el alfa elegido dejando uno fuera en forma cerrada (lo mismo que hace RidgeCV; comprobado contra reentrenar sin cada fila). Se comparan: (1) un Ridge por punto, cada uno con las caras que tienen ese punto; (2) un solo Ridge para los 15 puntos con las caras completas; (3) PCA de la forma con las caras completas (k = menor número de componentes con ≥ 95 % de la varianza en train) y Ridge sobre los coeficientes; (4) el Ridge por punto + 1 y 2 pasos de refinamiento local: HOG de un parche de 32×32 alrededor de cada punto → corrección de ese punto, entrenado con las posiciones del paso anterior predichas dejando uno fuera. Referencias: forma media (piso) y M2 reentrenado igual que en E31.
 - Métrica: NME de los 15 puntos sobre las caras de val completas; NME de los 4 básicos sobre las caras de val que los tienen; NME por punto; % de caras completas con error < 0,10; RMSE en píxeles; ms por cara. Intervalo del 95 % de la mejora contra M2 en los 4 básicos (bootstrap pareado, 2.000 remuestreos). Semilla 1. No hay separación por tamaño de cara: todas son recortes de 96×96.
 - Puerta (`estrategia-landmarks.md`): el mejor método por NME de los 15 puntos es mejor que M2 en los 4 básicos (el intervalo de la mejora no incluye 0). Si no, se para en M3 y se documenta.
-- Resultado: **pendiente de correr** (definido antes de mirar los datos). Salida cruda: `borradores/e32-bruto.log` (la escribe el script); resumen: `datos/landmarks_m3.txt`. El script se probó de punta a punta solo con un dataset sintético del mismo formato (sin valor como resultado): ≈ 2,5 min y 1,7 GB de memoria.
+- Resultado (corrido por Carlos el 2026-11-30 en Windows, Python 3.13; train 4.935 caras, 1.508 con los 15 puntos; val 1.057, 321 completas y 1.048 con los 4 básicos; semilla 1; 156 s). Salida cruda: `borradores/e32-bruto.log`; resumen completo, con el NME de cada uno de los 15 puntos: `datos/landmarks_m3.txt`.
+
+| Método | NME 15 puntos (321 caras completas) | NME 4 básicos (1.048 caras) | mejora en los 4 básicos contra M2 (IC 95 %) | caras completas con error < 0,10 | RMSE px | ms por cara |
+|---|---|---|---|---|---|---|
+| Piso: forma media | 0,104 | 0,148 | −0,063 a −0,056 | 0,583 | 3,91 | — |
+| M2: Ridge · HOG+LBP, 4 puntos (E31) | — | 0,088 | — | — | — | 0,7 |
+| Ridge por punto | 0,046 | 0,088 | −0,001 a +0,000 | 0,944 | 2,45 | 1,0 |
+| Ridge, solo caras completas | **0,041** | 0,121 | −0,035 a −0,030 | 0,956 | 3,07 | 0,7 |
+| PCA de la forma (12 componentes, 95,3 %) | 0,044 | 0,120 | −0,035 a −0,029 | 0,953 | 3,07 | 0,7 |
+| Ridge por punto + 1 paso de refinamiento | 0,042 | **0,082** | **+0,005 a +0,007** | **0,960** | 2,32 | 1,7 |
+| Ridge por punto + 2 pasos de refinamiento | 0,042 | 0,082 | +0,005 a +0,007 | 0,960 | 2,31 | 2,3 |
+
+NME por punto (selección; cada punto sobre las caras de val que lo tienen):
+
+| Punto (caras en val) | Piso | Ridge por punto | Solo caras completas | Por punto + 1 paso |
+|---|---|---|---|---|
+| Ojo izquierdo, centro (1.056) | 0,118 | 0,078 | 0,089 | 0,071 |
+| Ojo derecho, centro (1.056) | 0,111 | 0,071 | 0,079 | 0,065 |
+| Punta de la nariz (1.057) | 0,181 | 0,102 | 0,190 | 0,096 |
+| Labio inferior, centro (1.050) | 0,186 | 0,108 | 0,131 | 0,103 |
+| Esquinas internas de los ojos (338) | 0,067 · 0,066 | 0,033 · 0,035 | 0,030 · 0,032 | 0,031 · 0,032 |
+| Extremos de las cejas (332–338) | 0,095–0,114 | 0,050–0,055 | 0,047–0,053 | 0,047–0,052 |
+| Esquinas de la boca (338–339) | 0,133 · 0,135 | 0,052 · 0,053 | 0,051 · 0,053 | 0,042 · 0,042 |
+
+- **Puerta de M3, según la regla registrada antes de correr: NO.** La regla escoge el método con menor NME en los 15 puntos: «Ridge, solo caras completas» (0,041). En los 4 básicos ese método da 0,121 contra 0,088 de M2 (la mejora va de −0,035 a −0,030): es peor.
+- Lectura: (1) Los cinco métodos superan con amplitud el piso en los 15 puntos (0,104 → 0,041–0,046). (2) Los modelos entrenados solo con las 1.508 caras completas ganan un poco en los 11 puntos que solo tienen esas caras, pero pierden mucho en los 4 básicos sobre todas las caras; lo peor es la nariz (0,190, peor que el piso: 0,181). Las caras completas parecen ser un subconjunto distinto del resto: el piso da 0,104 sobre ellas y 0,148 en los 4 básicos sobre todas. Esto es una lectura de las cifras; no se revisaron las imágenes. (3) PCA de la forma no mejora al modelo directo (0,044 contra 0,041). (4) El Ridge por punto reproduce exactamente a M2 en los 4 básicos (0,088), como se esperaba: es una buena comprobación del script. (5) **Un paso de refinamiento local mejora a M2 en los 4 básicos** (0,082; la mejora va de +0,005 a +0,007) y queda a 0,001 del mejor en los 15 puntos (0,042 contra 0,041; no se midió el intervalo de esa diferencia). Lo que más mejora son las esquinas de la boca (0,052 → 0,042). El segundo paso no aporta nada.
+- **Advertencia (protocolo):** el refinamiento de 1 paso se identificó como la mejor opción *después* de mirar val. Si se adopta, es una elección posterior a la prueba y se declara así; la confirmación honesta sería `test`, una sola vez, al final del proyecto. La regla de selección registrada (NME de los 15 puntos sobre 321 caras) no miraba la misma población que la puerta (4 básicos sobre 1.048 caras): fue un error de diseño del experimento.
+- Modelo guardado por el script: «Ridge, solo caras completas» (el que escogió la regla). Decisión pendiente (Carlos y equipo): seguir la regla al pie de la letra (se para en M3 y M4 usa el modelo de M2, que sí pasó su puerta) o adoptar el refinamiento de 1 paso declarado como elección posterior.
 - Límites: el mejor se elige mirando val (5 métodos: optimismo pequeño); los 11 puntos no básicos solo tienen ≈ 1.500 caras de entrenamiento y ≈ 320 de validación; caras frontales recortadas, no cámara; una sola semilla.

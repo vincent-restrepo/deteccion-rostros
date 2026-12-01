@@ -147,3 +147,5 @@
 - 2026-11-30 (19:20): E31 corrido (Carlos): Ridge sobre HOG+LBP baja el NME de los 4 puntos de 0,148 (piso) a 0,088 en val (IC 95 % de la mejora: +0,056 a +0,064); **puerta de M2 superada**. Haar de ojos es peor que el piso y el espejo no ayudó. Corregido un error de codificación al guardar el resumen en Windows. Siguiente: M3 (15 puntos).
 
 - 2026-11-30 (19:35): Landmarks M3 (Carlos): nuevo `src/landmarks_m3.py` (15 puntos: Ridge por punto, caras completas, PCA de la forma y refinamiento local en 1 y 2 pasos) y E32 registrado antes de correr. Rama `trabajo/landmarks-m3`, encima de la de M2 (PR #55). Falta correrlo y anotar el resultado.
+
+- 2026-11-30 (19:55): E32 corrido (Carlos): 15 puntos con NME 0,041–0,046 frente al piso de 0,104. **Puerta de M3 según la regla registrada: NO** (el ganador por 15 puntos, solo caras completas, es peor que M2 en los 4 básicos: 0,121 contra 0,088). El Ridge por punto + 1 paso de refinamiento sí mejora a M2 (0,082) y queda a 0,001 del mejor en 15 puntos, pero se identificó después de ver val. Decisión pendiente sobre cuál usar en M4.
