@@ -145,3 +145,5 @@
 - 2026-11-30 (18:55): Landmarks M2 (Carlos): nuevo `src/landmarks.py` (HOG/LBP + Ridge, k-NN, ExtraTrees; líneas base forma media y Haar de ojos) y E31 registrado antes de correr. Falta correrlo con Facial Keypoints y anotar el resultado (puerta: superar claramente el piso 0,148).
 
 - 2026-11-30 (19:20): E31 corrido (Carlos): Ridge sobre HOG+LBP baja el NME de los 4 puntos de 0,148 (piso) a 0,088 en val (IC 95 % de la mejora: +0,056 a +0,064); **puerta de M2 superada**. Haar de ojos es peor que el piso y el espejo no ayudó. Corregido un error de codificación al guardar el resumen en Windows. Siguiente: M3 (15 puntos).
+
+- 2026-11-30 (19:35): Landmarks M3 (Carlos): nuevo `src/landmarks_m3.py` (15 puntos: Ridge por punto, caras completas, PCA de la forma y refinamiento local en 1 y 2 pasos) y E32 registrado antes de correr. Rama `trabajo/landmarks-m3`, encima de la de M2 (PR #55). Falta correrlo y anotar el resultado.
