@@ -13,14 +13,21 @@ HGB = dict(max_iter=500, learning_rate=0.05, early_stopping=True, validation_fra
 for _kv in filter(None, os.environ.get("HGB", "").split(",")): _k, _v = _kv.split("="); HGB[_k] = (None if _v == "None" else float(_v) if "." in _v else int(_v) if _v.lstrip("-").isdigit() else _v)   # HGB="max_leaf_nodes=63,l2_regularization=1.0" cambia los hiperparámetros del segundo paso (E19)
 CACHE = os.environ.get("CACHE_FUSION", "datos/cache_fusion.pkl"); AUSENTE = df.AUSENTE; FUENTES = df.FUENTES
 
+def _fuentes_cache():
+    """Todas las fuentes; sin modelos/cascada_lbp.pkl, todas menos lbp_propia (se suma después con AGREGAR=lbp_propia … agregar, E31)."""
+    import cascada_lbp
+    return set(df.ORDEN) if os.path.exists(cascada_lbp.RUTA_MODELO) else set(df.ORDEN) - {"lbp_propia"}
+
 def _cands(m):
     g, cajas, _ = hs.cargar_img(m)
     if g is None: return None
-    return {"ruta": m["ruta"], "dataset": m["dataset"], "cajas": cajas, "cands": df.candidatas(g)}
+    return {"ruta": m["ruta"], "dataset": m["dataset"], "cajas": cajas, "cands": df.candidatas(g, _fuentes_cache())}
+
+AGREGAR = tuple(f for f in os.environ.get("AGREGAR", "").split(",") if f) or df.NUEVAS   # AGREGAR="dlib_rot_mas30,lbp_propia": calcula solo esas (E31); por defecto, todas las NUEVAS
 
 def _nuevas(d):
     g, _, _ = hs.cargar_img({"ruta": d["ruta"], "cajas": []})
-    return df.candidatas(g, set(df.NUEVAS)) if g is not None else []
+    return df.candidatas(g, set(AGREGAR)) if g is not None else []
 
 def _grupos(args):
     d, usar = args[0], args[1]; tabla = args[2] if len(args) > 2 else None; g, _, _ = hs.cargar_img({"ruta": d["ruta"], "cajas": []})
@@ -41,6 +48,7 @@ if __name__ == "__main__":
     modo = sys.argv[1] if len(sys.argv) > 1 else ""
     if modo == "cache":
         n = int(sys.argv[2]) if len(sys.argv) > 2 else 1000; nv = int(sys.argv[3]) if len(sys.argv) > 3 else 5000
+        if "lbp_propia" not in _fuentes_cache(): print("AVISO: falta modelos/cascada_lbp.pkl; el caché va sin lbp_propia (súmala luego con AGREGAR=lbp_propia … agregar)", flush=True)
         _, _, resto = hs.partir_train(); rng = random.Random(1); ent = []
         for d in ("wider", "openimages"):
             xs = [m for m in resto if m["dataset"] == d]; rng.shuffle(xs); ent += xs[:n]
@@ -86,14 +94,14 @@ if __name__ == "__main__":
                         r[d["dataset"]][0] += int(cajas.index(pr) in usado); r[d["dataset"]][1] += fp; r[d["dataset"]][2] += 1
                     fila[str(umbral)] = {k: {"recall_principal": round(a / n, 3), "fp_por_imagen": round(f / n, 3)} for k, (a, f, n) in r.items()}
                 res[nombre] = fila; print(nombre, json.dumps(fila, ensure_ascii=False), flush=True)
-    elif modo == "agregar":   # ablacion_fusion.py agregar [caché de entrada.pkl ...]: calcula SOLO las fuentes nuevas (df.NUEVAS) y las suma a las candidatas guardadas
+    elif modo == "agregar":   # ablacion_fusion.py agregar [caché de entrada.pkl ...]: calcula SOLO las fuentes nuevas (df.NUEVAS, o las de AGREGAR) y las suma a las candidatas guardadas
         for ruta in (sys.argv[2:] or [CACHE]):
             z = pickle.load(open(ruta, "rb")); t0 = time.time()
             for clave in ("entrenamiento", "validacion"):
                 lista = z[clave]
                 if not lista: continue
                 with ProcessPoolExecutor() as ex: nuevas = list(ex.map(_nuevas, lista, chunksize=4))
-                for d, n in zip(lista, nuevas): d["cands"] = [c for c in d["cands"] if c[1] not in df.NUEVAS] + (n or [])
+                for d, n in zip(lista, nuevas): d["cands"] = [c for c in d["cands"] if c[1] not in AGREGAR] + (n or [])
                 print(ruta, clave, len(lista), f"({time.time() - t0:.0f} s)", flush=True)
             pickle.dump(z, open(ruta, "wb"))
     elif modo == "correccion":   # ablacion_fusion.py correccion : mide en ENTRENAMIENTO el sesgo de caja de cada fuente y lo guarda en datos/correccion_cajas.json

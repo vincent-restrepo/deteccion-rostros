@@ -1,0 +1,50 @@
+=== lun 30/11/2026 20:14:18,48 copia del cache y agregar lbp_propia con cara minima 40 
+datos\cache_fusion_e31_lbp40.pkl entrenamiento 2000 (1081 s)
+datos\cache_fusion_e31_lbp40.pkl validacion 2353 (2172 s)
+=== lun 30/11/2026 20:14:18,48 copia del cache y agregar lbp_propia con cara minima 80 
+datos\cache_fusion_e31_lbp80.pkl entrenamiento 2000 (246 s)
+datos\cache_fusion_e31_lbp80.pkl validacion 2353 (531 s)
+=== lun 30/11/2026 20:59:24,14 correccion con cara minima 40 
+escrito datos/correccion_cajas.json {'dlib': ([-0.0064, 0.0509, 1.0885, 0.8247], 1670), 'dlib_clahe': ([-0.0051, 0.0501, 1.0915, 0.8287], 1680), 'dlib_espejo': ([0.0057, 0.0498, 1.0852, 0.8222], 1684), 'dlib_rot_mas': ([-0.0106, 0.0509, 1.0838, 0.8214], 1600), 'dlib_rot_menos': ([-0.0067, 0.0514, 1.0777, 0.8198], 1634), 'dlib_rot_mas30': ([-0.0121, 0.0603, 1.0675, 0.8085], 1481), 'dlib_rot_menos30': ([-0.0009, 0.0623, 1.064, 0.8089], 1516), 'dlib_pad': ([-0.0031, 0.0505, 1.0938, 0.8269], 1672), 'haar': ([-0.0022, -0.0064, 1.1803, 0.8822], 1148), 'hogsvm': ([-0.0025, -0.0047, 1.0849, 0.8258], 1474), 'lbp_propia': ([-0.0013, -0.0082, 1.2536, 0.9409], 1557), 'haar_perfil': ([0.0057, -0.0239, 1.3898, 1.0194], 960), 'dlib_rot_90': ([0.0004, -0.013, 0.9755, 0.7954], 243), 'dlib_rot_270': ([-0.003, -0.04, 1.0209, 0.8366], 215)}
+fila vieja dlib: original [-0.0064, 0.0509, 1.0885, 0.8247] | recalculada aquí [-0.0064, 0.0509, 1.0885, 0.8247] | máx. diferencia 0.0000
+fila vieja dlib_clahe: original [-0.0051, 0.0501, 1.0915, 0.8287] | recalculada aquí [-0.0051, 0.0501, 1.0915, 0.8287] | máx. diferencia 0.0000
+fila vieja dlib_espejo: original [0.0057, 0.0498, 1.0852, 0.8222] | recalculada aquí [0.0057, 0.0498, 1.0852, 0.8222] | máx. diferencia 0.0000
+fila vieja dlib_pad: original [-0.0031, 0.0505, 1.0938, 0.8269] | recalculada aquí [-0.0031, 0.0505, 1.0938, 0.8269] | máx. diferencia 0.0000
+fila vieja dlib_rot_270: original [-0.003, -0.04, 1.0209, 0.8366] | recalculada aquí [-0.003, -0.04, 1.0209, 0.8366] | máx. diferencia 0.0000
+fila vieja dlib_rot_90: original [0.0004, -0.013, 0.9755, 0.7954] | recalculada aquí [0.0004, -0.013, 0.9755, 0.7954] | máx. diferencia 0.0000
+fila vieja dlib_rot_mas: original [-0.0106, 0.0509, 1.0838, 0.8214] | recalculada aquí [-0.0106, 0.0509, 1.0838, 0.8214] | máx. diferencia 0.0000
+fila vieja dlib_rot_menos: original [-0.0067, 0.0514, 1.0777, 0.8198] | recalculada aquí [-0.0067, 0.0514, 1.0777, 0.8198] | máx. diferencia 0.0000
+fila vieja haar: original [-0.0022, -0.0064, 1.1803, 0.8822] | recalculada aquí [-0.0022, -0.0064, 1.1803, 0.8822] | máx. diferencia 0.0000
+fila vieja haar_perfil: original [0.0057, -0.0239, 1.3898, 1.0194] | recalculada aquí [0.0057, -0.0239, 1.3898, 1.0194] | máx. diferencia 0.0000
+fila vieja hogsvm: original [-0.0026, -0.0046, 1.085, 0.8257] | recalculada aquí [-0.0025, -0.0047, 1.0849, 0.8258] | máx. diferencia 0.0001
+fila nueva dlib_rot_mas30: [-0.0121, 0.0603, 1.0675, 0.8085]
+fila nueva dlib_rot_menos30: [-0.0009, 0.0623, 1.064, 0.8089]
+fila nueva lbp_propia: [-0.0013, -0.0082, 1.2536, 0.9409]
+=== lun 30/11/2026 20:59:24,14 correccion con cara minima 80 
+escrito datos/correccion_cajas.json {'dlib': ([-0.0064, 0.0509, 1.0885, 0.8247], 1670), 'dlib_clahe': ([-0.0051, 0.0501, 1.0915, 0.8287], 1680), 'dlib_espejo': ([0.0057, 0.0498, 1.0852, 0.8222], 1684), 'dlib_rot_mas': ([-0.0106, 0.0509, 1.0838, 0.8214], 1600), 'dlib_rot_menos': ([-0.0067, 0.0514, 1.0777, 0.8198], 1634), 'dlib_rot_mas30': ([-0.0121, 0.0603, 1.0675, 0.8085], 1481), 'dlib_rot_menos30': ([-0.0009, 0.0623, 1.064, 0.8089], 1516), 'dlib_pad': ([-0.0031, 0.0505, 1.0938, 0.8269], 1672), 'haar': ([-0.0022, -0.0064, 1.1803, 0.8822], 1148), 'hogsvm': ([-0.0025, -0.0047, 1.0849, 0.8258], 1474), 'haar_perfil': ([0.0057, -0.0239, 1.3898, 1.0194], 960), 'dlib_rot_90': ([0.0004, -0.013, 0.9755, 0.7954], 243), 'lbp_propia': ([-0.001, -0.0099, 1.2674, 0.9531], 1532), 'dlib_rot_270': ([-0.003, -0.04, 1.0209, 0.8366], 215)}
+fila vieja dlib: original [-0.0064, 0.0509, 1.0885, 0.8247] | recalculada aquí [-0.0064, 0.0509, 1.0885, 0.8247] | máx. diferencia 0.0000
+fila vieja dlib_clahe: original [-0.0051, 0.0501, 1.0915, 0.8287] | recalculada aquí [-0.0051, 0.0501, 1.0915, 0.8287] | máx. diferencia 0.0000
+fila vieja dlib_espejo: original [0.0057, 0.0498, 1.0852, 0.8222] | recalculada aquí [0.0057, 0.0498, 1.0852, 0.8222] | máx. diferencia 0.0000
+fila vieja dlib_pad: original [-0.0031, 0.0505, 1.0938, 0.8269] | recalculada aquí [-0.0031, 0.0505, 1.0938, 0.8269] | máx. diferencia 0.0000
+fila vieja dlib_rot_270: original [-0.003, -0.04, 1.0209, 0.8366] | recalculada aquí [-0.003, -0.04, 1.0209, 0.8366] | máx. diferencia 0.0000
+fila vieja dlib_rot_90: original [0.0004, -0.013, 0.9755, 0.7954] | recalculada aquí [0.0004, -0.013, 0.9755, 0.7954] | máx. diferencia 0.0000
+fila vieja dlib_rot_mas: original [-0.0106, 0.0509, 1.0838, 0.8214] | recalculada aquí [-0.0106, 0.0509, 1.0838, 0.8214] | máx. diferencia 0.0000
+fila vieja dlib_rot_menos: original [-0.0067, 0.0514, 1.0777, 0.8198] | recalculada aquí [-0.0067, 0.0514, 1.0777, 0.8198] | máx. diferencia 0.0000
+fila vieja haar: original [-0.0022, -0.0064, 1.1803, 0.8822] | recalculada aquí [-0.0022, -0.0064, 1.1803, 0.8822] | máx. diferencia 0.0000
+fila vieja haar_perfil: original [0.0057, -0.0239, 1.3898, 1.0194] | recalculada aquí [0.0057, -0.0239, 1.3898, 1.0194] | máx. diferencia 0.0000
+fila vieja hogsvm: original [-0.0026, -0.0046, 1.085, 0.8257] | recalculada aquí [-0.0025, -0.0047, 1.0849, 0.8258] | máx. diferencia 0.0001
+fila nueva dlib_rot_mas30: [-0.0121, 0.0603, 1.0675, 0.8085]
+fila nueva dlib_rot_menos30: [-0.0009, 0.0623, 1.064, 0.8089]
+fila nueva lbp_propia: [-0.001, -0.0099, 1.2674, 0.9531]
+=== lun 30/11/2026 20:59:26,16 medir con cara minima 40 
+segundos por fuente: {'dlib': 1.264, 'dlib_clahe': 0.879, 'dlib_espejo': 0.518, 'dlib_rot': 0.795, 'haar': 0.547, 'hogsvm': 0.616}
+dlib+haar+hogsvm+haar_perfil+extra+corr {"0.2": {"wider": {"recall_principal": 0.779, "fp_por_imagen": 0.187}, "openimages": {"recall_principal": 0.778, "fp_por_imagen": 0.185}}, "0.1": {"wider": {"recall_principal": 0.786, "fp_por_imagen": 0.316}, "openimages": {"recall_principal": 0.789, "fp_por_imagen": 0.294}}}
+dlib+haar+hogsvm+haar_perfil+extra+corr+dlib_rot_mas30+dlib_rot_menos30 {"0.2": {"wider": {"recall_principal": 0.797, "fp_por_imagen": 0.153}, "openimages": {"recall_principal": 0.795, "fp_por_imagen": 0.166}}, "0.1": {"wider": {"recall_principal": 0.81, "fp_por_imagen": 0.289}, "openimages": {"recall_principal": 0.808, "fp_por_imagen": 0.285}}}
+dlib+haar+hogsvm+haar_perfil+extra+corr+lbp_propia {"0.2": {"wider": {"recall_principal": 0.782, "fp_por_imagen": 0.174}, "openimages": {"recall_principal": 0.782, "fp_por_imagen": 0.192}}, "0.1": {"wider": {"recall_principal": 0.795, "fp_por_imagen": 0.331}, "openimages": {"recall_principal": 0.795, "fp_por_imagen": 0.325}}}
+dlib+haar+hogsvm+haar_perfil+extra+corr+lbp_propia+dlib_rot_mas30+dlib_rot_menos30 {"0.2": {"wider": {"recall_principal": 0.801, "fp_por_imagen": 0.165}, "openimages": {"recall_principal": 0.799, "fp_por_imagen": 0.179}}, "0.1": {"wider": {"recall_principal": 0.813, "fp_por_imagen": 0.299}, "openimages": {"recall_principal": 0.81, "fp_por_imagen": 0.289}}}
+dlib {"0.2": {"wider": {"recall_principal": 0.725, "fp_por_imagen": 0.175}, "openimages": {"recall_principal": 0.702, "fp_por_imagen": 0.185}}, "0.1": {"wider": {"recall_principal": 0.733, "fp_por_imagen": 0.294}, "openimages": {"recall_principal": 0.717, "fp_por_imagen": 0.29}}}
+=== lun 30/11/2026 21:03:53,16 medir con cara minima 80 
+segundos por fuente: {'dlib': 1.264, 'dlib_clahe': 0.879, 'dlib_espejo': 0.518, 'dlib_rot': 0.795, 'haar': 0.547, 'hogsvm': 0.616}
+dlib+haar+hogsvm+haar_perfil+extra+corr+lbp_propia {"0.2": {"wider": {"recall_principal": 0.791, "fp_por_imagen": 0.188}, "openimages": {"recall_principal": 0.78, "fp_por_imagen": 0.205}}, "0.1": {"wider": {"recall_principal": 0.803, "fp_por_imagen": 0.333}, "openimages": {"recall_principal": 0.793, "fp_por_imagen": 0.334}}}
+dlib+haar+hogsvm+haar_perfil+extra+corr+lbp_propia+dlib_rot_mas30+dlib_rot_menos30 {"0.2": {"wider": {"recall_principal": 0.795, "fp_por_imagen": 0.178}, "openimages": {"recall_principal": 0.795, "fp_por_imagen": 0.188}}, "0.1": {"wider": {"recall_principal": 0.817, "fp_por_imagen": 0.315}, "openimages": {"recall_principal": 0.811, "fp_por_imagen": 0.314}}}
+=== lun 30/11/2026 21:05:49,75 FIN 

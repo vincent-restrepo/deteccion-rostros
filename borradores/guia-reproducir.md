@@ -55,8 +55,10 @@ Para cargar los datos en tu código: cara principal → `from conjunto_principal
 
 # Detector de la cara principal (≈ 15 min; receta completa en README.md §3b)
 .venv/bin/python src/hog_svm_cara.py entrenar 3000 1500 2 1
+.venv/bin/python src/cascada_lbp.py entrenar --horas-max 3                 # cascada LBP propia (D19/D20): ≈ 3 h, 18 etapas → modelos/cascada_lbp.pkl
 .venv/bin/python src/ablacion_fusion.py cache 1000 0
 .venv/bin/python src/ablacion_fusion.py modelo dlib+haar+hogsvm+haar_perfil+extra+corr modelos/fusion_rapido.pkl
+.venv/bin/python src/ablacion_fusion.py modelo dlib+haar+hogsvm+haar_perfil+extra+corr+lbp_propia+dlib_rot_mas30+dlib_rot_menos30 modelos/fusion_lbp_giros30.pkl   # el de la app (D20)
 
 # Revisor (parte B)
 REVISOR_V2=1 .venv/bin/python src/revisor.py entrenar 1500          # revisor entrenado v2 → modelos/revisor_v2.pkl (≈ 3 min)

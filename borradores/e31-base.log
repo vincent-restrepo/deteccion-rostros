@@ -1,0 +1,18 @@
+=== 30/11/2026 lun 12:12:52,30 hog_svm_cara entrenar 3000 1500 2 1 
+imágenes para positivos/negativos: 3000; para minar: 1500
+positivos 7580, negativos iniciales 23999 (16 s)
+ronda 0: 7580 positivos, 23999 negativos; exactitud de entrenamiento 0.950 (22 s)
+  falsos positivos minados: 29944
+ronda 1: 7580 positivos, 53943 negativos; exactitud de entrenamiento 0.938 (267 s)
+  falsos positivos minados: 375
+ronda 2: 7580 positivos, 54318 negativos; exactitud de entrenamiento 0.933 (500 s)
+guardado modelos/hogsvm_cara.npz
+=== 30/11/2026 lun 12:21:27,94 ablacion_fusion cache 1000 
+AVISO: falta modelos/cascada_lbp.pkl; el caché va sin lbp_propia (súmala luego con AGREGAR=lbp_propia … agregar)
+entrenamiento: 2000 (3518 s)
+validación: 2353 (7434 s)
+segundos por fuente: {'dlib': 1.264, 'dlib_clahe': 0.879, 'dlib_espejo': 0.518, 'dlib_rot': 0.795, 'haar': 0.547, 'hogsvm': 0.616}
+=== 30/11/2026 lun 14:26:00,37 ablacion_fusion modelo base rapida 
+guardado modelos\fusion_rapido.pkl con ['corr', 'dlib', 'extra', 'haar', 'haar_perfil', 'hogsvm']; árboles 165; grupos 31023
+=== 30/11/2026 lun 14:26:20,22 cascada_lbp prueba de 3 etapas 
+=== 30/11/2026 lun 14:38:47,35 FIN 

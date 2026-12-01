@@ -1,6 +1,9 @@
 """Evalúa detectores de caras clásicos sobre WIDER (formato YOLO: images/*.jpg + labels/*.txt) con IoU>=0,5.
 Reporta recall y precisión en total y por tamaño de cara (alto en píxeles de la imagen original) y por número de caras.
-Uso: python src/evaluar_caras.py [N] [semilla] [detectores separados por coma: haar_0grados,giros_y_perfil,dlib_hog_x0,dlib_hog_x1,dlib_hog_x2]"""
+Uso: python src/evaluar_caras.py [N] [semilla] [detectores separados por coma: haar_0grados,giros_y_perfil,dlib_hog_x0,dlib_hog_x1,dlib_hog_x2,fusion,fusionmodelo_t<umbral>]
+DIVISION_EVAL=val (o train): la muestra sale solo de esa división de datos/division_wider.csv (E31). Sin la variable, de TODO WIDER, como en E7
+(incluye train y test: por eso E7 no es estrictamente «de validación»). «test» no se acepta: es la prueba final.
+fusionmodelo_t<umbral>: detector combinado (src/detector_fusion.py) con el modelo de MODELO_EVAL (por defecto modelos/fusion_rapido.pkl)."""
 import sys, os, glob, random, json, time
 import cv2, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -8,6 +11,7 @@ from detector_caras import Detector
 RAIZ = "entradas/wider-yolo"
 MIN_ALCANCE = 48   # D1: las caras de menos de 48 px de alto quedan fuera de alcance: ni suman recall ni penalizan precisión
 ANCHO = 800
+DIVISION = os.environ.get("DIVISION_EVAL", "")
 haar = cv2.CascadeClassifier(cv2.data.haarcascades + "haarcascade_frontalface_alt2.xml")
 
 def etiquetas(ruta_txt, W, H):
@@ -42,13 +46,23 @@ def dlib_hog(sube):
 if __name__ == "__main__":
     n = int(sys.argv[1]) if len(sys.argv) > 1 else 120; sem = int(sys.argv[2]) if len(sys.argv) > 2 else 0
     from rutas import exigir; exigir(RAIZ, "Descarga WIDER: ver README.md, sección «Datos».")
-    imgs = sorted(glob.glob(f"{RAIZ}/images/*.jpg")); random.Random(sem).shuffle(imgs)
+    imgs = sorted(p.replace("\\", "/") for p in glob.glob(f"{RAIZ}/images/*.jpg"))   # en Windows glob devuelve «\»: sin esto no se encontraban las etiquetas
+    if DIVISION:
+        if DIVISION not in ("train", "val"): sys.exit(f"DIVISION_EVAL={DIVISION}: solo train o val («test» es la prueba final y no se usa aquí).")
+        import csv; exigir("datos/division_wider.csv", "Primero: python src/dividir_wider.py (ver README.md).")
+        quedan = {os.path.basename(r["ruta"]) for r in csv.DictReader(open("datos/division_wider.csv")) if r["division"] == DIVISION}
+        imgs = [f for f in imgs if os.path.basename(f) in quedan]
+    random.Random(sem).shuffle(imgs)
+    print(f"muestra: {DIVISION + ' (datos/division_wider.csv)' if DIVISION else 'todo WIDER, sin filtrar por división'}; {len(imgs)} imágenes candidatas; N {n}; semilla {sem}", flush=True)
     bins = [(0, 24), (24, 48), (48, 96), (96, 10**6)]
     res = {}
     elegidos = sys.argv[3].split(",") if len(sys.argv) > 3 else ["haar_0grados", "giros_y_perfil"]
     todos = {"haar_0grados": haar_solo, "giros_y_perfil": nuevo, "dlib_hog_x0": None, "dlib_hog_x1": None, "dlib_hog_x2": None, "fusion": fusion}
     for nombre in elegidos:
-        fn = todos[nombre]
+        fn = todos.get(nombre)
+        if nombre.startswith("fusionmodelo_t"):   # detector combinado de la cara principal con un modelo dado (E31)
+            from detector_fusion import cargar_detector; fn = cargar_detector(float(nombre.split("_t")[1]), os.environ.get("MODELO_EVAL", "modelos/fusion_rapido.pkl"))
+        elif nombre not in todos: sys.exit("Detector desconocido: " + nombre)
         if nombre.startswith("dlib_hog_x"): fn = dlib_hog(int(nombre[-1]))
         tp = fp = fn_ = 0; por = {b: [0, 0] for b in bins}; t0 = time.time(); usadas = 0
         for f in imgs:

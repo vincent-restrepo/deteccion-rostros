@@ -1,0 +1,40 @@
+imágenes: 4500 (partes 1 y 2 de partir_train; «resto» sin tocar: 6834)
+positivos 8000 (con espejo), negativos al azar 26999, rasgos MB-LBP 8464 (32 s)
+etapa 1: 13 débiles, acierto 0.9950, falsas 0.485, positivos 8000, negativos 16000 (64 s) — guardado
+  etapa 2: minados 12000 negativos; 40525915 de 91499984 ventanas sin cara pasan las 1 etapas (tasa de falsas acumulada 4.43e-01)
+etapa 2: 18 débiles, acierto 0.9951, falsas 0.500, positivos 7960, negativos 15920 (381 s) — guardado
+  etapa 3: minados 12000 negativos; 21866765 de 95370378 ventanas sin cara pasan las 2 etapas (tasa de falsas acumulada 2.29e-01)
+etapa 3: 20 débiles, acierto 0.9951, falsas 0.494, positivos 7921, negativos 15842 (788 s) — guardado
+  etapa 4: minados 12000 negativos; 11815853 de 96990421 ventanas sin cara pasan las 3 etapas (tasa de falsas acumulada 1.22e-01)
+etapa 4: 22 débiles, acierto 0.9951, falsas 0.475, positivos 7882, negativos 15764 (1265 s) — guardado
+  etapa 5: minados 12000 negativos; 6217929 de 93984038 ventanas sin cara pasan las 4 etapas (tasa de falsas acumulada 6.62e-02)
+etapa 5: 24 débiles, acierto 0.9950, falsas 0.499, positivos 7843, negativos 15686 (1782 s) — guardado
+  etapa 6: minados 12000 negativos; 3415089 de 95173019 ventanas sin cara pasan las 5 etapas (tasa de falsas acumulada 3.59e-02)
+etapa 6: 25 débiles, acierto 0.9950, falsas 0.494, positivos 7804, negativos 15608 (2360 s) — guardado
+  etapa 7: minados 12000 negativos; 1874097 de 94544960 ventanas sin cara pasan las 6 etapas (tasa de falsas acumulada 1.98e-02)
+etapa 7: 28 débiles, acierto 0.9951, falsas 0.475, positivos 7765, negativos 15530 (2937 s) — guardado
+  etapa 8: minados 12000 negativos; 1002408 de 93377309 ventanas sin cara pasan las 7 etapas (tasa de falsas acumulada 1.07e-02)
+etapa 8: 30 débiles, acierto 0.9951, falsas 0.464, positivos 7727, negativos 15454 (3593 s) — guardado
+  etapa 9: minados 12000 negativos; 557250 de 92654452 ventanas sin cara pasan las 8 etapas (tasa de falsas acumulada 6.01e-03)
+etapa 9: 30 débiles, acierto 0.9951, falsas 0.499, positivos 7689, negativos 15378 (4370 s) — guardado
+  etapa 10: minados 12000 negativos; 327352 de 93964522 ventanas sin cara pasan las 9 etapas (tasa de falsas acumulada 3.48e-03)
+etapa 10: 32 débiles, acierto 0.9950, falsas 0.481, positivos 7651, negativos 15302 (5045 s) — guardado
+  etapa 11: minados 11994 negativos; 184092 de 93534727 ventanas sin cara pasan las 10 etapas (tasa de falsas acumulada 1.97e-03)
+etapa 11: 33 débiles, acierto 0.9950, falsas 0.472, positivos 7613, negativos 15226 (5680 s) — guardado
+  etapa 12: minados 11973 negativos; 102057 de 94309867 ventanas sin cara pasan las 11 etapas (tasa de falsas acumulada 1.08e-03)
+etapa 12: 34 débiles, acierto 0.9951, falsas 0.479, positivos 7575, negativos 15150 (6821 s) — guardado
+  etapa 13: minados 11862 negativos; 59587 de 93236870 ventanas sin cara pasan las 12 etapas (tasa de falsas acumulada 6.39e-04)
+etapa 13: 34 débiles, acierto 0.9951, falsas 0.497, positivos 7538, negativos 15076 (7319 s) — guardado
+  etapa 14: minados 11466 negativos; 36545 de 92798843 ventanas sin cara pasan las 13 etapas (tasa de falsas acumulada 3.94e-04)
+etapa 14: 35 débiles, acierto 0.9951, falsas 0.485, positivos 7501, negativos 15002 (7816 s) — guardado
+  etapa 15: minados 10287 negativos; 20565 de 93930091 ventanas sin cara pasan las 14 etapas (tasa de falsas acumulada 2.19e-04)
+etapa 15: 35 débiles, acierto 0.9950, falsas 0.483, positivos 7464, negativos 14928 (8322 s) — guardado
+  etapa 16: minados 8577 negativos; 12462 de 96063692 ventanas sin cara pasan las 15 etapas (tasa de falsas acumulada 1.30e-04)
+etapa 16: 35 débiles, acierto 0.9950, falsas 0.499, positivos 7427, negativos 14854 (8840 s) — guardado
+  etapa 17: minados 9250 negativos; 10791 de 139676271 ventanas sin cara pasan las 16 etapas (tasa de falsas acumulada 7.73e-05)
+etapa 17: 34 débiles, acierto 0.9951, falsas 0.491, positivos 7390, negativos 14780 (9573 s) — guardado
+  etapa 18: minados 8569 negativos; 9641 de 189449047 ventanas sin cara pasan las 17 etapas (tasa de falsas acumulada 5.09e-05)
+etapa 18: 34 débiles, acierto 0.9951, falsas 0.494, positivos 7354, negativos 14708 (10648 s) — guardado
+  etapa 19: minados 1260 negativos; 1261 de 46954704 ventanas sin cara pasan las 18 etapas (tasa de falsas acumulada 2.69e-05)
+etapa 19: solo 8522 negativos de 14636; la cascada termina en 18 etapas
+cascada: 18 de 20 etapas (cortada por tiempo); modelos/cascada_lbp.pkl

@@ -10,6 +10,7 @@ from concurrent.futures import ProcessPoolExecutor
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from conjunto_principal import cargar
 ANCHO = int(os.environ.get("ANCHO_EVAL", 800)); MIN_SEC = 48   # ANCHO_EVAL: ancho de trabajo en píxeles (E20)
+PROCESOS = int(os.environ["PROCESOS_EVAL"]) if os.environ.get("PROCESOS_EVAL") else None   # PROCESOS_EVAL=3 (AGENTS.md: no más de 3); =1 para medir segundos sin competencia (E17); sin la variable, como antes
 _det = {}
 
 def iou(a, b):
@@ -34,7 +35,8 @@ def detector(nombre):
         f = cargar_detector(float(nombre[8:]))
     elif nombre.startswith("fusion"):
         from detector_fusion import cargar_detector as cf
-        base, u = nombre.split("_t"); f = cf(float(u), {"fusion": "modelos/fusion.pkl", "fusionrapido": "modelos/fusion_rapido.pkl", "fusioneq": "modelos/fusion_equilibrado.pkl", "fusioncompleto": "modelos/fusion_completo.pkl"}[base])
+        base, u = nombre.split("_t"); f = cf(float(u), {"fusion": "modelos/fusion.pkl", "fusionrapido": "modelos/fusion_rapido.pkl", "fusioneq": "modelos/fusion_equilibrado.pkl", "fusioncompleto": "modelos/fusion_completo.pkl",
+            "fusionbase31": "modelos/fusion_base_e31.pkl", "fusionlbp": "modelos/fusion_lbp.pkl", "fusiongiros30": "modelos/fusion_giros30.pkl", "fusionlbpgiros30": "modelos/fusion_lbp_giros30.pkl"}[base])   # los cuatro últimos: E31
     else: raise SystemExit("Detector desconocido: " + nombre)
     _det[nombre] = f; return f
 
@@ -52,7 +54,9 @@ def una(args):
         if any(iou(p, c) >= 0.3 for c in cajas if c[3] < MIN_SEC): continue
         fp += 1
     ip = next(k for k, c in enumerate(cajas) if c is pr)
-    return {"dataset": m["dataset"], "principal": int(ip in usado), "alto": pr[3], "sec": sum(1 for k, c in enumerate(cajas) if k in usado and c in sec), "n_sec": len(sec), "tp": tp, "fp": fp, "seg": seg}
+    acierta = [k in usado for k, c in enumerate(cajas)]; chica = [c in sec and c[3] < 96 for c in cajas]; grande = [c in sec and c[3] >= 96 for c in cajas]   # secundarias por tamaño: 48–96 y ≥ 96 px
+    return {"dataset": m["dataset"], "principal": int(ip in usado), "alto": pr[3], "sec": sum(1 for k, c in enumerate(cajas) if k in usado and c in sec), "n_sec": len(sec), "tp": tp, "fp": fp, "seg": seg,
+            "sec_48_96": sum(a and b for a, b in zip(acierta, chica)), "n_sec_48_96": sum(chica), "sec_96": sum(a and b for a, b in zip(acierta, grande)), "n_sec_96": sum(grande)}
 
 if __name__ == "__main__":
     div, n, sem = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]); nombres = sys.argv[4].split(",") if len(sys.argv) > 4 else ["haar_0grados", "giros_y_perfil", "dlib_x1", "dlib_x1_t-0.4"]
@@ -60,7 +64,7 @@ if __name__ == "__main__":
     todo = cargar(div); elegidos = []
     for d in ("wider", "openimages"):
         xs = [m for m in todo if m["dataset"] == d]; random.Random(sem).shuffle(xs); elegidos += xs[:n]
-    with ProcessPoolExecutor() as ex:
+    with ProcessPoolExecutor(PROCESOS) as ex:
         for nombre in nombres:
             t0 = time.time(); rs = [r for r in ex.map(una, [(nombre, m) for m in elegidos], chunksize=8) if r]; salida = {}
             for d in ("wider", "openimages", "ambos"):
@@ -69,6 +73,7 @@ if __name__ == "__main__":
                 tp = sum(r["tp"] for r in x); fp = sum(r["fp"] for r in x); ns = sum(r["n_sec"] for r in x)
                 salida[d] = {"imagenes": len(x), "recall_principal": round(sum(r["principal"] for r in x) / len(x), 3),
                              "recall_secundarias": round(sum(r["sec"] for r in x) / ns, 3) if ns else None,
+                             **{f"recall_secundarias_{t}": (round(sum(r[f"sec_{t}"] for r in x) / sum(r[f"n_sec_{t}"] for r in x), 3) if sum(r[f"n_sec_{t}"] for r in x) else None) for t in ("48_96", "96")},
                              "fp_por_imagen": round(fp / len(x), 3), "precision": round(tp / (tp + fp), 3) if tp + fp else 0,
                              "seg_por_imagen_deteccion": round(float(np.mean([r["seg"] for r in x])), 3)}
             print(nombre, json.dumps(salida, ensure_ascii=False), f"({time.time() - t0:.0f} s)", flush=True)

@@ -1,0 +1,8 @@
+imágenes: 4500 (partes 1 y 2 de partir_train; «resto» sin tocar: 6834)
+positivos 8000 (con espejo), negativos al azar 26999, rasgos MB-LBP 8464 (31 s)
+etapa 1: 13 débiles, acierto 0.9950, falsas 0.485, positivos 8000, negativos 16000 (59 s) — guardado
+  etapa 2: minados 12000 negativos; 40525915 de 91499984 ventanas sin cara pasan las 1 etapas (tasa de falsas acumulada 4.43e-01)
+etapa 2: 18 débiles, acierto 0.9951, falsas 0.500, positivos 7960, negativos 15920 (359 s) — guardado
+  etapa 3: minados 12000 negativos; 21866765 de 95370378 ventanas sin cara pasan las 2 etapas (tasa de falsas acumulada 2.29e-01)
+etapa 3: 20 débiles, acierto 0.9951, falsas 0.494, positivos 7921, negativos 15842 (747 s) — guardado
+cascada: 3 de 3 etapas; modelos\cascada_lbp_prueba3.pkl
