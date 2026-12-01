@@ -373,12 +373,16 @@ class H(BaseHTTPRequestHandler):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("--fuente", default="0"); ap.add_argument("--puerto", type=int, default=8765)
     ap.add_argument("--detector", choices=["fusion", "haar"], default="fusion", help="fusion: detector combinado (E15, hace falta el modelo); haar: el anterior")
-    ap.add_argument("--modelo", default="modelos/fusion_rapido.pkl"); ap.add_argument("--umbral", type=float, default=0.1, help="0,1 = modo privacidad (E14); 0,2 = menos falsos positivos")
+    ap.add_argument("--modelo", default="modelos/fusion_lbp_giros30.pkl", help="por defecto LBP 80 px + giros ±30° (D22); si falta, modelos/fusion_rapido.pkl"); ap.add_argument("--umbral", type=float, default=0.1, help="0,1 = modo privacidad (E14); 0,2 = menos falsos positivos")
     a = ap.parse_args(); fuente = int(a.fuente) if a.fuente.isdigit() else a.fuente
     ESTADO["fuente"] = str(fuente)
     if a.detector == "fusion":
+        if a.modelo == "modelos/fusion_lbp_giros30.pkl" and not os.path.exists(a.modelo) and os.path.exists("modelos/fusion_rapido.pkl"):
+            print(f"AVISO: falta {a.modelo} (D22, ver borradores/guia-reproducir.md); uso modelos/fusion_rapido.pkl.", flush=True); a.modelo = "modelos/fusion_rapido.pkl"
         if os.path.exists(a.modelo) and os.path.exists("modelos/hogsvm_cara.npz"):
-            from detector_fusion import cargar_detector; FRONTAL_FUSION = cargar_detector(a.umbral, a.modelo); print(f"Detector combinado: {a.modelo}, umbral {a.umbral}", flush=True)
+            from detector_fusion import cargar_detector
+            try: FRONTAL_FUSION = cargar_detector(a.umbral, a.modelo); print(f"Detector combinado: {a.modelo}, umbral {a.umbral}", flush=True)
+            except FileNotFoundError as err: print(f"AVISO: {err}. Uso Haar.", flush=True)   # p. ej. el modelo pide la cascada LBP (D21) y falta modelos/cascada_lbp.pkl
         else: print("AVISO: faltan los modelos del detector combinado (modelos/); uso Haar. Cómo entrenarlos: README.md, sección «Detector de la cara principal».", flush=True)
     else: print("Detector Haar (--detector haar)", flush=True)
     threading.Thread(target=bucle, args=(fuente,), daemon=True).start()
