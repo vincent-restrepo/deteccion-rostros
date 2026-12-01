@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Detección de rostros con visión clásica</title>
+<!--
+  PRESENTACIÓN FINAL · Visión por Computador
+  Un solo archivo, sin dependencias: se abre con doble clic en el navegador.
+
+  CÓMO EDITARLA
+  - Cada pestaña es un section con class="tab" más abajo. Cada una tiene un comentario
+    «PARTE DE: [nombre]» con quien la presenta: cambia ese nombre.
+  - Edita solo tu pestaña para que los cambios no choquen en el PR.
+  - Las cifras salen de borradores/experimentos.md (entre paréntesis va el experimento).
+  - NUNCA pongas aquí fotos de personas, capturas de la cámara ni datos de los datasets:
+    el repositorio es público. Las imágenes de ejemplo deben ser tuyas de uso libre,
+    sin caras reales, o se dejan como recuadro «[imagen]».
+  - Notas para quien expone: están en <aside class="notas">; se ven pulsando «N».
+-->
+<style>
+:root{
+  --fondo:#F2F5EE; --tinta:#14301F; --suave:#3F5A48; --verde:#2E7D4F; --claro:#9ED06B;
+  --tarjeta:#FFFFFF; --borde:#D5DDD0; --aviso:#FFF4D6; --avisoborde:#E0B94A;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --fondo:#0F2217; --tinta:#EAF1E6; --suave:#B9CBB9; --verde:#9ED06B; --claro:#9ED06B;
+         --tarjeta:#173325; --borde:#2A4A37; --aviso:#3A3217; --avisoborde:#8A7424; }
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--fondo);color:var(--tinta);line-height:1.5}
+header.barra{position:sticky;top:0;z-index:5;background:var(--tinta);color:#F2F5EE;display:flex;align-items:center;gap:16px;padding:0 24px;flex-wrap:wrap}
+header.barra .marca{font-weight:700;letter-spacing:.3px;padding:14px 0;margin-right:8px;color:var(--claro)}
+nav[role=tablist]{display:flex;gap:2px;flex-wrap:wrap}
+nav button{background:none;border:0;color:#C9D8C8;font:inherit;font-size:15px;padding:16px 14px;cursor:pointer;border-bottom:4px solid transparent}
+nav button:hover{color:#fff}
+nav button[aria-selected=true]{color:#fff;border-bottom-color:var(--claro);font-weight:600}
+nav button:focus-visible{outline:2px solid var(--claro);outline-offset:-2px}
+main{max-width:1180px;margin:0 auto;padding:40px 24px 96px}
+.tab{display:none}
+.tab.activa{display:block}
+.etiqueta{font-size:14px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--verde);margin:0 0 8px}
+h1{font-size:clamp(34px,5vw,58px);line-height:1.08;margin:0 0 20px}
+h2{font-size:clamp(26px,3.4vw,38px);line-height:1.15;margin:0 0 16px}
+h3{font-size:20px;margin:0 0 8px}
+p,li{font-size:18px}
+.sub{font-size:22px;color:var(--suave);max-width:60ch}
+.cuando{display:inline-block;font-size:14px;background:var(--tarjeta);border:1px solid var(--borde);border-radius:999px;padding:4px 12px;color:var(--suave);margin:0 8px 16px 0}
+.tarjetas{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin:24px 0}
+.tarjeta{background:var(--tarjeta);border:1px solid var(--borde);border-top:6px solid var(--verde);border-radius:6px;padding:22px}
+.tarjeta p{margin:0;color:var(--suave)}
+.bloque{margin:40px 0}
+table{border-collapse:collapse;width:100%;background:var(--tarjeta);border:1px solid var(--borde);font-size:16px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--borde);vertical-align:top}
+th{background:var(--tinta);color:#F2F5EE;font-weight:600}
+td.n,th.n{text-align:right;white-space:nowrap}
+.cifra{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;margin:24px 0}
+.cifra div{border-top:6px solid var(--verde);padding-top:12px}
+.cifra .num{font-size:48px;font-weight:700;line-height:1;color:var(--tinta)}
+.cifra p{margin:6px 0 0;font-size:16px;color:var(--suave)}
+.flujo{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:12px 0}
+.paso{background:var(--tarjeta);border:2px solid var(--tinta);padding:12px 14px;font-weight:600;font-size:16px;text-align:center;min-width:120px}
+.paso.b{background:var(--tinta);color:#F2F5EE}
+.flecha{font-size:24px;color:var(--verde);font-weight:700}
+.pared{border-top:4px dashed var(--verde);margin:28px 0 8px}
+.pared+p{color:var(--verde);font-weight:700;margin:0 0 20px}
+.formula{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--tarjeta);border:1px solid var(--borde);border-left:6px solid var(--verde);padding:12px 16px;font-size:16px;overflow-x:auto;margin:10px 0}
+.marco{display:flex;align-items:center;justify-content:center;min-height:150px;border:2px dashed var(--borde);color:var(--suave);background:var(--tarjeta);font-size:15px;text-align:center;padding:12px}
+.pendiente{background:var(--aviso);border:1px solid var(--avisoborde);border-radius:6px;padding:12px 16px;margin:16px 0;font-size:16px}
+.pendiente b{color:inherit}
+.pie{font-size:14px;color:var(--suave);margin-top:32px}
+aside.notas{display:none;margin-top:32px;border-left:6px solid var(--claro);background:var(--tarjeta);padding:16px 20px}
+body.con-notas aside.notas{display:block}
+aside.notas h3{margin-top:0}
+.demo-marco{width:100%;height:68vh;border:2px solid var(--tinta);border-radius:6px;background:#000}
+.botones{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}
+.botones button,.botones a{font:inherit;font-size:16px;background:var(--tinta);color:#F2F5EE;border:0;border-radius:6px;padding:10px 16px;cursor:pointer;text-decoration:none}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--tarjeta);border:1px solid var(--borde);border-radius:4px;padding:1px 6px;font-size:.92em}
+@media print{header.barra{display:none}.tab{display:block;page-break-after:always}aside.notas{display:block}}
+</style>
+</head>
+<body>
+
+<header class="barra">
+  <span class="marca">Detección de rostros</span>
+  <nav role="tablist" aria-label="Secciones de la presentación">
+    <button role="tab" data-tab="portada">Portada</button>
+    <button role="tab" data-tab="datos">Los datos</button>
+    <button role="tab" data-tab="modelos">Modelos y métricas</button>
+    <button role="tab" data-tab="transformaciones">Transformaciones</button>
+    <button role="tab" data-tab="arquitectura">Arquitectura</button>
+    <button role="tab" data-tab="limites">Límites</button>
+    <button role="tab" data-tab="demo">Demo</button>
+  </nav>
+</header>
+
+<main>
+
+<!-- ============================================================ 1 · PORTADA -->
+<section class="tab" id="tab-portada">
+  <!-- PARTE DE: [nombre] · ~1,5 min -->
+  <p class="etiqueta">Visión por Computador · Proyecto final</p>
+  <h1>Detector de rostros con visión clásica</h1>
+  <p class="sub">Un detector de rostros con varios métodos de filtro, que esconde la cara con un efecto, y un revisor que encuentra dónde se alteró una imagen.</p>
+  <p><span class="cuando">[Universidad]</span><span class="cuando">[Fecha de entrega]</span><span class="cuando">[Integrantes del equipo]</span></p>
+
+  <div class="bloque">
+    <p class="etiqueta">Qué quisimos hacer</p>
+    <div class="tarjetas">
+      <div class="tarjeta"><h3>Un detector de rostros</h3><p>Una aplicación con cámara que encuentra la cara principal combinando varios métodos clásicos, y la esconde con pixelado, desenfoque, tapado o ruido.</p></div>
+      <div class="tarjeta"><h3>Un revisor de alteraciones</h3><p>Un programa aparte que recibe solo el archivo JPG y marca dónde y cómo se alteró la imagen, sin saber nada de lo que hizo la aplicación.</p></div>
+      <div class="tarjeta"><h3>Lo más de bajo nivel posible</h3><p>Ya existen modelos muy entrenados para reconocer imágenes. Preferimos aplicar los algoritmos que vimos en clase y poder explicar cada decisión.</p></div>
+    </div>
+  </div>
+
+  <div class="pendiente"><b>Por completar:</b> universidad, fecha e integrantes. Si el equipo quiere anunciar otras características del proyecto, van aquí como una cuarta tarjeta.</div>
+
+  <aside class="notas"><h3>Notas para quien expone</h3>
+    <p>La regla de «sin métodos preentrenados» nació porque Jesús lo pidió; después el profesor aclaró que sí se podía, pero se mantuvo el enfoque de bajo nivel. Si preguntan por dlib: su detector HOG viene ya entrenado, y lo decimos abiertamente; lo importante era no usar YOLO ni redes neuronales.</p></aside>
+</section>
+
+<!-- ============================================================ 2 · LOS DATOS -->
+<section class="tab" id="tab-datos">
+  <!-- PARTE DE: [nombre] · ~1,5 min -->
+  <p class="etiqueta">Los datos</p>
+  <h2>Cinco descargas, cada una con un papel</h2>
+  <table>
+    <tr><th>Dataset</th><th class="n">Imágenes</th><th>Para qué lo usamos</th></tr>
+    <tr><td>WIDER (formato YOLO)</td><td class="n">12.880</td><td>Entrenar y medir la cara principal (es el WIDER_train oficial)</td></tr>
+    <tr><td>Open Images (caras)</td><td class="n">16.733</td><td>Entrenar y medir; caras más grandes y de más cerca, como en la cámara</td></tr>
+    <tr><td>WIDER oficial (mksaad)</td><td class="n">16.106</td><td>Su parte de validación es la prueba final</td></tr>
+    <tr><td>FDDB</td><td class="n">2.835 con cajas</td><td>Prueba externa, de otra fuente, una sola vez</td></tr>
+    <tr><td>Facial Keypoints</td><td class="n">7.049</td><td>Puntos de la cara (15 puntos, 96×96, gris)</td></tr>
+  </table>
+  <p class="pie">Los datos no están en el repositorio: cada persona los descarga y verifica su huella SHA-256.</p>
+
+  <div class="bloque">
+    <h2>¿Por qué cinco?</h2>
+    <div class="tarjetas">
+      <div class="tarjeta"><h3>Entrenar (2)</h3><p>WIDER: muchas escenas, caras pequeñas y multitudes. Open Images: caras más grandes (la cara principal mide 174 px de mediana, frente a 108 px en WIDER).</p></div>
+      <div class="tarjeta"><h3>Probar (2)</h3><p>WIDER oficial como prueba final y FDDB como prueba externa, de otra fuente. Se miran una sola vez y nunca se usan para entrenar.</p></div>
+      <div class="tarjeta"><h3>Puntos de la cara (1)</h3><p>Facial Keypoints es el único con puntos marcados: ojos, nariz y boca.</p></div>
+    </div>
+    <p>En realidad son <b>cuatro fuentes</b>: comprobamos por huella de imagen que <code>wider-yolo</code> es el WIDER_train oficial, así que no se pueden «sumar»; del oficial solo usamos su parte de validación.</p>
+  </div>
+
+  <div class="bloque">
+    <h2>Qué se hizo con ellos</h2>
+    <div class="flujo">
+      <div class="paso">WIDER + Open Images</div><span class="flecha">→</span>
+      <div class="paso">Cajas en un mismo formato</div><span class="flecha">→</span>
+      <div class="paso">Filtro: 1 a 3 caras, la mayor ≥ 96 px</div><span class="flecha">→</span>
+      <div class="paso">Agrupar casi repetidas</div><span class="flecha">→</span>
+      <div class="paso b">Dividir 70 / 15 / 15</div>
+    </div>
+    <div class="tarjetas">
+      <div class="tarjeta"><h3>No se tocó</h3><p>Los píxeles originales. Las alteraciones se hacen sobre copias, en otra carpeta.</p></div>
+      <div class="tarjeta"><h3>Se juntó</h3><p>WIDER y Open Images forman un solo conjunto de la cara principal: 11.334 imágenes de entrenamiento (3.809 + 7.525).</p></div>
+      <div class="tarjeta"><h3>Se filtró</h3><p>Imágenes con 1 a 3 caras, donde la mayor mide al menos 96 px. Las cajas se unificaron (FDDB las trae como x1 y1 x2 y2).</p></div>
+      <div class="tarjeta"><h3>Se excluyó</h3><p>19 imágenes del WIDER oficial y 74 de Open Images, casi idénticas a las de prueba. 34 de Open Images heredan la división de WIDER.</p></div>
+    </div>
+  </div>
+
+  <div class="bloque">
+    <h2>Sin trampa: división sin fuga y prueba externa</h2>
+    <p>Las fotos casi repetidas se agrupan con una huella de imagen (dHash 9×8) antes de dividir, para que ninguna quede en entrenar y probar a la vez. División 70 / 15 / 15 con semilla fija (20261114): train 11.334, val 2.353, test 2.407 imágenes de cara principal. Test y FDDB se miran una sola vez, al final.</p>
+  </div>
+
+  <aside class="notas"><h3>Notas para quien expone</h3>
+    <p>La pregunta que seguro hacen es «¿por qué cinco?». Respuesta corta: dos para entrenar, dos para probar sin trampa y uno para los puntos de la cara. Mejor decir tú misma/o que en realidad son cuatro fuentes. El umbral de 96 px lo propusimos y lo mantuvimos. Detalle en decisiones D1, D2, D13, D14, D16 y D17.</p></aside>
+</section>
+
+<!-- ============================================================ 3 · MODELOS Y MÉTRICAS -->
+<section class="tab" id="tab-modelos">
+  <!-- PARTE DE: [nombre] · ~1,5 min -->
+  <p class="etiqueta">Modelos y métricas</p>
+  <h2>Qué usamos, por qué y cuánto mejoró</h2>
+
+  <div class="bloque">
+    <h3>Parte A: encontrar la cara principal</h3>
+    <table>
+      <tr><th>Método</th><th>Para qué</th><th>Por qué lo elegimos</th></tr>
+      <tr><td>dlib HOG</td><td>Candidatas de cara</td><td>Clásico y rápido; es el único preentrenado que se declara</td></tr>
+      <tr><td>Haar (frontal y perfil)</td><td>Candidatas de cara</td><td>Rápido; aporta perfiles que dlib no ve. Quitarlo baja la cara principal de 0,784 a 0,746 (E15)</td></tr>
+      <tr><td>HOG + SVM propio</td><td>Candidatas de cara</td><td>Entrenado por nosotros con nuestros datos</td></tr>
+      <tr><td>Cascada LBP propia + dlib girado ±30°</td><td>Candidatas de cara</td><td>Cascada tipo Viola-Jones escrita por nosotros (rasgos MB-LBP, AdaBoost); los giros ayudan con cabezas inclinadas (E41)</td></tr>
+      <tr><td>Fusión con boosting</td><td>Decidir qué cajas son cara</td><td>Ninguna fuente sola alcanza: de 0,698 (mejor fuente sola) a 0,784 con la fusión rápida (E15–E18)</td></tr>
+    </table>
+  </div>
+
+  <div class="cifra">
+    <div><p class="num">0,787 → 0,812</p><p>Cara principal encontrada (recall), WIDER; 0,787 → 0,813 en Open Images. Mismos falsos positivos (≈0,3 por imagen) (E41)</p></div>
+    <div><p class="num">0,65</p><p>Revisor: zonas alteradas encontradas (recall), con precisión 0,60 y tipo acertado 0,96 (E29)</p></div>
+    <div><p class="num">0,148 → 0,088</p><p>Landmarks: error de los 4 puntos básicos (NME); 15 puntos de 0,104 a 0,042 (E31, E32)</p></div>
+  </div>
+
+  <div class="bloque">
+    <h3>Cómo lo optimizamos</h3>
+    <ul>
+      <li><b>Fusión:</b> agregar y quitar fuentes una por una (ablación) y reentrenar; corrección de cajas; umbral 0,1 como modo privacidad (E14–E18).</li>
+      <li><b>Cascada LBP 80 px + giros ±30°:</b> casi toda la mejora viene de los giros; cuesta ≈50 % más de tiempo (1,89 s → 2,76 s por imagen, un hilo a 800 px) (E41, D21–D22).</li>
+      <li><b>Revisor:</b> reglas de píxeles para pixelado y tapado, bosque aleatorio para el resto, y un modo experimental que baja las cajas falsas de 220 a 161 en 300 fotos (E42–E48).</li>
+      <li><b>App:</b> margen de la caja por forma (óvalo 0,25; pixelado 0,10) y suavizado del movimiento: la cobertura sube de 0,71 a 0,81 y el temblor baja 37 % (E38–E39, D20).</li>
+    </ul>
+  </div>
+
+  <div class="pendiente"><b>Por completar:</b> Fernán debe confirmar la lectura de la tabla de variantes de la cascada (cara mínima 40 px, 80 px, con y sin giros) antes de exponerla. La cifra de arriba sale de la medición de punta a punta del experimento E41.</div>
+
+  <p class="pie">Las cifras son de validación, con una sola semilla; el revisor se midió con 150–300 imágenes. Son una medición honesta, no una garantía.</p>
+
+  <aside class="notas"><h3>Notas para quien expone</h3>
+    <p>Aquí se juega la nota: hay que saber explicar qué dice cada número. Recall = de las caras que existen, cuántas encontramos. Falsos positivos por imagen = cajas que no eran cara. La cascada LBP es un algoritmo (arquitectura), no un modelo preentrenado; los giros son una aumentación del dataset (entrenar también con caras inclinadas 30°). No hay sección de resultados aparte: las métricas y el demo la cubren.</p></aside>
+</section>
+
+<!-- ============================================================ 4 · TRANSFORMACIONES -->
+<section class="tab" id="tab-transformaciones">
+  <!-- PARTE DE: [nombre] · ~1,5 min -->
+  <p class="etiqueta">Las transformaciones</p>
+  <h2>Foto y fórmula de cada una</h2>
+  <p class="sub">La región alterada es la caja de la cara agrandada por un margen (x ± ancho·margen), en rectángulo o en óvalo.</p>
+
+  <div class="tarjetas">
+    <div class="tarjeta"><h3>Pixelado</h3>
+      <div class="marco">[imagen antes / después]</div>
+      <div class="formula">cada píxel del bloque b×b = media(píxeles del bloque), b = 16 por defecto</div></div>
+    <div class="tarjeta"><h3>Desenfoque</h3>
+      <div class="marco">[imagen antes / después]</div>
+      <div class="formula">reducir a 1/4 → Gauss dos veces con núcleo k = máx(3, ancho·fuerza/8), impar → volver al tamaño</div></div>
+    <div class="tarjeta"><h3>Tapado</h3>
+      <div class="marco">[imagen antes / después]</div>
+      <div class="formula">todos los píxeles de la región = un color fijo (negro, blanco, promedio o aleatorio)</div></div>
+    <div class="tarjeta"><h3>Ruido</h3>
+      <div class="marco">[imagen antes / después]</div>
+      <div class="formula">salida = (1 − a)·imagen + a·ruido, con a = ruido/100 y ruido uniforme en 0–255</div></div>
+  </div>
+
+  <div class="bloque">
+    <h3>Cómo se generan las imágenes alteradas</h3>
+    <p>Para entrenar y medir el revisor necesitamos imágenes con la alteración conocida. El generador toma una foto de los datasets, elige una cara y un tipo de alteración al azar, la aplica con las fórmulas de arriba (rectángulo u óvalo) y guarda la imagen junto con la caja exacta de lo alterado, con semilla fija para poder repetirlo.</p>
+    <p>Es el mismo código que usa la aplicación, así el revisor aprende con lo que la aplicación realmente produce.</p>
+  </div>
+
+  <div class="bloque">
+    <h3>Qué se optimizó</h3>
+    <ul>
+      <li>El desenfoque trabaja sobre la región reducida a 1/4 para ser rápido en vivo.</li>
+      <li>El margen de la caja por forma, para tapar la cara completa con la menor área posible (E38, D20).</li>
+      <li class="pendiente" style="list-style:none">Por completar por quien presente: otras optimizaciones de las transformaciones que se vieron en el reparto.</li>
+    </ul>
+  </div>
+
+  <div class="pendiente"><b>Por completar:</b> las cuatro imágenes de «antes / después». Usar una imagen libre de derechos, sin una persona real, o la imagen de prueba que el equipo acuerde. No subir fotos propias al repositorio.</div>
+
+  <aside class="notas"><h3>Notas para quien expone</h3>
+    <p>Esto es lo más fácil de explicar: foto y fórmula, foto y fórmula. La reducción de colores se probó y se retiró (D18); no se menciona. Código en <code>src/ediciones.py</code>.</p></aside>
+</section>
+
+<!-- ============================================================ 5 · ARQUITECTURA -->
+<section class="tab" id="tab-arquitectura">
+  <!-- PARTE DE: [nombre] · ~1,5 min -->
+  <p class="etiqueta">Cómo funciona por dentro</p>
+  <h2>Dos partes que no se pasan información</h2>
+
+  <h3>Parte A · La aplicación encuentra la cara y la esconde</h3>
+  <div class="flujo">
+    <div class="paso">Cámara</div><span class="flecha">→</span>
+    <div class="paso">Candidatas: dlib, Haar, HOG+SVM, LBP, giros</div><span class="flecha">→</span>
+    <div class="paso">Fusión con boosting</div><span class="flecha">→</span>
+    <div class="paso">Cara principal</div><span class="flecha">→</span>
+    <div class="paso">Edición (pixelado, desenfoque, tapado, ruido)</div><span class="flecha">→</span>
+    <div class="paso">Captura guardada (JPG)</div>
+  </div>
+
+  <div class="pared"></div>
+  <p>Solo pasa el archivo JPG. La parte B no sabe dónde editó la parte A (botón «Comprobar metadatos» en la app).</p>
+
+  <h3>Parte B · El revisor encuentra la alteración</h3>
+  <div class="flujo">
+    <div class="paso b">Archivo JPG</div><span class="flecha">→</span>
+    <div class="paso b">Parches de 32×32</div><span class="flecha">→</span>
+    <div class="paso b">Reglas de píxeles + bosque aleatorio</div><span class="flecha">→</span>
+    <div class="paso b">Unir zonas vecinas</div><span class="flecha">→</span>
+    <div class="paso b">Contorno rojo y tipo de alteración</div>
+  </div>
+
+  <div class="tarjetas">
+    <div class="tarjeta"><h3>Reglas de píxeles</h3><p>Pixelado: una cuadrícula de bloques planos. Tapado: un componente plano grande. No necesitan entrenamiento y son exactas cuando aplican.</p></div>
+    <div class="tarjeta"><h3>Bosque aleatorio</h3><p>Mira parches de 32×32 con rasgos de bordes y textura (Laplaciano, gradientes, residuo de mediana) y decide si hay desenfoque o ruido.</p></div>
+    <div class="tarjeta"><h3>Cómo se combinan</h3><p>Las reglas mandan en pixelado y tapado; el bosque aporta lo demás. Las cajas vecinas se unen para no marcar la misma zona en trozos.</p></div>
+  </div>
+
+  <p class="pie">Comprobamos que un proceso aparte que solo recibe el JPG da el mismo número de zonas (E24).</p>
+
+  <aside class="notas"><h3>Notas para quien expone</h3>
+    <p>Aquí va el diagrama de proceso: lo que le pasa a la imagen de punta a punta. Idea clave: la independencia entre A y B. Las diapositivas «parte A», «parte B» y «diagrama» de la estructura anterior se unieron en esta pestaña porque eran subconjuntos de lo mismo.</p></aside>
+</section>
+
+<!-- ============================================================ 6 · LÍMITES -->
+<section class="tab" id="tab-limites">
+  <!-- PARTE DE: [nombre] · ~1 min -->
+  <p class="etiqueta">Límites y lo que falta</p>
+  <h2>Lo que no hace bien, y por qué</h2>
+  <div class="tarjetas">
+    <div class="tarjeta"><h3>Fotos grupales</h3><p>Intentamos que tomara muchas caras de una foto con mucha gente y no funcionó bien: el detector necesita caras de al menos 40×40 u 80×80 píxeles.</p></div>
+    <div class="tarjeta"><h3>Rostros girados</h3><p>De frente funciona; con la cabeza inclinada dejaba de reconocer. Por eso agregamos giros de ±30° (E41), pero sigue siendo una limitación.</p></div>
+    <div class="tarjeta"><h3>Falsas alarmas del revisor</h3><p>Aparecen zonas falsas pequeñas sobre superficies lisas (luces, pared) y el tapado en óvalo a veces sale en trozos. Recall ≈ 0,65 con datos sintéticos.</p></div>
+  </div>
+  <div class="bloque">
+    <h3>Lo que haríamos después</h3>
+    <ul>
+      <li>Entrenar con caras de más tamaños de píxel, para fotos con mucha gente.</li>
+      <li>Medir el revisor con fotos de cámara anotadas, no solo con imágenes generadas, y repetir con varias semillas.</li>
+      <li>Ajustar la caja al contorno ovalado en el desenfoque y el tapado.</li>
+    </ul>
+  </div>
+  <aside class="notas"><h3>Notas para quien expone</h3>
+    <p>Decir la limitación y explicar por qué ocurre suma puntos: demuestra que se entiende el método. Los rostros girados se pueden mencionar también durante el demo.</p></aside>
+</section>
+
+<!-- ============================================================ 7 · DEMO -->
+<section class="tab" id="tab-demo">
+  <!-- PARTE DE: [nombre] · 2 a 3 min (más si el profesor da tiempo) -->
+  <p class="etiqueta">Demo</p>
+  <h2>La aplicación en vivo</h2>
+  <p class="sub">La aplicación corre en el computador de quien presenta y esta pestaña la muestra aquí mismo.</p>
+
+  <div class="botones">
+    <button id="probar">Comprobar si la app está encendida</button>
+    <a id="abrir" href="http://127.0.0.1:8765/" target="_blank" rel="noopener">Abrir en otra pestaña</a>
+    <span id="estado" role="status" aria-live="polite"></span>
+  </div>
+
+  <iframe class="demo-marco" id="marco" title="Aplicación de detección de rostros" allow="camera; microphone" loading="lazy" referrerpolicy="no-referrer"></iframe>
+
+  <div class="bloque">
+    <h3>Guion de la demo</h3>
+    <ol>
+      <li>La cámara encuentra la cara principal.</li>
+      <li>Aplicar un efecto (pixelado, desenfoque, tapado o ruido) y capturar.</li>
+      <li>«Comprobar metadatos»: el JPG no dice dónde está la transformación.</li>
+      <li>«Reconocer transformación»: el revisor marca la zona y el tipo.</li>
+      <li>Inclinar la cabeza para mostrar los rostros girados (límite, ver pestaña anterior).</li>
+    </ol>
+  </div>
+
+  <div class="pendiente"><b>Antes de presentar:</b> encender la app en el computador con <code>.venv/bin/python src/app_blur.py</code> (queda en <code>http://127.0.0.1:8765</code>). Plan B si falla la cámara: usar capturas que ya hayas guardado (no subirlas al repositorio).</div>
+
+  <aside class="notas"><h3>Notas para quien expone</h3>
+    <p>El demo es el mejor resultado y va al final; nadie se queja si se alarga. La app solo escucha en 127.0.0.1: nadie más puede verla. Si el marco sale en blanco, usar «Abrir en otra pestaña».</p></aside>
+</section>
+
+</main>
+
+<script>
+(function(){
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('nav button[role=tab]'));
+  var secciones = {};
+  Array.prototype.forEach.call(document.querySelectorAll('section.tab'), function(s){ secciones[s.id.replace("tab-","")]=s; });
+  var DEMO = 'http://127.0.0.1:8765/';
+
+  function ir(id){
+    if(!secciones[id]) id = 'portada';
+    tabs.forEach(function(b){ b.setAttribute('aria-selected', b.dataset.tab===id ? 'true':'false'); });
+    Object.keys(secciones).forEach(function(k){ secciones[k].classList.toggle('activa', k===id); });
+    try{ history.replaceState(null,'','#'+id); }catch(e){}
+    window.scrollTo(0,0);
+    var m = document.getElementById('marco');
+    if(id==='demo' && !m.getAttribute('src')){ m.setAttribute('src', DEMO); }
+  }
+  tabs.forEach(function(b){ b.addEventListener('click', function(){ ir(b.dataset.tab); }); });
+
+  document.addEventListener('keydown', function(e){
+    if(e.target && /input|textarea/i.test(e.target.tagName)) return;
+    var actual = tabs.findIndex(function(b){ return b.getAttribute('aria-selected')==='true'; });
+    if(e.key==='ArrowRight' && actual < tabs.length-1){ ir(tabs[actual+1].dataset.tab); }
+    else if(e.key==='ArrowLeft' && actual > 0){ ir(tabs[actual-1].dataset.tab); }
+    else if(e.key==='n' || e.key==='N'){ document.body.classList.toggle('con-notas'); }
+  });
+
+  document.getElementById('probar').addEventListener('click', function(){
+    var est = document.getElementById('estado');
+    est.textContent = 'Comprobando…';
+    var ctl = new AbortController(); var t = setTimeout(function(){ ctl.abort(); }, 3000);
+    fetch(DEMO, {mode:'no-cors', signal: ctl.signal}).then(function(){
+      clearTimeout(t); est.textContent = 'La app está encendida.';
+      document.getElementById('marco').setAttribute('src', DEMO);
+    }).catch(function(){
+      clearTimeout(t); est.textContent = 'No responde: enciéndela con .venv/bin/python src/app_blur.py';
+    });
+  });
+
+  ir((location.hash||'').replace('#',''));
+  window.addEventListener('hashchange', function(){ ir((location.hash||'').replace('#','')); });
+})();
+</script>
+</body>
+</html>
