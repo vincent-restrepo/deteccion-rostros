@@ -344,3 +344,63 @@ E1, E2, … con configuración y resultado. (Los resultados E1, E3, E5 y E6 del 
 - Lectura: coincide con lo que predecían E38 (el rectángulo con 0,10 cubre la cara) y E39 (menos temblor, sigue el tamaño). **No confirma ni contradice** la parte más débil de E39 (movimiento brusco): no se midió la velocidad del movimiento ni se contaron cuadros, y una exposición de uno o dos cuadros a 18 cuadros/s es fácil de no ver.
 - Análisis posterior (hecho **después** de ver estos resultados; no estaba en el plan de E39): la simulación suponía 0,3 s de latencia de la detección, pero la app reporta ≈ 0,1 s por detección en esta cámara. Se repitió la comparación final de E39 (mismas 60 secuencias, semilla 22, K = BETA = 0,3; `borradores/e39-latencia2-bruto.log`) con 0,1 s: V0 → V2, cobertura media 0,781 → 0,842, fracción de cuadros ≥ 0,95 0,495 → 0,803, temblor 0,097 → 0,057; en la velocidad rápida (≈ 2,5 anchos de cara por segundo), 0,467 → 0,530 de cobertura y 0,157 → 0,415 de fracción ≥ 0,95. Con 0,3 s se reproducen exactamente las cifras de E39 (control). Es decir: con una latencia más realista la mejora se mantiene o crece, y la velocidad rápida sigue siendo la zona débil de la simulación, aunque menos de lo que E39 mostró.
 - Límites: una persona, una sesión, una cámara, observación subjetiva; no se probaron perfil, poca luz, gafas, ni varias personas; no se comparó A/B con la versión anterior; la latencia de 0,1 s sale del indicador de la app en esta máquina, no de una medición controlada. Los casos no probados siguen pendientes.
+## E31 · 2026-11-30 · Landmarks M2: 4 puntos básicos con rasgos clásicos + regresor (Carlos)
+- Pregunta: ¿un regresor clásico sobre HOG o LBP supera claramente el piso (forma media, NME 0,148, E23) en los 4 puntos básicos (centro de cada ojo, punta de la nariz, centro del labio inferior)?
+- Datos: Facial Keypoints, división fija `datos/division_keypoints.csv` (train para entrenar, val para medir; **test sin tocar**). Solo las caras que tienen los 4 puntos básicos.
+- Método: `src/landmarks.py comparar 1`. Rasgos: HOG 96×96 (celdas 8×8, bloques 16×16, 9 orientaciones; 4.356 valores) y LBP uniforme en 6×6 celdas (2.124 valores). Regresores: Ridge (alfa elegido con validación cruzada generalizada dentro de train), k-NN (k = 10, pesos por distancia, PCA 100) y ExtraTrees (200 árboles, hoja mínima 2, PCA 100). Variante: Ridge HOG entrenado también con el espejo horizontal (x → 95 − x, ojo izquierdo ↔ derecho). Líneas base: forma media de train y detector Haar de ojos de OpenCV (cascada clásica; nariz y boca de la forma media).
+- Métrica: NME (normalizado por la distancia entre ojos de cada cara) de los 4 puntos y por punto; % de caras con error medio < 0,10; intervalo del 95 % de la mejora contra el piso (bootstrap pareado, 2.000 remuestreos); ms por cara (con rasgos). Semilla 1.
+- Puerta (`estrategia-landmarks.md`): el mejor método supera claramente el piso en val, es decir, el intervalo de su mejora no incluye 0. Si no, se para en M2 y se documenta.
+- Resultado (corrido por Carlos el 2026-11-30 en Windows, Python 3.13; train 4.899 caras con los 4 puntos, val 1.048; semilla 1; 261 s en total). Salida cruda: `borradores/e31-bruto.log`; resumen: `datos/landmarks_m2.txt`.
+
+| Método | NME 4 puntos | NME ojos | NME ojo izq · ojo der · nariz · labio inf. | caras con error < 0,10 | mejora contra el piso (IC 95 %) | ms por cara |
+|---|---|---|---|---|---|---|
+| Piso: forma media (E23) | 0,148 | 0,113 | 0,116 · 0,109 · 0,179 · 0,186 | 0,385 | — | — |
+| Haar de ojos (2 ojos en 979 de 1.048) | 0,161 | 0,140 | 0,149 · 0,130 · 0,179 · 0,186 | 0,419 | −0,018 a −0,009 | 27,3 |
+| Ridge · HOG | 0,094 | 0,076 | 0,080 · 0,072 · 0,111 · 0,114 | 0,839 | +0,050 a +0,057 | 0,2 |
+| Ridge · LBP | 0,098 | 0,081 | 0,086 · 0,077 · 0,111 · 0,118 | 0,832 | +0,047 a +0,053 | 0,5 |
+| **Ridge · HOG+LBP** | **0,088** | **0,072** | 0,076 · 0,068 · 0,100 · 0,108 | **0,887** | **+0,056 a +0,064** | 0,7 |
+| k-NN · HOG (PCA 100) | 0,101 | 0,085 | 0,090 · 0,081 · 0,111 · 0,123 | 0,783 | +0,044 a +0,049 | 0,3 |
+| ExtraTrees · HOG (PCA 100) | 0,106 | 0,089 | 0,091 · 0,087 · 0,118 · 0,126 | 0,761 | +0,039 a +0,045 | 0,3 |
+| Ridge · HOG + espejo | 0,098 | 0,081 | 0,084 · 0,078 · 0,114 · 0,116 | 0,825 | +0,047 a +0,053 | 0,3 |
+
+- Lectura: (1) **Puerta de M2 superada.** Los seis métodos superan claramente el piso (ningún intervalo incluye 0). El mejor, Ridge sobre HOG+LBP, baja el NME de 0,148 a 0,088 (−41 %), y las caras con error medio < 0,10 pasan de 38,5 % a 88,7 %. (2) Juntar HOG (bordes) y LBP (textura) ayuda un poco frente a cada uno solo (0,094 y 0,098). (3) Nariz y labio inferior siguen siendo los puntos más difíciles (0,100 y 0,108), como anticipaba el piso; ahí está la mayor ganancia (de 0,18 a 0,10–0,11). (4) Los modelos lineales ganan a k-NN y a ExtraTrees sobre PCA 100; no se probó ExtraTrees sin PCA. (5) **El detector Haar de ojos es peor que el piso** (ojos 0,140 contra 0,113), aunque encuentra «dos ojos» en el 93 % de las caras: no se revisó por qué (sin mirar las imágenes no se puede decir si confunde cejas u otras zonas). (6) **El espejo no ayudó** (Ridge HOG 0,094 → 0,098). No se investigó la causa; una posibilidad no comprobada es la convención de coordenadas al voltear (x → 95 − x) o el alfa mayor que eligió la validación cruzada (10.000 contra 3.162).
+- Incidente: en Windows el script terminó con un error al escribir `datos/landmarks_m2.txt` (la codificación predeterminada cp1252 no guarda «→»). El modelo ya estaba guardado y las cifras completas están en la consola; `datos/landmarks_m2.txt` se copió de esa salida. Se corrigió el script (`encoding="utf-8"`). Las cifras no cambian.
+- Siguiente: M3 (los 15 puntos) con Ridge sobre HOG+LBP como punto de partida. Puerta de M3: ser mejor que este resultado en los 4 puntos comunes.
+- Límites: el mejor método se elige mirando val (6 comparaciones: optimismo pequeño); caras frontales recortadas de 96×96, no cámara; una sola semilla.
+
+## E32 · 2026-11-30 · Landmarks M3: los 15 puntos (Carlos)
+- Pregunta: ¿se pueden predecir los 15 puntos de Facial Keypoints con visión clásica, y algún método es mejor que M2 (E31, NME 0,088) en los 4 puntos básicos?
+- Datos: Facial Keypoints, división fija `datos/division_keypoints.csv` (train para entrenar, val para medir; **test sin tocar**). Solo ≈ 2.140 caras tienen los 15 puntos; los 4 básicos están en ≈ 7.000 (E23).
+- Método: `src/landmarks_m3.py comparar 1`. Rasgos de M2 (HOG + LBP uniforme). Ridge con el alfa elegido dejando uno fuera en forma cerrada (lo mismo que hace RidgeCV; comprobado contra reentrenar sin cada fila). Se comparan: (1) un Ridge por punto, cada uno con las caras que tienen ese punto; (2) un solo Ridge para los 15 puntos con las caras completas; (3) PCA de la forma con las caras completas (k = menor número de componentes con ≥ 95 % de la varianza en train) y Ridge sobre los coeficientes; (4) el Ridge por punto + 1 y 2 pasos de refinamiento local: HOG de un parche de 32×32 alrededor de cada punto → corrección de ese punto, entrenado con las posiciones del paso anterior predichas dejando uno fuera. Referencias: forma media (piso) y M2 reentrenado igual que en E31.
+- Métrica: NME de los 15 puntos sobre las caras de val completas; NME de los 4 básicos sobre las caras de val que los tienen; NME por punto; % de caras completas con error < 0,10; RMSE en píxeles; ms por cara. Intervalo del 95 % de la mejora contra M2 en los 4 básicos (bootstrap pareado, 2.000 remuestreos). Semilla 1. No hay separación por tamaño de cara: todas son recortes de 96×96.
+- Puerta (`estrategia-landmarks.md`): el mejor método por NME de los 15 puntos es mejor que M2 en los 4 básicos (el intervalo de la mejora no incluye 0). Si no, se para en M3 y se documenta.
+- Resultado (corrido por Carlos el 2026-11-30 en Windows, Python 3.13; train 4.935 caras, 1.508 con los 15 puntos; val 1.057, 321 completas y 1.048 con los 4 básicos; semilla 1; 156 s). Salida cruda: `borradores/e32-bruto.log`; resumen completo, con el NME de cada uno de los 15 puntos: `datos/landmarks_m3.txt`.
+
+| Método | NME 15 puntos (321 caras completas) | NME 4 básicos (1.048 caras) | mejora en los 4 básicos contra M2 (IC 95 %) | caras completas con error < 0,10 | RMSE px | ms por cara |
+|---|---|---|---|---|---|---|
+| Piso: forma media | 0,104 | 0,148 | −0,063 a −0,056 | 0,583 | 3,91 | — |
+| M2: Ridge · HOG+LBP, 4 puntos (E31) | — | 0,088 | — | — | — | 0,7 |
+| Ridge por punto | 0,046 | 0,088 | −0,001 a +0,000 | 0,944 | 2,45 | 1,0 |
+| Ridge, solo caras completas | **0,041** | 0,121 | −0,035 a −0,030 | 0,956 | 3,07 | 0,7 |
+| PCA de la forma (12 componentes, 95,3 %) | 0,044 | 0,120 | −0,035 a −0,029 | 0,953 | 3,07 | 0,7 |
+| Ridge por punto + 1 paso de refinamiento | 0,042 | **0,082** | **+0,005 a +0,007** | **0,960** | 2,32 | 1,7 |
+| Ridge por punto + 2 pasos de refinamiento | 0,042 | 0,082 | +0,005 a +0,007 | 0,960 | 2,31 | 2,3 |
+
+NME por punto (selección; cada punto sobre las caras de val que lo tienen):
+
+| Punto (caras en val) | Piso | Ridge por punto | Solo caras completas | Por punto + 1 paso |
+|---|---|---|---|---|
+| Ojo izquierdo, centro (1.056) | 0,118 | 0,078 | 0,089 | 0,071 |
+| Ojo derecho, centro (1.056) | 0,111 | 0,071 | 0,079 | 0,065 |
+| Punta de la nariz (1.057) | 0,181 | 0,102 | 0,190 | 0,096 |
+| Labio inferior, centro (1.050) | 0,186 | 0,108 | 0,131 | 0,103 |
+| Esquinas internas de los ojos (338) | 0,067 · 0,066 | 0,033 · 0,035 | 0,030 · 0,032 | 0,031 · 0,032 |
+| Extremos de las cejas (332–338) | 0,095–0,114 | 0,050–0,055 | 0,047–0,053 | 0,047–0,052 |
+| Esquinas de la boca (338–339) | 0,133 · 0,135 | 0,052 · 0,053 | 0,051 · 0,053 | 0,042 · 0,042 |
+
+- **Puerta de M3, según la regla registrada antes de correr: NO.** La regla escoge el método con menor NME en los 15 puntos: «Ridge, solo caras completas» (0,041). En los 4 básicos ese método da 0,121 contra 0,088 de M2 (la mejora va de −0,035 a −0,030): es peor.
+- Lectura: (1) Los cinco métodos superan con amplitud el piso en los 15 puntos (0,104 → 0,041–0,046). (2) Los modelos entrenados solo con las 1.508 caras completas ganan un poco en los 11 puntos que solo tienen esas caras, pero pierden mucho en los 4 básicos sobre todas las caras; lo peor es la nariz (0,190, peor que el piso: 0,181). Las caras completas parecen ser un subconjunto distinto del resto: el piso da 0,104 sobre ellas y 0,148 en los 4 básicos sobre todas. Esto es una lectura de las cifras; no se revisaron las imágenes. (3) PCA de la forma no mejora al modelo directo (0,044 contra 0,041). (4) El Ridge por punto reproduce exactamente a M2 en los 4 básicos (0,088), como se esperaba: es una buena comprobación del script. (5) **Un paso de refinamiento local mejora a M2 en los 4 básicos** (0,082; la mejora va de +0,005 a +0,007) y queda a 0,001 del mejor en los 15 puntos (0,042 contra 0,041; no se midió el intervalo de esa diferencia). Lo que más mejora son las esquinas de la boca (0,052 → 0,042). El segundo paso no aporta nada.
+- **Advertencia (protocolo):** el refinamiento de 1 paso se identificó como la mejor opción *después* de mirar val. Si se adopta, es una elección posterior a la prueba y se declara así; la confirmación honesta sería `test`, una sola vez, al final del proyecto. La regla de selección registrada (NME de los 15 puntos sobre 321 caras) no miraba la misma población que la puerta (4 básicos sobre 1.048 caras): fue un error de diseño del experimento.
+- Modelo guardado por `comparar`: «Ridge, solo caras completas» (el que escogió la regla). **Decisión: D19** (aprobada por Carlos, 2026-11-30): se adopta el Ridge por punto + 1 paso de refinamiento, declarado como elección posterior a ver val. Se guarda con el comando nuevo `landmarks_m3.py entrenar 1 1`, que no elige nada y repite la medición en val solo como comprobación.
+- Arreglo del script después de E32: el modelo se guardaba con la clase `__main__.RidgeLOO`, que no se puede cargar desde otro script (M4). Ahora se guarda como `landmarks_m3.RidgeLOO`. Las cifras de E32 no cambian; el `.pkl` de esa corrida hay que regenerarlo con `entrenar`.
+- Límites: el mejor se elige mirando val (5 métodos: optimismo pequeño); los 11 puntos no básicos solo tienen ≈ 1.500 caras de entrenamiento y ≈ 320 de validación; caras frontales recortadas, no cámara; una sola semilla.
