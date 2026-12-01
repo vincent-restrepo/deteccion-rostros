@@ -187,3 +187,5 @@
 - 2026-12-01 (17:40): Base HTML de la presentación en `presentacion/index.html` (7 pestañas: portada, datos, modelos y métricas, transformaciones, arquitectura, límites, demo) según la reunión del 30 de nov: sin sección de resultados, demo al final, cada pestaña con su responsable por definir. La pestaña Demo incrusta la app local (probado con la cámara). Pendiente: imágenes antes/después sin personas, universidad/fecha/integrantes, que Fernán confirme la lectura de la tabla de la cascada, repartir pestañas.
 
 - 2026-12-01 (17:55): App: si la cámara no entrega cuadros (apagada, sin permiso u ocupada) la página muestra «Por favor activar cámara», y si el servicio se apaga muestra «La aplicación está apagada» en vez de dejar el último cuadro congelado; al volver, el video se reconecta solo. `/estado` trae el campo nuevo `camara` (ok o sin_camara, 2 s sin cuadros). Probado: app encendida, app apagada y fuente inexistente.
+
+- 2026-12-01 (17:20): Portada de la presentación: universidad definida (Universidad Nacional de Colombia, sede Medellín); se quita la fecha. Faltan los integrantes.
