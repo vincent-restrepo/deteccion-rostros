@@ -145,6 +145,12 @@
 - 2026-11-30 (18:55): Landmarks M2 (Carlos): nuevo `src/landmarks.py` (HOG/LBP + Ridge, k-NN, ExtraTrees; líneas base forma media y Haar de ojos) y E31 registrado antes de correr. Falta correrlo con Facial Keypoints y anotar el resultado (puerta: superar claramente el piso 0,148).
 
 - 2026-11-30 (19:20): E31 corrido (Carlos): Ridge sobre HOG+LBP baja el NME de los 4 puntos de 0,148 (piso) a 0,088 en val (IC 95 % de la mejora: +0,056 a +0,064); **puerta de M2 superada**. Haar de ojos es peor que el piso y el espejo no ayudó. Corregido un error de codificación al guardar el resumen en Windows. Siguiente: M3 (15 puntos).
+
+- 2026-11-30 (19:35): Landmarks M3 (Carlos): nuevo `src/landmarks_m3.py` (15 puntos: Ridge por punto, caras completas, PCA de la forma y refinamiento local en 1 y 2 pasos) y E32 registrado antes de correr. Rama `trabajo/landmarks-m3`, encima de la de M2 (PR #55). Falta correrlo y anotar el resultado.
+
+- 2026-11-30 (19:55): E32 corrido (Carlos): 15 puntos con NME 0,041–0,046 frente al piso de 0,104. **Puerta de M3 según la regla registrada: NO** (el ganador por 15 puntos, solo caras completas, es peor que M2 en los 4 básicos: 0,121 contra 0,088). El Ridge por punto + 1 paso de refinamiento sí mejora a M2 (0,082) y queda a 0,001 del mejor en 15 puntos, pero se identificó después de ver val. Decisión pendiente sobre cuál usar en M4.
+
+- 2026-11-30 (20:10): D19 (aprobada por Carlos): para M3 se adopta el Ridge por punto + 1 paso de refinamiento (0,042 en 15 puntos; 0,082 en los 4 básicos), declarado como elección posterior a ver val. Nuevo comando `landmarks_m3.py entrenar 1 1` para guardarlo. Arreglado el guardado del modelo (no se podía cargar desde otro script). Falta: correr `entrenar` en el equipo de Carlos.
 - 2026-11-29 (14:45): Un compañero (punto 3, revisor: más desenfoques y menos falsas alarmas) pidió el modelo revisor_v2.pkl y las imágenes de validación v2. Decisión: no se suben al repo público ni se mandan por chat; las regenera con los comandos de la guía (semillas fijas). Se confirma su alcance: desenfoque y falsas alarmas; la reducción de colores salió en D18. Redacté la respuesta; no se envió nada.
 
 - 2026-12-01 (11:45): Revisados los PRs #54–#58 del equipo: solo visión clásica, sin datos ni modelos. Unido #55 (landmarks M2). #54, #56, #57 y #58 quedaron con conflictos y con números repetidos de experimento (E31, E32) y decisión (D19, D20). Decisión: no unirlos hasta que los autores renumeren; orden propuesto #56, #57, #58 (desde E41/D21), #54.

@@ -75,3 +75,9 @@ Vincent pidió cerrar hoy los dos datasets con los que se trabaja el resto del p
 
 ## D18 · 2026-11-28 · Se retira la reducción de colores
 Vincent decidió que la reducción de colores no forma parte del proyecto («no debería aparecer en la app ni en ninguna parte»). Se quitó de la app, de las ediciones, del generador de alteradas (v2 pasa a 4 tipos), del revisor (tipos y rasgos de posterización) y del reconocedor, y se reentrenó el revisor v2 con 4 tipos (E29). D12 y los experimentos E21–E24 quedan como historia de lo que se hizo, marcados como previos. Aprobó: Vincent.
+
+## D19 · 2026-11-30 · Landmarks M3: se adopta el Ridge por punto + 1 paso de refinamiento (elección posterior a ver val)
+- Qué: el modelo de 15 puntos que se usa de aquí en adelante (M4) es el Ridge por punto sobre HOG+LBP con 1 paso de refinamiento local (E32). Se entrena y se guarda con `src/landmarks_m3.py entrenar 1 1` (`modelos/landmarks_m3.pkl`, fuera de git).
+- Por qué: la regla registrada en E32 (el menor NME en los 15 puntos sobre las 321 caras completas) escogió «Ridge, solo caras completas» (0,041), que en los 4 básicos es peor que M2 (0,121 contra 0,088), y por eso la puerta dio NO. El refinamiento de 1 paso es el único que mejora a M2 en los 4 básicos (0,082; la mejora va de +0,005 a +0,007) y queda a 0,001 del mejor en los 15 puntos (0,042). La regla tenía un error de diseño: medía otra población que la puerta. El segundo paso de refinamiento no aporta nada, así que se usa uno solo (más simple y más rápido: 1,7 ms por cara).
+- **Honestidad:** es una elección hecha **después de mirar val**, no una prueba. E32 se queda como está: puerta NO según la regla registrada. La confirmación honesta es el `test` propio de Facial Keypoints, una sola vez, al final del proyecto.
+- Aprobó: Carlos, responsable de landmarks (punto 4 del reparto del equipo).
