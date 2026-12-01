@@ -37,6 +37,8 @@ ESTADO = {"esconder": True, "modo": "desenfoque", "bloque": 16, "fuerza": 1.0, "
           "n_caras": 0, "fps": 0.0, "det_ms": 0, "fuente": "", "error": ""}
 LOCK = threading.Lock()
 ULTIMO_JPG = None
+ULTIMO_T = 0.0          # hora del último cuadro bueno de la cámara; sirve para avisar «Por favor activar cámara»
+SIN_CAMARA_S = 2.0      # segundos sin cuadros nuevos para considerar la cámara apagada
 ULTIMO_FRAME = None
 ULTIMO_CRUDO = None; N_CRUDO = 0; CAJAS = []; VCAJAS = 0
 ULTIMA_CAPTURA = None; RECONOCIDA = None   # ruta de la última captura y su versión con contornos rojos (jpg en memoria)
@@ -185,7 +187,7 @@ class CajasVivas:
 
 
 def bucle(fuente):
-    global ULTIMO_JPG, ULTIMO_FRAME, ULTIMO_CRUDO, N_CRUDO
+    global ULTIMO_JPG, ULTIMO_FRAME, ULTIMO_CRUDO, N_CRUDO, ULTIMO_T
     es_foto = isinstance(fuente, str) and fuente.lower().endswith((".jpg", ".jpeg", ".png"))
     cam = None if es_foto else cv2.VideoCapture(fuente, cv2.CAP_AVFOUNDATION if sys.platform == "darwin" else cv2.CAP_ANY) if fuente == 0 else cv2.VideoCapture(fuente)
     foto = cv2.imread(fuente) if es_foto else None
@@ -211,7 +213,7 @@ def bucle(fuente):
         ok, jpg = cv2.imencode(".jpg", salida, [cv2.IMWRITE_JPEG_QUALITY, 80])
         n += 1
         with LOCK:
-            ULTIMO_JPG = jpg.tobytes(); ULTIMO_FRAME = salida
+            ULTIMO_JPG = jpg.tobytes(); ULTIMO_FRAME = salida; ULTIMO_T = time.time()
             ESTADO["n_caras"] = len(cajas)
             if time.time() - t0 >= 1: ESTADO["fps"] = round(n / (time.time() - t0), 1); n = 0; t0 = time.time()
         time.sleep(max(0.0, 1.0 / FPS_MAX - (time.time() - t_cuadro)))
@@ -239,8 +241,11 @@ label{display:flex;gap:10px;align-items:center;padding:8px 0;cursor:pointer}inpu
 .chips{display:flex;flex-wrap:wrap;gap:4px 12px}.chips label{padding:4px 0}#tam.apagado,#fz.apagado,#tp.apagado,#rz.apagado,#cl.apagado{display:none}#como.apagado{opacity:.4;pointer-events:none}small{color:var(--mut)}
 .num{font-size:34px;font-weight:600}button{width:100%;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;cursor:pointer;margin-top:8px}
 button:hover{border-color:var(--acc)}#err{color:#c0392b;margin-top:8px}
+.video{position:relative}
+#aviso{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:24px;background:#111;color:#f1f0ea;font-size:22px;line-height:1.4}
+#aviso small{display:block;margin-top:8px;font-size:15px;color:#b8b6ad}
 </style></head><body><main>
-<div class="video"><img src="/video" alt="Video con blur"></div>
+<div class="video"><img id="vid" src="/video" alt="Video con blur"><div id="aviso" role="status" aria-live="polite"></div></div>
 <aside>
 <h1>Desenfoque de privacidad</h1>
 <h2>Esconder</h2>
@@ -302,7 +307,12 @@ if(r.error){$('estado2').textContent=r.error}else{$('foto').src='/reconocida.jpg
 $('estado2').textContent=r.n?('Se encontraron '+r.n+' zonas transformadas ('+r.segundos+' s). En rojo, dónde y de qué tipo.'):('No se encontró ninguna transformación ('+r.segundos+' s).');
 r.regiones.forEach(g=>{const li=document.createElement('li');li.textContent=g.nombre+' · caja '+g.caja.join(', ');$('lista').appendChild(li)})}}
 catch(e){$('estado2').textContent='Error: '+e}$('rec').disabled=false}
-setInterval(async()=>{try{const e=await (await fetch('/estado')).json();$('n').textContent=e.n_caras;$('fps').textContent=e.fps+' cuadros/s · detección '+e.det_ms+' ms';$('err').textContent=e.error}catch(_){}},500);
+let estaba='ok';
+function aviso(t,peq){const a=$('aviso');if(!t){a.style.display='none';return}a.innerHTML='<div>'+t+(peq?'<small>'+peq+'</small>':'')+'</div>';a.style.display='flex'}
+setInterval(async()=>{let e;try{e=await (await fetch('/estado',{cache:'no-store'})).json()}catch(_){estaba='apagada';aviso('La aplicación está apagada.','Enciéndela para volver a ver el video.');return}
+$('n').textContent=e.n_caras;$('fps').textContent=e.fps+' cuadros/s · detección '+e.det_ms+' ms';$('err').textContent=e.error;
+if(e.camara!=='ok'){estaba='sin_camara';aviso('Por favor activar cámara.','Revisa el permiso de cámara y que ninguna otra aplicación la esté usando.');return}
+if(estaba!=='ok'){$('vid').src='/video?'+Date.now()}estaba='ok';aviso('')},500);
 </script></body></html>"""
 
 
@@ -318,8 +328,9 @@ class H(BaseHTTPRequestHandler):
             b = PAGINA.encode(); self.send_response(200); self.send_header("Content-Type", "text/html; charset=utf-8")
             self.send_header("Content-Length", str(len(b))); self.end_headers(); self.wfile.write(b)
         elif self.path == "/estado":
-            with LOCK: self._json(ESTADO)
-        elif self.path == "/video":
+            with LOCK: e = dict(ESTADO); e["camara"] = "ok" if time.time() - ULTIMO_T < SIN_CAMARA_S else "sin_camara"
+            self._json(e)
+        elif self.path.split("?")[0] == "/video":
             self.send_response(200); self.send_header("Content-Type", "multipart/x-mixed-replace; boundary=cuadro"); self.end_headers()
             try:
                 while True:
