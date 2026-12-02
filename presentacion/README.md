@@ -5,9 +5,9 @@
 
 ## Cómo está organizada
 
-Una pestaña por tema, en el orden acordado en la reunión del 30 de noviembre:
+Arriba van los **temas** (uno por persona) y debajo, las **diapositivas** de cada tema. Cada diapositiva cabe en una pantalla: no se hace scroll. Si algo no cabe, se divide en otra diapositiva. Las flechas ← → recorren todas en orden. Temas, en el orden acordado en la reunión del 30 de noviembre:
 
-| Pestaña | Qué cubre | Responsable |
+| Tema | Qué cubre | Responsable |
 |---|---|---|
 | Portada | Qué quisimos hacer y la regla de bajo nivel | [por definir] |
 | Los datos | Los cinco datasets, por qué cinco, cómo se trataron, división sin fuga y prueba externa | [por definir] |
@@ -21,10 +21,10 @@ No hay pestaña de resultados: las métricas y el demo la cubren.
 
 ## Cómo editarla
 
-- Cada pestaña es una `<section class="tab" id="tab-...">`. Edita solo la tuya, para que los PR no choquen.
+- Cada diapositiva es una `<section class="tab" id="tab-..." data-grupo="Tema" data-titulo="Nombre corto">`. Edita solo las de tu tema, para que los PR no choquen. Para añadir una, copia una y cámbiale `id`, `data-grupo` y `data-titulo`.
 - Cada una trae un comentario `PARTE DE: [nombre]`: pon ahí quién la presenta.
 - Las cifras salen de `borradores/experimentos.md`; escribe entre paréntesis el experimento que las respalda.
-- Las notas para quien expone van en `<aside class="notas">` y se ven pulsando la tecla N. Las flechas ← → cambian de pestaña.
+- Las notas para quien expone van en `<aside class="notas">` y se ven pulsando la tecla N. Las flechas ← → cambian de diapositiva.
 - Lo marcado con fondo amarillo («Por completar») es trabajo pendiente: quita el recuadro cuando lo termines.
 
 ## Reglas
