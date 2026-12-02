@@ -92,6 +92,32 @@ aside.notas h3{margin:0 0 4px}
 .botones{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .botones button,.botones a{font:inherit;font-size:15px;background:var(--oscuro);color:#F2F5EE;border:0;border-radius:6px;padding:8px 14px;cursor:pointer;text-decoration:none}
 code{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--tarjeta);border:1px solid var(--borde);border-radius:4px;padding:1px 6px;font-size:.92em}
+.lane{background:var(--tarjeta);border:1px solid var(--borde);border-radius:12px;padding:1.4vh 20px 1.6vh}
+.lane.b{background:var(--oscuro);border-color:var(--oscuro);color:#F2F5EE}
+.lane h3{margin:0 0 1vh;font-size:clamp(16px,2.5vh,20px)}
+.etapas{display:grid;grid-template-columns:repeat(5,1fr);position:relative;gap:8px}
+.etapas::before{content:"";position:absolute;top:24px;left:10%;right:10%;height:3px;background:var(--verde);border-radius:2px}
+.etapas::after{content:"";position:absolute;top:17px;right:7%;border:8px solid transparent;border-left:12px solid var(--verde);border-right:0}
+.lane.b .etapas::before{background:var(--claro)}.lane.b .etapas::after{border-left-color:var(--claro)}
+.et{display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;z-index:1}
+.ico{width:50px;height:50px;border-radius:50%;background:var(--verde);color:#fff;display:grid;place-items:center;border:4px solid var(--tarjeta)}
+.lane.b .ico{background:var(--claro);color:var(--oscuro);border-color:var(--oscuro)}
+.ico .i{width:26px;height:26px}
+.et b{margin-top:6px;font-size:calc(var(--t)*.9)}
+.et span{font-size:calc(var(--t)*.76);opacity:.85;line-height:1.25;margin-top:2px}
+.i{width:20px;height:20px;flex:none}
+.muro{display:flex;align-items:center;gap:12px}
+.muro .linea{flex:1;border-top:3px dashed var(--verde)}
+.pastilla{display:inline-flex;align-items:center;gap:8px;background:var(--oscuro);color:#9ED06B;font-weight:700;font-size:calc(var(--t)*.85);padding:5px 14px;border-radius:999px}
+.diagrama{width:100%;max-height:36vh;flex:none}
+.diagrama .nodo rect{fill:var(--tarjeta);stroke:var(--tinta);stroke-width:2}
+.diagrama .nodo.v rect{stroke:var(--verde);stroke-width:3}
+.diagrama .nodo.o rect{fill:var(--oscuro);stroke:var(--oscuro)}
+.diagrama text{font:600 19px system-ui,sans-serif;fill:var(--tinta)}
+.diagrama .sm{font-weight:400;font-size:14.5px;fill:var(--suave)}
+.diagrama .nodo.o text{fill:#F2F5EE}.diagrama .nodo.o .sm{fill:#C9D8C8}
+.diagrama .cx{fill:none;stroke:var(--verde);stroke-width:3;marker-end:url(#pt)}
+@media (max-height:680px){.et span{display:none}}
 @media (max-width:760px){.dos{grid-template-columns:1fr}}
 @media print{header.barra,.progreso{display:none}body{overflow:visible;height:auto;display:block}.tab{display:flex;height:100vh;page-break-after:always}aside.notas{display:block!important;position:static}}
 </style>
@@ -312,43 +338,56 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--tarjeta)
 </section>
 
 <!-- ============================================================ ARQUITECTURA -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-cam" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8 7l1.5-3h5L16 7"/></symbol>
+  <symbol id="i-search" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l6 6"/></symbol>
+  <symbol id="i-merge" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h6c4 0 4 7 8 7h4M3 19h6c4 0 4-7 8-7"/><path d="M19 9l3 3-3 3"/></symbol>
+  <symbol id="i-effect" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/></symbol>
+  <symbol id="i-file" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></symbol>
+  <symbol id="i-patches" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="4" height="4"/><rect x="10" y="3" width="4" height="4"/><rect x="17" y="3" width="4" height="4"/><rect x="3" y="10" width="4" height="4"/><rect x="10" y="10" width="4" height="4"/><rect x="17" y="10" width="4" height="4"/><rect x="3" y="17" width="4" height="4"/><rect x="10" y="17" width="4" height="4"/><rect x="17" y="17" width="4" height="4"/></symbol>
+  <symbol id="i-eye" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-union" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/></symbol>
+  <symbol id="i-result" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="1"/><rect x="8" y="9" width="8" height="6" stroke-dasharray="2 2"/></symbol>
+</defs></svg>
+
 <section class="tab" id="tab-arquitectura" data-grupo="Arquitectura" data-titulo="Dos partes, un archivo">
   <!-- PARTE DE: [nombre] · ~1 min -->
   <p class="etiqueta">Cómo funciona por dentro</p>
   <h2>Dos partes que no se pasan información</h2>
-  <h3>Parte A · La aplicación encuentra la cara y la esconde</h3>
-  <div class="flujo">
-    <div class="paso">Cámara</div><span class="flecha">→</span>
-    <div class="paso">Candidatas: dlib, Haar, HOG+SVM, LBP, giros</div><span class="flecha">→</span>
-    <div class="paso">Fusión con boosting</div><span class="flecha">→</span>
-    <div class="paso">Cara principal</div><span class="flecha">→</span>
-    <div class="paso">Edición</div><span class="flecha">→</span>
-    <div class="paso">Captura guardada (JPG)</div>
+  <div class="lane">
+    <h3>Parte A · La aplicación encuentra la cara y la esconde</h3>
+    <div class="etapas"><div class="et"><div class="ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-cam"/></svg></div><b>Cámara</b><span>Entra la imagen en vivo</span></div><div class="et"><div class="ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-search"/></svg></div><b>Buscadores de caras</b><span>Varios métodos clásicos proponen dónde hay una cara</span></div><div class="et"><div class="ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-merge"/></svg></div><b>Decisión</b><span>Se combinan las propuestas y se elige la cara principal</span></div><div class="et"><div class="ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-effect"/></svg></div><b>Efecto</b><span>Se esconde la cara: pixelado, desenfoque, tapado o ruido</span></div><div class="et"><div class="ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-file"/></svg></div><b>Imagen guardada</b><span>Se guarda como archivo JPG</span></div></div>
   </div>
-  <div class="pared"></div>
-  <p>Solo pasa el archivo JPG. La parte B no sabe dónde editó la parte A (botón «Comprobar metadatos» en la app).</p>
-  <h3>Parte B · El revisor encuentra la alteración</h3>
-  <div class="flujo">
-    <div class="paso b">Archivo JPG</div><span class="flecha">→</span>
-    <div class="paso b">Parches de 32×32</div><span class="flecha">→</span>
-    <div class="paso b">Reglas de píxeles + bosque aleatorio</div><span class="flecha">→</span>
-    <div class="paso b">Unir zonas vecinas</div><span class="flecha">→</span>
-    <div class="paso b">Contorno rojo y tipo</div>
+  <div class="muro"><span class="linea"></span><span class="pastilla"><svg class="i" viewBox="0 0 24 24"><use href="#i-file"/></svg>Solo viaja el archivo JPG</span><span class="linea"></span></div>
+  <div class="lane b">
+    <h3>Parte B · El revisor encuentra la alteración</h3>
+    <div class="etapas"><div class="et"><div class="ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-file"/></svg></div><b>Imagen JPG</b><span>Solo llega el archivo, sin datos de la app</span></div><div class="et"><div class="ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-patches"/></svg></div><b>Parches</b><span>Se divide en cuadritos pequeños</span></div><div class="et"><div class="ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-eye"/></svg></div><b>Detectores</b><span>Reglas y aprendizaje buscan señales de alteración</span></div><div class="et"><div class="ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-union"/></svg></div><b>Unir zonas</b><span>Las zonas vecinas se juntan en una sola</span></div><div class="et"><div class="ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-result"/></svg></div><b>Resultado</b><span>Contorno rojo y tipo de alteración</span></div></div>
   </div>
   <p class="pie">Comprobamos que un proceso aparte que solo recibe el JPG da el mismo número de zonas (E24).</p>
   <aside class="notas"><h3>Notas para quien expone</h3>
-    <p>Aquí va el diagrama de proceso: lo que le pasa a la imagen de punta a punta. Idea clave: la independencia entre A y B.</p></aside>
+    <p>Idea clave: la independencia entre A y B. Si preguntan por los métodos concretos: la parte A combina dlib HOG, Haar, HOG+SVM propio y una cascada LBP con una fusión por boosting (ver «Modelos y métricas»); la parte B usa reglas de píxeles y un bosque aleatorio sobre parches de 32×32.</p></aside>
 </section>
 
 <section class="tab" id="tab-arq-revisor" data-grupo="Arquitectura" data-titulo="Cómo decide el revisor">
   <!-- PARTE DE: [nombre] · ~40 s -->
   <p class="etiqueta">Cómo funciona por dentro</p>
   <h2>Cómo decide el revisor</h2>
+  <svg class="diagrama" viewBox="0 0 900 250" role="img" aria-label="Cada parche pasa por reglas directas y por un clasificador entrenado; luego se combinan y se unen las zonas vecinas">
+    <defs><marker id="pt" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 1l8 4-8 4z" fill="var(--verde)"/></marker></defs>
+    <g class="nodo"><rect x="10" y="95" width="150" height="60" rx="10"/><text x="85" y="122" text-anchor="middle">Un parche</text><text x="85" y="142" text-anchor="middle" class="sm">de 32 × 32 píxeles</text></g>
+    <path d="M160 125 C 210 125 210 55 260 55" class="cx"/><path d="M160 125 C 210 125 210 195 260 195" class="cx"/>
+    <g class="nodo v"><rect x="260" y="20" width="270" height="70" rx="10"/><text x="395" y="48" text-anchor="middle">Reglas directas</text><text x="395" y="70" text-anchor="middle" class="sm">pixelado y tapado: bloques planos</text></g>
+    <g class="nodo v"><rect x="260" y="160" width="270" height="70" rx="10"/><text x="395" y="188" text-anchor="middle">Clasificador entrenado</text><text x="395" y="210" text-anchor="middle" class="sm">desenfoque y ruido: bordes y textura</text></g>
+    <path d="M530 55 C 580 55 580 125 630 125" class="cx"/><path d="M530 195 C 580 195 580 125 630 125" class="cx"/>
+    <g class="nodo o"><rect x="630" y="85" width="260" height="80" rx="10"/><text x="760" y="115" text-anchor="middle">Decisión final</text><text x="760" y="137" text-anchor="middle" class="sm">las reglas mandan donde aplican;</text><text x="760" y="153" text-anchor="middle" class="sm">se unen las zonas vecinas</text></g>
+  </svg>
   <div class="tarjetas">
-    <div class="tarjeta"><h3>Reglas de píxeles</h3><p>Pixelado: una cuadrícula de bloques planos. Tapado: un componente plano grande. No necesitan entrenamiento y son exactas cuando aplican.</p></div>
-    <div class="tarjeta"><h3>Bosque aleatorio</h3><p>Mira parches de 32×32 con rasgos de bordes y textura (Laplaciano, gradientes, residuo de mediana) y decide si hay desenfoque o ruido.</p></div>
-    <div class="tarjeta"><h3>Cómo se combinan</h3><p>Las reglas mandan en pixelado y tapado; el bosque aporta lo demás. Las cajas vecinas se unen para no marcar la misma zona en trozos.</p></div>
+    <div class="tarjeta"><h3>Reglas directas</h3><p>No necesitan entrenamiento y son exactas cuando aplican.</p></div>
+    <div class="tarjeta"><h3>Clasificador entrenado</h3><p>Aprendió con imágenes alteradas por nuestro propio generador.</p></div>
+    <div class="tarjeta"><h3>Una sola zona</h3><p>Las cajas vecinas se unen para no marcar lo mismo en trozos.</p></div>
   </div>
+  <aside class="notas"><h3>Notas para quien expone</h3>
+    <p>Nombres concretos, si los piden: reglas de píxeles (cuadrícula de bloques planos para el pixelado, componente plano grande para el tapado); bosque aleatorio sobre rasgos de bordes y textura (Laplaciano, gradientes, residuo de mediana).</p></aside>
 </section>
 
 <!-- ============================================================ LÍMITES -->
