@@ -5,7 +5,7 @@
 
 ## Cómo está organizada
 
-Arriba van los **temas** (uno por persona) y debajo, las **diapositivas** de cada tema. Cada diapositiva cabe en una pantalla: no se hace scroll. Si algo no cabe, se divide en otra diapositiva. Las flechas ← → recorren todas en orden. Temas, en el orden acordado en la reunión del 30 de noviembre:
+Se pasa una diapositiva a la vez. Arriba se ve el **tema** (uno por persona) y «n de m» dentro del tema, por ejemplo «Transformaciones · 1 de 5». Cada diapositiva cabe en una pantalla: no se hace scroll. Si algo no cabe, se divide en otra diapositiva. Las flechas ← → (o los botones) recorren todas en orden; el menú de arriba salta a un tema. Temas, en el orden acordado en la reunión del 30 de noviembre:
 
 | Tema | Qué cubre | Responsable |
 |---|---|---|
