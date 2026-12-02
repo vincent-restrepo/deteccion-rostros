@@ -193,3 +193,4 @@
 - 2026-12-01 (17:30): Presentación: contraste de la barra superior arreglado. La barra, las cabeceras de tabla y los pasos oscuros usaban un color que se invertía con el modo oscuro del sistema (texto claro sobre fondo claro); ahora tienen un verde oscuro fijo y el texto de las pestañas es más claro. Revisado en modo claro y oscuro.
 
 - 2026-12-01 (17:50): Presentación: las fórmulas de las cuatro transformaciones y de la región R pasaron a MathML (renderizadas como matemáticas, sin librerías ni internet). Desenfoque con la definición del núcleo gaussiano y la regla de k; revisadas contra src/ediciones.py. Revisado en el navegador.
+- 2026-12-01 22:30 — Presentación: fórmulas simplificadas (una idea en palabras por transformación) e imágenes antes/después de las cuatro transformaciones, hechas con un dibujo generado por código y src/ediciones.py (sin personas reales ni fotos propias). Archivos en presentacion/img/.
