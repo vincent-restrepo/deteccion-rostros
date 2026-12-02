@@ -10,9 +10,9 @@
 
   CÓMO ESTÁ ORGANIZADA
   - Cada diapositiva es un section con class="tab" y cabe en una pantalla: no hay que hacer scroll.
-  - Arriba están los TEMAS (un tema por persona); debajo de ellos, las diapositivas de ese tema.
-    Las flechas ← → recorren todas las diapositivas en orden.
-  - Cada section tiene data-grupo (el tema) y data-titulo (el nombre en la segunda fila).
+  - Se pasa una por una con las flechas ← → (o los botones). Arriba se ve el TEMA y «n de m» dentro del tema.
+    Un tema por persona; el menú de arriba a la derecha salta a un tema.
+  - Cada section tiene data-grupo (el tema) y data-titulo (nombre corto de la diapositiva).
   - Cada diapositiva tiene un comentario «PARTE DE: [nombre]» con quien la presenta: cambia ese nombre.
   - Si algo no cabe, divídelo en otra diapositiva (otro section) en vez de dejar que haga scroll.
   - Edita solo tus diapositivas para que los cambios no choquen en el PR.
@@ -34,17 +34,17 @@
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--fondo);color:var(--tinta);line-height:1.4;font-size:var(--t);display:flex;flex-direction:column;overflow:hidden}
-header.barra{flex:none;background:var(--oscuro);color:#F2F5EE;display:flex;align-items:center;gap:16px;padding:0 24px}
+header.barra{flex:none;background:var(--oscuro);color:#F2F5EE;display:flex;align-items:center;gap:16px;padding:0 24px;min-height:52px}
 header.barra .marca{font-weight:700;letter-spacing:.3px;color:#9ED06B;font-size:15px;white-space:nowrap}
-nav[role=tablist]{display:flex;gap:2px}
-nav button{background:none;border:0;color:#E4EDE0;font:inherit;font-size:15px;padding:12px 12px;cursor:pointer;border-bottom:4px solid transparent}
-nav button:hover{color:#fff}
-nav button[aria-selected=true]{color:#fff;border-bottom-color:#9ED06B;font-weight:700}
-nav button:focus-visible,.subnav button:focus-visible{outline:2px solid var(--claro);outline-offset:-2px}
-.subnav{flex:none;display:flex;align-items:center;gap:6px;padding:6px 24px;background:var(--tarjeta);border-bottom:1px solid var(--borde);min-height:38px}
-.subnav button{font:inherit;font-size:14px;background:none;border:1px solid var(--borde);border-radius:999px;padding:3px 12px;cursor:pointer;color:var(--suave)}
-.subnav button[aria-current=true]{background:var(--oscuro);color:#F2F5EE;border-color:var(--oscuro)}
-.subnav .cuenta{margin-left:auto;font-size:14px;color:var(--suave)}
+.tema{font-size:clamp(18px,3vh,26px);font-weight:700;margin-left:8px}
+.contador{font-size:clamp(15px,2.4vh,20px);color:#C9D8C8;white-space:nowrap}
+.ctl{margin-left:auto;display:flex;align-items:center;gap:8px}
+.ctl button,.ctl select{font:inherit;font-size:15px;background:#1F4630;color:#F2F5EE;border:1px solid #2A4A37;border-radius:6px;padding:6px 12px;cursor:pointer}
+.ctl button:hover,.ctl select:hover{background:#2A5A3E}
+.ctl button:focus-visible,.ctl select:focus-visible{outline:2px solid var(--claro);outline-offset:1px}
+.ctl button:disabled{opacity:.35;cursor:default}
+.progreso{flex:none;height:4px;background:var(--borde)}
+.progreso i{display:block;height:100%;background:var(--verde);width:0;transition:width .2s}
 main{flex:1;min-height:0;position:relative}
 .tab{display:none;height:100%;padding:min(4vh,36px) max(24px,calc((100% - 1180px)/2));overflow:hidden;flex-direction:column;justify-content:center;gap:1.6vh}
 .tab.activa{display:flex}
@@ -92,16 +92,22 @@ aside.notas h3{margin:0 0 4px}
 .botones button,.botones a{font:inherit;font-size:15px;background:var(--oscuro);color:#F2F5EE;border:0;border-radius:6px;padding:8px 14px;cursor:pointer;text-decoration:none}
 code{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--tarjeta);border:1px solid var(--borde);border-radius:4px;padding:1px 6px;font-size:.92em}
 @media (max-width:760px){.dos{grid-template-columns:1fr}}
-@media print{header.barra,.subnav{display:none}body{overflow:visible;height:auto;display:block}.tab{display:flex;height:100vh;page-break-after:always}aside.notas{display:block!important;position:static}}
+@media print{header.barra,.progreso{display:none}body{overflow:visible;height:auto;display:block}.tab{display:flex;height:100vh;page-break-after:always}aside.notas{display:block!important;position:static}}
 </style>
 </head>
 <body>
 
 <header class="barra">
   <span class="marca">Detección de rostros</span>
-  <nav role="tablist" id="temas" aria-label="Temas de la presentación"></nav>
+  <span class="tema" id="tema"></span>
+  <span class="contador" id="contador"></span>
+  <div class="ctl">
+    <select id="ir" aria-label="Ir a un tema"></select>
+    <button id="ant" aria-label="Anterior">←</button>
+    <button id="sig" aria-label="Siguiente">→</button>
+  </div>
 </header>
-<div class="subnav" id="sub" aria-label="Diapositivas del tema"></div>
+<div class="progreso" aria-hidden="true"><i id="barra"></i></div>
 
 <main>
 
@@ -405,12 +411,13 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--tarjeta)
   var diapos = Array.prototype.slice.call(document.querySelectorAll('section.tab'));
   var grupos = [];
   diapos.forEach(function(d){ if(grupos.indexOf(d.dataset.grupo)<0) grupos.push(d.dataset.grupo); });
-  var temas = document.getElementById('temas'), sub = document.getElementById('sub');
-  var botonesTema = grupos.map(function(g){
-    var b = document.createElement('button'); b.setAttribute('role','tab'); b.textContent = g;
-    b.addEventListener('click', function(){ ir(diapos.filter(function(d){return d.dataset.grupo===g;})[0].id.replace('tab-','')); });
-    temas.appendChild(b); return b;
-  });
+  var elTema=document.getElementById('tema'), elCont=document.getElementById('contador'), elIr=document.getElementById('ir'),
+      elAnt=document.getElementById('ant'), elSig=document.getElementById('sig'), elBarra=document.getElementById('barra');
+  grupos.forEach(function(g){ var o=document.createElement('option'); o.value=g; o.textContent=g; elIr.appendChild(o); });
+  function idDe(d){ return d.id.replace('tab-',''); }
+  elIr.addEventListener('change', function(){ ir(idDe(diapos.filter(function(d){return d.dataset.grupo===elIr.value;})[0])); });
+  elAnt.addEventListener('click', function(){ var i=actualIdx(); if(i>0) ir(idDe(diapos[i-1])); });
+  elSig.addEventListener('click', function(){ var i=actualIdx(); if(i<diapos.length-1) ir(idDe(diapos[i+1])); });
 
   function actualIdx(){ return diapos.findIndex(function(d){ return d.classList.contains('activa'); }); }
 
@@ -419,16 +426,13 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--tarjeta)
     if(i<0) i = 0;
     var d = diapos[i];
     diapos.forEach(function(x){ x.classList.toggle('activa', x===d); });
-    grupos.forEach(function(g,k){ botonesTema[k].setAttribute('aria-selected', g===d.dataset.grupo ? 'true':'false'); });
-    sub.innerHTML = '';
     var mias = diapos.filter(function(x){ return x.dataset.grupo===d.dataset.grupo; });
-    if(mias.length>1) mias.forEach(function(x){
-      var b = document.createElement('button'); b.textContent = x.dataset.titulo;
-      if(x===d) b.setAttribute('aria-current','true');
-      b.addEventListener('click', function(){ ir(x.id.replace('tab-','')); });
-      sub.appendChild(b);
-    });
-    var c = document.createElement('span'); c.className='cuenta'; c.textContent = (i+1)+' / '+diapos.length; sub.appendChild(c);
+    elTema.textContent = d.dataset.grupo;
+    elCont.textContent = mias.length>1 ? (mias.indexOf(d)+1)+' de '+mias.length : '';
+    elIr.value = d.dataset.grupo;
+    elAnt.disabled = i===0; elSig.disabled = i===diapos.length-1;
+    elBarra.style.width = ((i+1)/diapos.length*100)+'%';
+    document.title = d.dataset.grupo+' · Detección de rostros';
     try{ history.replaceState(null,'','#'+id); }catch(e){}
     var m = document.getElementById('marco');
     if(d.id==='tab-demo-app' && !m.getAttribute('src')){ m.setAttribute('src', DEMO); }
@@ -437,8 +441,8 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--tarjeta)
   document.addEventListener('keydown', function(e){
     if(e.target && /input|textarea/i.test(e.target.tagName)) return;
     var i = actualIdx();
-    if((e.key==='ArrowRight'||e.key==='PageDown') && i < diapos.length-1){ ir(diapos[i+1].id.replace('tab-','')); }
-    else if((e.key==='ArrowLeft'||e.key==='PageUp') && i > 0){ ir(diapos[i-1].id.replace('tab-','')); }
+    if((e.key==='ArrowRight'||e.key==='PageDown') && i < diapos.length-1){ ir(idDe(diapos[i+1])); }
+    else if((e.key==='ArrowLeft'||e.key==='PageUp') && i > 0){ ir(idDe(diapos[i-1])); }
     else if(e.key==='n' || e.key==='N'){ document.body.classList.toggle('con-notas'); }
   });
 
