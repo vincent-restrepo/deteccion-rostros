@@ -228,20 +228,28 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--tarjeta)
   <div class="tarjetas" style="grid-template-columns:repeat(auto-fit,minmax(480px,1fr))">
     <div class="tarjeta"><h3>Pixelado</h3>
       <div class="marco par"><figure><img src="img/original.png" alt="Dibujo de una cara, original"><figcaption>Antes</figcaption></figure><figure><img src="img/pixelado.png" alt="El mismo dibujo con la cara pixelado"><figcaption>Después</figcaption></figure></div>
-      <div class="formula-m"><math display="block"><mrow><mtext>cada bloque </mtext><mo>=</mo><mtext> promedio de sus píxeles</mtext></mrow></math>
-      <p>La cara se parte en cuadritos de 16 × 16 píxeles y cada cuadrito se pinta con el color promedio de lo que tenía dentro.</p></div></div>
+      <div class="formula-m"><math display="block"><mrow><mtext>cada bloque&#160;</mtext><mo>=</mo><mtext>&#160;promedio de sus píxeles</mtext></mrow></math>
+      <p>La cara se parte en cuadritos de 16 × 16 píxeles y cada cuadrito se pinta con el color promedio de lo que tenía dentro.</p></div>
+      <div class="formula-m"><math display="block"><mrow><msup><mi>I</mi><mo>′</mo></msup><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo><mo>=</mo><mfrac><mn>1</mn><msup><mi>b</mi><mn>2</mn></msup></mfrac><munder><mo>∑</mo><mrow><mo>(</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo>)</mo><mo>∈</mo><mi>B</mi></mrow></munder><mi>I</mi><mo>(</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo>)</mo></mrow></math>
+      <p>B es el bloque de b × b píxeles donde cae el píxel (x, y); b = 16.</p></div></div>
     <div class="tarjeta"><h3>Desenfoque</h3>
       <div class="marco par"><figure><img src="img/original.png" alt="Dibujo de una cara, original"><figcaption>Antes</figcaption></figure><figure><img src="img/desenfoque.png" alt="El mismo dibujo con la cara desenfoque"><figcaption>Después</figcaption></figure></div>
-      <div class="formula-m"><math display="block"><mrow><mtext>cada píxel </mtext><mo>=</mo><mtext> promedio ponderado de sus vecinos</mtext></mrow></math>
-      <p>Cada píxel se mezcla con los que tiene alrededor; los más cercanos pesan más (filtro gaussiano). Para ir rápido se hace sobre la región reducida a 1/4 y luego se agranda.</p></div></div>
+      <div class="formula-m"><math display="block"><mrow><mtext>cada píxel&#160;</mtext><mo>=</mo><mtext>&#160;promedio ponderado de sus vecinos</mtext></mrow></math>
+      <p>Cada píxel se mezcla con los que tiene alrededor; los más cercanos pesan más (filtro gaussiano). Para ir rápido se hace sobre la región reducida a 1/4 y luego se agranda.</p></div>
+      <div class="formula-m"><math display="block"><mrow><msup><mi>I</mi><mo>′</mo></msup><mo>=</mo><msub><mi>G</mi><mi>σ</mi></msub><mo>∗</mo><mi>I</mi><mo>,</mo><mspace width="1em"/><msub><mi>G</mi><mi>σ</mi></msub><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo><mo>∝</mo><msup><mi>e</mi><mrow><mo>−</mo><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn><msup><mi>σ</mi><mn>2</mn></msup></mrow></mfrac></mrow></msup></mrow></math>
+      <p>∗ es la convolución con la campana gaussiana G; σ (qué tan ancha es) crece con el tamaño de la cara.</p></div></div>
     <div class="tarjeta"><h3>Tapado</h3>
       <div class="marco par"><figure><img src="img/original.png" alt="Dibujo de una cara, original"><figcaption>Antes</figcaption></figure><figure><img src="img/tapado.png" alt="El mismo dibujo con la cara tapado"><figcaption>Después</figcaption></figure></div>
-      <div class="formula-m"><math display="block"><mrow><mtext>región de la cara </mtext><mo>=</mo><mtext> un solo color</mtext></mrow></math>
-      <p>Toda la región se pinta de un color fijo: negro, blanco, el promedio de la región o uno aleatorio.</p></div></div>
+      <div class="formula-m"><math display="block"><mrow><mtext>región de la cara&#160;</mtext><mo>=</mo><mtext>&#160;un solo color</mtext></mrow></math>
+      <p>Toda la región se pinta de un color fijo: negro, blanco, el promedio de la región o uno aleatorio.</p></div>
+      <div class="formula-m"><math display="block"><mrow><msup><mi>I</mi><mo>′</mo></msup><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo><mo>=</mo><mi>c</mi><mtext>&#160;si&#160;</mtext><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo><mo>∈</mo><mi>R</mi></mrow></math>
+      <p>c es el color elegido y R, la región de la cara; fuera de R la imagen no cambia.</p></div></div>
     <div class="tarjeta"><h3>Ruido</h3>
       <div class="marco par"><figure><img src="img/original.png" alt="Dibujo de una cara, original"><figcaption>Antes</figcaption></figure><figure><img src="img/ruido.png" alt="El mismo dibujo con la cara ruido"><figcaption>Después</figcaption></figure></div>
-      <div class="formula-m"><math display="block"><mrow><mtext>nuevo</mtext><mo>=</mo><mo>(</mo><mn>1</mn><mo>−</mo><mi>a</mi><mo>)</mo><mo>·</mo><mtext>original</mtext><mo>+</mo><mi>a</mi><mo>·</mo><mtext>ruido</mtext></mrow></math>
-      <p>Se mezcla la cara con puntos al azar. a indica cuánto ruido: con a = 1 no queda nada de la cara; con a = 0 no cambia. En la foto, a = 0,8.</p></div></div>
+      <div class="formula-m"><math display="block"><mrow><mtext>nuevo&#160;</mtext><mo>=</mo><mtext>&#160;cara + puntos al azar</mtext></mrow></math>
+      <p>Cuánto se mezcla lo decide a: con a = 1 no queda nada de la cara; con a = 0 no cambia. En la foto, a = 0,8.</p></div>
+      <div class="formula-m"><math display="block"><mrow><msup><mi>I</mi><mo>′</mo></msup><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo><mo>=</mo><mo>(</mo><mn>1</mn><mo>−</mo><mi>a</mi><mo>)</mo><mo>·</mo><mi>I</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo><mo>+</mo><mi>a</mi><mo>·</mo><mi>N</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo></mrow></math>
+      <p>N es un valor al azar entre 0 y 255 para cada píxel y canal; a = ruido / 100.</p></div></div>
   </div>
 
   <div class="bloque">

@@ -194,3 +194,4 @@
 
 - 2026-12-01 (17:50): Presentación: las fórmulas de las cuatro transformaciones y de la región R pasaron a MathML (renderizadas como matemáticas, sin librerías ni internet). Desenfoque con la definición del núcleo gaussiano y la regla de k; revisadas contra src/ediciones.py. Revisado en el navegador.
 - 2026-12-01 22:30 — Presentación: fórmulas simplificadas (una idea en palabras por transformación) e imágenes antes/después de las cuatro transformaciones, hechas con un dibujo generado por código y src/ediciones.py (sin personas reales ni fotos propias). Archivos en presentacion/img/.
+- 2026-12-01 22:40 — Presentación: en cada transformación se dejó la explicación en palabras y debajo una fórmula sencilla (pixelado: promedio del bloque; desenfoque: convolución con gaussiana; tapado: color c en R; ruido: mezcla con a). Sin la elipse ni el núcleo k/σ.
