@@ -68,6 +68,8 @@ td.n,th.n{text-align:right;white-space:nowrap}
 .formula{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--tarjeta);border:1px solid var(--borde);border-left:6px solid var(--verde);padding:12px 16px;font-size:16px;overflow-x:auto;margin:10px 0}
 .formula-m{background:var(--tarjeta);border:1px solid var(--borde);border-left:6px solid var(--verde);padding:12px 16px;margin:10px 0;overflow-x:auto}
 .formula-m math{font-size:1.45em;margin:6px 0}
+.marco.par{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0;border:0;background:none;min-height:0}
+.par figure{margin:0}.par img{width:100%;display:block;border:1px solid var(--borde)}.par figcaption{font-size:13px;color:var(--suave);text-align:center;margin-top:2px}
 .formula-m p{font-size:15px;color:var(--suave);margin:8px 0 0}
 .marco{display:flex;align-items:center;justify-content:center;min-height:150px;border:2px dashed var(--borde);color:var(--suave);background:var(--tarjeta);font-size:15px;text-align:center;padding:12px}
 .pendiente{background:var(--aviso);border:1px solid var(--avisoborde);border-radius:6px;padding:12px 16px;margin:16px 0;font-size:16px}
@@ -220,63 +222,37 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--tarjeta)
 <section class="tab" id="tab-transformaciones">
   <!-- PARTE DE: [nombre] · ~1,5 min -->
   <p class="etiqueta">Las transformaciones</p>
-  <h2>Foto y fórmula de cada una</h2>
-  <p class="sub">La región alterada es la caja de la cara agrandada por un margen (x ± ancho·margen), en rectángulo o en óvalo.</p>
+  <h2>Qué le hace cada una a la cara</h2>
+  <p class="sub">Cada transformación se aplica sobre la cara y se explica con una idea sencilla.</p>
 
   <div class="tarjetas" style="grid-template-columns:repeat(auto-fit,minmax(480px,1fr))">
     <div class="tarjeta"><h3>Pixelado</h3>
-      <div class="marco">[imagen antes / después]</div>
-      <div class="formula-m"><math display="block"><mrow>
-<msup><mi>I</mi><mo>′</mo></msup><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo><mo>=</mo>
-<mfrac><mn>1</mn><msup><mi>b</mi><mn>2</mn></msup></mfrac>
-<munder><mo>∑</mo><mrow><mo>(</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo>)</mo><mo>∈</mo><mi>B</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo></mrow></munder>
-<mi>I</mi><mo>(</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo>)</mo></mrow></math>
-<p>B(x, y) es el bloque de b × b píxeles que contiene al píxel (x, y). Por defecto b = 16.</p></div></div>
+      <div class="marco par"><figure><img src="img/original.png" alt="Dibujo de una cara, original"><figcaption>Antes</figcaption></figure><figure><img src="img/pixelado.png" alt="El mismo dibujo con la cara pixelado"><figcaption>Después</figcaption></figure></div>
+      <div class="formula-m"><math display="block"><mrow><mtext>cada bloque </mtext><mo>=</mo><mtext> promedio de sus píxeles</mtext></mrow></math>
+      <p>La cara se parte en cuadritos de 16 × 16 píxeles y cada cuadrito se pinta con el color promedio de lo que tenía dentro.</p></div></div>
     <div class="tarjeta"><h3>Desenfoque</h3>
-      <div class="marco">[imagen antes / después]</div>
-      <div class="formula-m"><math display="block"><mrow>
-<msup><mi>I</mi><mo>′</mo></msup><mo>=</mo>
-<msub><mo>↑</mo><mn>4</mn></msub><mo>(</mo><msub><mi>G</mi><mi>k</mi></msub><mo>∗</mo><mo>(</mo><msub><mi>G</mi><mi>k</mi></msub><mo>∗</mo><msub><mo>↓</mo><mn>4</mn></msub><mi>I</mi><mo>)</mo><mo>)</mo></mrow></math>
-<math display="block"><mrow>
-<msub><mi>G</mi><mi>σ</mi></msub><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo><mo>=</mo>
-<mfrac><mn>1</mn><mrow><mn>2</mn><mi>π</mi><msup><mi>σ</mi><mn>2</mn></msup></mrow></mfrac>
-<msup><mi>e</mi><mrow><mo>−</mo><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn><msup><mi>σ</mi><mn>2</mn></msup></mrow></mfrac></mrow></msup></mrow></math>
-<math display="block"><mrow>
-<mi>k</mi><mo>=</mo><mi mathvariant="normal">máx</mi><mo>(</mo><mn>3</mn><mo>,</mo><mo>⌊</mo><mfrac><mrow><mi>w</mi><mo>·</mo><mi>f</mi></mrow><mn>8</mn></mfrac><mo>⌋</mo><mo>)</mo><mo>,</mo>
-<mspace width="1em"/><mi>σ</mi><mo>=</mo><mn>0,3</mn><mo>(</mo><mfrac><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow><mn>2</mn></mfrac><mo>−</mo><mn>1</mn><mo>)</mo><mo>+</mo><mn>0,8</mn></mrow></math>
-<p>↓<sub>4</sub> reduce la región a 1/4 (promedio por área) y ↑<sub>4</sub> la devuelve a su tamaño (interpolación bilineal). ∗ es la convolución, w el ancho de la región, f la fuerza y k el tamaño del núcleo, que se redondea al siguiente impar.</p></div></div>
+      <div class="marco par"><figure><img src="img/original.png" alt="Dibujo de una cara, original"><figcaption>Antes</figcaption></figure><figure><img src="img/desenfoque.png" alt="El mismo dibujo con la cara desenfoque"><figcaption>Después</figcaption></figure></div>
+      <div class="formula-m"><math display="block"><mrow><mtext>cada píxel </mtext><mo>=</mo><mtext> promedio ponderado de sus vecinos</mtext></mrow></math>
+      <p>Cada píxel se mezcla con los que tiene alrededor; los más cercanos pesan más (filtro gaussiano). Para ir rápido se hace sobre la región reducida a 1/4 y luego se agranda.</p></div></div>
     <div class="tarjeta"><h3>Tapado</h3>
-      <div class="marco">[imagen antes / después]</div>
-      <div class="formula-m"><math display="block"><mrow>
-<msup><mi>I</mi><mo>′</mo></msup><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo><mo>=</mo>
-<mo>{</mo><mtable columnalign="left left">
-<mtr><mtd><mi>c</mi></mtd><mtd><mtext>si </mtext><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo><mo>∈</mo><mi>R</mi></mtd></mtr>
-<mtr><mtd><mi>I</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo></mtd><mtd><mtext>si no</mtext></mtd></mtr>
-</mtable></mrow></math>
-<p>c es un color fijo (negro, blanco, el promedio de la región o uno aleatorio) y R es la región de la cara.</p></div></div>
+      <div class="marco par"><figure><img src="img/original.png" alt="Dibujo de una cara, original"><figcaption>Antes</figcaption></figure><figure><img src="img/tapado.png" alt="El mismo dibujo con la cara tapado"><figcaption>Después</figcaption></figure></div>
+      <div class="formula-m"><math display="block"><mrow><mtext>región de la cara </mtext><mo>=</mo><mtext> un solo color</mtext></mrow></math>
+      <p>Toda la región se pinta de un color fijo: negro, blanco, el promedio de la región o uno aleatorio.</p></div></div>
     <div class="tarjeta"><h3>Ruido</h3>
-      <div class="marco">[imagen antes / después]</div>
-      <div class="formula-m"><math display="block"><mrow>
-<msup><mi>I</mi><mo>′</mo></msup><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo><mo>=</mo>
-<mo>(</mo><mn>1</mn><mo>−</mo><mi>a</mi><mo>)</mo><mo>·</mo><mi>I</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo><mo>+</mo><mi>a</mi><mo>·</mo><mi>N</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo></mrow></math>
-<math display="block"><mrow>
-<mi>N</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo><mo>∼</mo><mi>U</mi><mo>{</mo><mn>0</mn><mo>,</mo><mo>…</mo><mo>,</mo><mn>255</mn><mo>}</mo><mo>,</mo>
-<mspace width="1em"/><mi>a</mi><mo>=</mo><mfrac><mtext>ruido</mtext><mn>100</mn></mfrac></mrow></math>
-<p>Con a = 1 no queda nada de la cara; con a = 0 la imagen no cambia. El ruido se saca por separado para cada píxel y canal.</p></div></div>
+      <div class="marco par"><figure><img src="img/original.png" alt="Dibujo de una cara, original"><figcaption>Antes</figcaption></figure><figure><img src="img/ruido.png" alt="El mismo dibujo con la cara ruido"><figcaption>Después</figcaption></figure></div>
+      <div class="formula-m"><math display="block"><mrow><mtext>nuevo</mtext><mo>=</mo><mo>(</mo><mn>1</mn><mo>−</mo><mi>a</mi><mo>)</mo><mo>·</mo><mtext>original</mtext><mo>+</mo><mi>a</mi><mo>·</mo><mtext>ruido</mtext></mrow></math>
+      <p>Se mezcla la cara con puntos al azar. a indica cuánto ruido: con a = 1 no queda nada de la cara; con a = 0 no cambia. En la foto, a = 0,8.</p></div></div>
   </div>
 
-
   <div class="bloque">
-    <h3>La región R</h3>
-    <div class="formula-m"><math display="block"><mrow>
-    <msup><mrow><mo>(</mo><mfrac><mrow><mi>x</mi><mo>−</mo><msub><mi>c</mi><mi>x</mi></msub></mrow><msub><mi>r</mi><mi>x</mi></msub></mfrac><mo>)</mo></mrow><mn>2</mn></msup><mo>+</mo>
-    <msup><mrow><mo>(</mo><mfrac><mrow><mi>y</mi><mo>−</mo><msub><mi>c</mi><mi>y</mi></msub></mrow><msub><mi>r</mi><mi>y</mi></msub></mfrac><mo>)</mo></mrow><mn>2</mn></msup><mo>≤</mo><mn>1</mn></mrow></math>
-    <p>Óvalo (desenfoque, tapado y ruido): la elipse inscrita en la caja de la cara agrandada, con centro (c<sub>x</sub>, c<sub>y</sub>) y semiejes r<sub>x</sub>, r<sub>y</sub>. En el pixelado la región es el rectángulo, alineado a la cuadrícula de bloques.</p></div>
+    <h3>La región alterada</h3>
+    <p>Es la caja de la cara con un margen. En el pixelado queda en rectángulo (alineado a los cuadritos); en el desenfoque, el tapado y el ruido queda en óvalo, que sigue mejor la forma de una cara y toca menos fondo.</p>
+    <p class="pie">Las imágenes son un dibujo generado por código con las mismas funciones de la aplicación (src/ediciones.py): no hay personas reales ni fotos propias.</p>
   </div>
 
   <div class="bloque">
     <h3>Cómo se generan las imágenes alteradas</h3>
-    <p>Para entrenar y medir el revisor necesitamos imágenes con la alteración conocida. El generador toma una foto de los datasets, elige una cara y un tipo de alteración al azar, la aplica con las fórmulas de arriba (rectángulo u óvalo) y guarda la imagen junto con la caja exacta de lo alterado, con semilla fija para poder repetirlo.</p>
+    <p>Para entrenar y medir el revisor necesitamos imágenes con la alteración conocida. El generador toma una foto de los datasets, elige una cara y un tipo de alteración al azar, la aplica como se ve arriba (rectángulo u óvalo) y guarda la imagen junto con la caja exacta de lo alterado, con semilla fija para poder repetirlo.</p>
     <p>Es el mismo código que usa la aplicación, así el revisor aprende con lo que la aplicación realmente produce.</p>
   </div>
 
@@ -288,8 +264,6 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--tarjeta)
       <li class="pendiente" style="list-style:none">Por completar por quien presente: otras optimizaciones de las transformaciones que se vieron en el reparto.</li>
     </ul>
   </div>
-
-  <div class="pendiente"><b>Por completar:</b> las cuatro imágenes de «antes / después». Usar una imagen libre de derechos, sin una persona real, o la imagen de prueba que el equipo acuerde. No subir fotos propias al repositorio.</div>
 
   <aside class="notas"><h3>Notas para quien expone</h3>
     <p>Esto es lo más fácil de explicar: foto y fórmula, foto y fórmula. La reducción de colores se probó y se retiró (D18); no se menciona. Código en <code>src/ediciones.py</code>.</p></aside>
