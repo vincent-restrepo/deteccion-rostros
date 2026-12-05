@@ -47,7 +47,9 @@ Por defecto la app usa el **detector combinado** de la cara principal (E15) si e
 
 Para probar la variante experimental del revisor (E46–E47), inicia con `python src/app_blur.py --revisor-experimental` y usa el mismo botón «Reconocer transformación».
 
-Abre <http://localhost:8765>. A la derecha eliges el filtro en un menú (desenfoque, pixelado, tapado sólido, ruido) y mueves su slider. «Guardar captura» deja la imagen en `salidas_demo/` (esa carpeta **no** se sube a git). En macOS, la primera vez el sistema te pide permiso para usar la cámara.
+**Calidad de cada cara (D23):** el panel «Calidad» muestra la nitidez (varianza del Laplaciano, con la cara llevada a 96 px de alto) y el brillo de cada cara que se está escondiendo. Se mide sobre el cuadro original, en el hilo de detección. **No se escribe ningún archivo** salvo que arranques con `--registro-calidad salidas_demo/calidad.csv`; el registro no guarda imágenes ni rutas, pero sí a qué hora hubo caras frente a la cámara. `--sin-calidad` lo apaga todo. Para medir fotos sueltas sin la app: `python src/calidad.py foto.jpg|carpeta [--caja X,Y,W,H] [--registro ARCHIVO]` (identifica cada imagen por su SHA-256, no por su nombre).
+
+Abre <http://localhost:8765>. A la derecha eliges el filtro en un menú (desenfoque, pixelado, mosaico, tapado sólido, ruido) y mueves su slider. El **mosaico** (D23) revuelve los bloques de la cara con una semilla fija (42): es reproducible pero **se puede deshacer**, así que es una técnica de clase, no una protección. «Guardar captura» deja la imagen en `salidas_demo/` (esa carpeta **no** se sube a git). En macOS, la primera vez el sistema te pide permiso para usar la cámara.
 
 ## 3. Datos (no vienen en el repo)
 
@@ -103,7 +105,10 @@ Los resultados y su interpretación están en `borradores/experimentos.md`. Los 
 
 ```
 src/app_blur.py              app web local (parte A)
-src/ediciones.py             los filtros; los usan la app y el generador de datos
+src/ediciones.py             los filtros (y el mosaico, solo de la app); los usan la app y el generador de datos
+src/calidad.py               nitidez y brillo de una cara, registro CSV y CLI (D23)
+src/generar_mosaicos.py      imágenes con mosaico y medición del revisor, solo para E50
+tests/                       pruebas BDD del punto 5 (python -m pytest tests/ -q; imágenes sintéticas)
 src/detector_caras.py        detector clásico (Haar con giros y perfiles)
 src/hog_svm_cara.py          HOG+SVM propio con minado de negativos (E13)
 src/detector_fusion.py       detector combinado de la cara principal (E14, E15)
