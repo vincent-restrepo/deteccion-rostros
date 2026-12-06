@@ -72,3 +72,11 @@ Descargado en `entradas/faces-openimages` (4,6 GB). Inspección con `src/inspecc
 - Qué trae de verdad: los 15 puntos completos solo en 2.140 caras; centros de ojos ≈ 7.040; nariz 7.049; labio inferior 7.016; el resto ≈ 2.270 (ver E23). El `.npz` se guardó con Python 2 (aviso de numpy al leerlo; funciona).
 - Duplicados: ≈ 16 % de las imágenes tienen un gemelo exacto por dHash; por eso la división es por grupos (umbral 1 bit; el de 6 bits de WIDER encadena caras parecidas). `datos/division_keypoints.csv`.
 - Uso: `src/keypoints_datos.py` (`cargar`, `indices`, `dividir`, `piso`); resultados en E23; plan en `estrategia-landmarks.md`.
+
+## 2026-12-06 · Carga de los conjuntos de la prueba final (`src/prueba_final.py`, E51)
+- Qué: un solo cargador para los cuatro conjuntos reservados, con las cajas en `x y ancho alto` (píxeles de la imagen original), igual que `conjunto_principal.py`. No se escribe ni se copia ninguna imagen.
+- `test` de WIDER y de Open Images: las filas `test` de `datos/division_wider.csv` y `datos/division_openimages.csv`, leídas con las mismas funciones de `conjunto_principal.py` (las «excluida» no entran).
+- `WIDER_val` oficial: `wider_face_val_bbx_gt.txt`. Se toman las 4 primeras columnas (`x y ancho alto`), se descartan las cajas de ancho o alto 0 y se quitan las 19 imágenes de `datos/comprobacion_wider_oficial.csv` (D14): quedan 3.207. Las caras marcadas «invalid» **se conservan**, porque así viene `wider-yolo` (159.420 cajas frente a 159.424 en `WIDER_train`, de las que 2.399 son invalid), y así se entrenó y se midió todo lo anterior.
+- FDDB: `Dataset_FDDB/label.txt`, de `x1 y1 x2 y2` a `x y ancho alto`; 2.835 imágenes. Las demás jpg de `images/` no se usan.
+- Filtros: regla D13 (de 1 a 3 caras y la mayor de 96 px o más) y regla D1 (al menos una cara; cuentan las de 48 px o más). Los conteos están en E51.
+- Lo único que se miró de estos conjuntos fueron sus anotaciones (`prueba_final.py contar`). Ningún detector se ha corrido sobre ellos.
