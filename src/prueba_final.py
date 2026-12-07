@@ -143,7 +143,9 @@ def metricas(xs, preds):
                       "recall_secundarias_96": r3(sum(r["sec_96"] for r in x), sum(r["n_sec_96"] for r in x)),
                       "fp_por_imagen": round(fp / len(x), 3), "precision": r3(tp, tp + fp), "seg_por_imagen_deteccion": round(float(np.mean([s for _, s in d13])), 3)}
     d1 = [cuenta_d1(m["cajas"], preds[m["ruta"]][0]) for m in xs if m["ruta"] in preds and m["cajas"]]
-    if d1:
+    if d1 and len(d1) < sum(1 for m in xs if m["cajas"]):   # corrido solo con «principal»: D1 sobre una parte no vale (E51)
+        out["D1"] = "sin cifras: el detector no se corrió con «todas»"
+    elif d1:
         tp = sum(r["tp"] for r in d1); fp = sum(r["fp"] for r in d1); fn = sum(r["fn"] for r in d1)
         out["D1"] = {"imagenes": len(d1), "caras_48_o_mas": tp + fn, "recall": r3(tp, tp + fn), "precision": r3(tp, tp + fp),
                      "recall_48_96": r3(sum(r["chica"] for r in d1), sum(r["n_chica"] for r in d1)),
