@@ -579,29 +579,52 @@ Con las mismas 150 fotos y buscando la mejor coincidencia por etiqueta real (sin
 - **Límites conocidos de antemano:** las cajas de FDDB vienen de elipses pasadas a rectángulos, con otra forma que las de WIDER y Open Images, y eso puede bajar el IoU. No se recalcula la corrección de cajas para FDDB, porque eso sería ajustar con la prueba. `WIDER_val` cuenta también las caras marcadas «invalid», igual que `wider-yolo`, que guarda 159.420 de las 159.424 cajas de `WIDER_train`, invalid incluidas. Con unas 800–2.500 imágenes por conjunto, el margen estadístico del recall de la cara principal es de unos ±1–2 puntos.
 - **Comprobación del código (2026-12-06, solo con `val`, no es la prueba):** `prueba_final.py ensayo 15 1 dlib_x0,fusionlbpgiros30_t0.1` y `evaluar_principal.py val 15 1` con los mismos dos detectores dan **las mismas cifras** en las 15 + 15 imágenes (por ejemplo, el de la app: recall de la principal 0,867 / 0,733, falsos positivos 0,467 / 0,6, precisión 0,75 / 0,625; solo cambian los segundos). La regla D1 se copió de `evaluar_caras.py`, pero no se comparó con él, porque ese script solo lee `wider-yolo`. Sin `--confirmo-una-vez`, `detectar` se niega a correr.
 - **Corrida (2026-12-06, de 16:47 a 20:20, 3 h 33 min; log `borradores/e51-bruto.log`):** una sola vez, en el orden del plan, sin cortes. Ninguna imagen ilegible. No se cambió nada después.
-- **Resultado, regla D13 (cara principal): recall de la cara principal / falsos positivos por imagen / precisión**
+- **Resultado, regla D13 (cara principal).** Tabla generada con `python src/prueba_final.py tabla` a partir de las cajas guardadas: una fila por conjunto y detector, una columna por métrica.
 
-  | Detector | `test` WIDER (800) | `test` Open Images (1.607) | `WIDER_val` (1.288) | FDDB (2.524) |
-  |---|---|---|---|---|
-  | Haar 0° (trivial) | 0,601 / 0,37 / 0,694 | 0,519 / 0,36 / 0,690 | 0,590 / 0,40 / 0,665 | 0,865 / 0,17 / 0,873 |
-  | dlib ×0 | 0,650 / 0,04 / 0,959 | 0,606 / 0,04 / 0,959 | 0,634 / 0,03 / 0,961 | 0,848 / 0,13 / 0,891 |
-  | `fusion_rapido` (app anterior) | 0,796 / 0,28 / 0,795 | 0,780 / 0,29 / 0,800 | 0,795 / 0,32 / 0,769 | 0,959 / 0,16 / 0,887 |
-  | **`fusion_lbp_giros30` (app, 7 fuentes)** | **0,823** / 0,30 / 0,789 | **0,798** / 0,33 / 0,783 | **0,804** / 0,31 / 0,778 | **0,973** / 0,13 / 0,909 |
+  | Conjunto | Detector | Imágenes | Recall cara principal | Precisión (caras ≥ 48 px) | Recall (caras ≥ 48 px) | F1 (caras ≥ 48 px) | Falsos positivos por imagen |
+  |---|---|---:|---:|---:|---:|---:|---:|
+  | `test` WIDER | Haar 0° (trivial) | 800 | 0,601 | 0,694 | 0,577 | 0,630 | 0,365 |
+  | `test` WIDER | dlib ×0 | 800 | 0,650 | 0,959 | 0,596 | 0,735 | 0,036 |
+  | `test` WIDER | Combinado rápido (app anterior) | 800 | 0,796 | 0,795 | 0,764 | 0,780 | 0,282 |
+  | `test` WIDER | **App: 7 fuentes** | 800 | 0,823 | 0,789 | 0,792 | 0,791 | 0,304 |
+  | `test` Open Images | Haar 0° (trivial) | 1607 | 0,519 | 0,689 | 0,519 | 0,592 | 0,357 |
+  | `test` Open Images | dlib ×0 | 1607 | 0,606 | 0,959 | 0,577 | 0,721 | 0,037 |
+  | `test` Open Images | Combinado rápido (app anterior) | 1607 | 0,780 | 0,799 | 0,748 | 0,773 | 0,286 |
+  | `test` Open Images | **App: 7 fuentes** | 1607 | 0,798 | 0,783 | 0,767 | 0,775 | 0,325 |
+  | `WIDER_val` oficial | Haar 0° (trivial) | 1288 | 0,590 | 0,664 | 0,564 | 0,610 | 0,400 |
+  | `WIDER_val` oficial | dlib ×0 | 1288 | 0,634 | 0,961 | 0,593 | 0,734 | 0,033 |
+  | `WIDER_val` oficial | Combinado rápido (app anterior) | 1288 | 0,795 | 0,769 | 0,765 | 0,767 | 0,322 |
+  | `WIDER_val` oficial | **App: 7 fuentes** | 1288 | 0,804 | 0,778 | 0,779 | 0,779 | 0,311 |
+  | FDDB | Haar 0° (trivial) | 2524 | 0,865 | 0,872 | 0,791 | 0,830 | 0,165 |
+  | FDDB | dlib ×0 | 2524 | 0,848 | 0,891 | 0,767 | 0,825 | 0,134 |
+  | FDDB | Combinado rápido (app anterior) | 2524 | 0,959 | 0,887 | 0,902 | 0,895 | 0,163 |
+  | FDDB | **App: 7 fuentes** | 2524 | 0,973 | 0,909 | 0,918 | 0,914 | 0,130 |
 
+  Precisión, recall y F1 se calculan sobre todas las caras de 48 px o más de esas imágenes (la principal y las secundarias), con F1 = 2·TP / (2·TP + FP + FN). Si una predicción acierta una cara más chica, no se cuenta ni como acierto ni como error (D1). **El F1 se agregó después de ver los resultados**, a pedido del equipo para el informe. Sale de las mismas cajas, sin volver a correr nada, y no se usó para elegir ni ajustar nada. La precisión de esta tabla coincide con la de `evaluar_principal.py`, salvo en Haar, donde difiere en 0,001 (0,689 frente a 0,690 en Open Images y 0,664 frente a 0,665 en `WIDER_val`), porque esta cuenta no tiene en cuenta los aciertos a caras de menos de 48 px.
   Recall de las caras secundarias de 48 px o más, en el mismo orden de conjuntos: Haar 0,520 / 0,518 / 0,500 / 0,617; dlib ×0 0,471 / 0,522 / 0,492 / 0,576; `fusion_rapido` 0,691 / 0,686 / 0,690 / 0,767; app 0,723 / 0,708 / 0,715 / 0,788.
-- **Resultado, regla D1 (todas las imágenes, solo las caras de 48 px o más): recall / precisión / falsos positivos por imagen**
+- **Resultado, regla D1 (todas las imágenes; solo cuentan las caras de 48 px o más).** Misma tabla generada:
 
-  | Detector | `test` WIDER (1.931 img, 4.600 caras) | `test` Open Images (2.494, 5.936) | `WIDER_val` (3.203, 7.710) | FDDB (2.835, 4.767) |
-  |---|---|---|---|---|
-  | Haar 0° | 0,499 / 0,766 / 0,36 | 0,487 / 0,748 / 0,39 | 0,473 / 0,755 / 0,37 | 0,739 / 0,876 / 0,18 |
-  | dlib ×0 | 0,256 / 0,951 / 0,03 | 0,384 / 0,956 / 0,04 | 0,243 / 0,956 / 0,03 | 0,687 / 0,897 / 0,13 |
-  | app (7 fuentes) | 0,435 / 0,738 / 0,37 | 0,566 / 0,813 / 0,31 | 0,442 / 0,741 / 0,37 | 0,837 / 0,918 / 0,13 |
+  | Conjunto | Detector | Imágenes | Caras ≥ 48 px | Precisión | Recall | F1 | Recall 48–96 px | Recall ≥ 96 px | Falsos positivos por imagen |
+  |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+  | `test` WIDER | Haar 0° (trivial) | 1931 | 4600 | 0,766 | 0,499 | 0,604 | 0,456 | 0,568 | 0,363 |
+  | `test` WIDER | dlib ×0 | 1931 | 4600 | 0,951 | 0,256 | 0,403 | 0,043 | 0,602 | 0,032 |
+  | `test` WIDER | **App: 7 fuentes** | 1931 | 4600 | 0,738 | 0,435 | 0,548 | 0,277 | 0,694 | 0,368 |
+  | `test` Open Images | Haar 0° (trivial) | 2494 | 5936 | 0,748 | 0,487 | 0,590 | 0,451 | 0,511 | 0,391 |
+  | `test` Open Images | dlib ×0 | 2494 | 5936 | 0,956 | 0,384 | 0,548 | 0,092 | 0,579 | 0,043 |
+  | `test` Open Images | **App: 7 fuentes** | 2494 | 5936 | 0,813 | 0,566 | 0,667 | 0,344 | 0,714 | 0,309 |
+  | `WIDER_val` oficial | Haar 0° (trivial) | 3203 | 7710 | 0,755 | 0,473 | 0,582 | 0,436 | 0,535 | 0,369 |
+  | `WIDER_val` oficial | dlib ×0 | 3203 | 7710 | 0,956 | 0,243 | 0,387 | 0,047 | 0,572 | 0,027 |
+  | `WIDER_val` oficial | **App: 7 fuentes** | 3203 | 7710 | 0,741 | 0,442 | 0,554 | 0,296 | 0,688 | 0,372 |
+  | FDDB | Haar 0° (trivial) | 2835 | 4767 | 0,876 | 0,739 | 0,802 | 0,487 | 0,800 | 0,176 |
+  | FDDB | dlib ×0 | 2835 | 4767 | 0,897 | 0,687 | 0,778 | 0,241 | 0,794 | 0,133 |
+  | FDDB | **App: 7 fuentes** | 2835 | 4767 | 0,918 | 0,837 | 0,876 | 0,509 | 0,916 | 0,126 |
 
   **`fusion_rapido` no tiene cifras D1**: por tiempo, solo se corrió en las imágenes de D13 (así estaba en el plan). `resumir` igual imprime una línea «D1» para él, pero esa línea usa solo esas imágenes y **no vale**: era un error del script, que no limitaba D1 a los detectores corridos con «todas». Ya está corregido: ahora `resumir` muestra «sin cifras» en ese caso, y las demás cifras salen idénticas.
 - **Lectura:**
   - **Frente a validación** (E41: 0,812 / 0,813): el recall de la cara principal en datos nuevos es 0,823 (`test` WIDER), 0,798 (`test` Open Images) y 0,804 (`WIDER_val`). Las diferencias son de +1,1, −1,5 y −0,8 puntos, dentro del margen. **No hubo sobreajuste visible a la validación.** Los falsos positivos por imagen también se mantienen (0,30–0,33 frente a 0,30–0,31).
   - **Frente al modelo anterior de la app:** el de 7 fuentes gana en los cuatro conjuntos (+2,7, +1,8, +0,9 y +1,4 puntos), con los falsos positivos casi iguales. La ventaja es más chica que en validación (+2,5 y +2,6). En `WIDER_val` y FDDB queda dentro del margen, así que **en datos nuevos la mejora es pequeña y no es segura en todos los conjuntos**.
   - **Frente a los métodos simples:** en la cara principal gana entre 12 y 19 puntos a dlib ×0 y entre 11 y 28 puntos a Haar (la diferencia más chica es en FDDB). dlib ×0 sigue siendo el más preciso (0,96), pero pierde 1 de cada 3 caras principales.
+  - **F1 (agregado después):** con la regla D13, el detector de la app tiene el F1 más alto en los cuatro conjuntos (0,791 / 0,775 / 0,779 / 0,914). Frente al modelo anterior gana +1,1, +0,2, +1,2 y +1,9 puntos: en Open Images es prácticamente un empate, porque la app gana recall pero pierde precisión. dlib ×0 queda en 0,72–0,74 (0,83 en FDDB) y Haar en 0,59–0,63 (0,83 en FDDB). Con la regla D1, en WIDER el F1 más alto es el de Haar (0,604 y 0,582 frente a 0,548 y 0,554), por el tope de 3 caras; en Open Images y FDDB gana la app (0,667 y 0,876).
   - **FDDB (el dataset que quedó fuera):** 0,973 de recall de la cara principal. Son fotos de prensa, con caras más grandes y de frente; los métodos simples también suben (0,85–0,87). La forma distinta de las cajas de FDDB no bajó el recall de la cara principal.
   - **Regla D1:** en WIDER, el detector de la app encuentra menos caras que Haar (0,435 frente a 0,499), porque **se queda con 3 caras como máximo** (D13). Ese tope es la razón de diseño: buscar la cara principal, no todas las caras de una multitud. En Open Images y FDDB, que tienen menos caras por foto, gana a Haar.
   - **Segundos por imagen:** no sirven para comparar velocidades. Corrieron 3 procesos a la vez con prioridad baja, y el último tramo (`fusion_rapido` en FDDB, 5,46 s por imagen frente a 0,64 s del modelo de la app en esas mismas fotos) coincidió con otra carga en el portátil. Las cifras de velocidad válidas siguen siendo las de E41, medidas en un solo hilo.

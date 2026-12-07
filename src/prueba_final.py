@@ -17,7 +17,9 @@ Uso (desde la raíz del repo):
         Corre el detector y guarda las cajas en datos/prueba_final/ (fuera de git). Se puede cortar y reanudar:
         las imágenes ya hechas no se repiten. «principal» = solo las imágenes de la regla D13; «todas» = también las de D1.
   python src/prueba_final.py resumir <detectores separados por coma>
-        Calcula las métricas desde las cajas guardadas, por conjunto y con las dos reglas.
+        Calcula las métricas desde las cajas guardadas, por conjunto y con las dos reglas (incluye F1 sobre las caras >= 48 px).
+  python src/prueba_final.py tabla <detectores> ["detector=Nombre;detector2=Nombre2"]
+        Las mismas cifras en dos tablas Markdown (D13 y D1): una fila por conjunto y detector, una columna por métrica.
 Detectores: los mismos nombres de src/evaluar_principal.py (fusionlbpgiros30_t0.1, fusionrapido_t0.1, dlib_x0, dlib_x1, haar_0grados...).
 PROCESOS_EVAL limita los procesos (AGENTS.md: no más de 3)."""
 import sys, os, csv, json, time, random
@@ -131,13 +133,20 @@ def cuenta_d1(cajas, pred):
 
 def r3(a, b): return round(a / b, 3) if b else None
 
+def prf(cs):
+    """Precisión, recall y F1 sobre las caras >= 48 px (cuentas de cuenta_d1): F1 = 2·TP / (2·TP + FP + FN)."""
+    tp = sum(r["tp"] for r in cs); fp = sum(r["fp"] for r in cs); fn = sum(r["fn"] for r in cs)
+    return {"precision": r3(tp, tp + fp), "recall": r3(tp, tp + fn), "f1": r3(2 * tp, 2 * tp + fp + fn)}
+
 def metricas(xs, preds):
     """xs: imágenes del conjunto; preds: {ruta: (pred, seg)}. Devuelve las métricas D13 y D1 de las imágenes que tienen predicción."""
     out = {}
     d13 = [(cuenta_d13(m["cajas"], preds[m["ruta"]][0]), preds[m["ruta"]][1]) for m in xs if m["ruta"] in preds and es_principal(m["cajas"])]
     if d13:
         x = [a for a, _ in d13]; tp = sum(r["tp"] for r in x); fp = sum(r["fp"] for r in x)
+        c48 = prf([cuenta_d1(m["cajas"], preds[m["ruta"]][0]) for m in xs if m["ruta"] in preds and es_principal(m["cajas"])])   # F1 añadido tras E51 (mismas cajas)
         out["D13"] = {"imagenes": len(x), "recall_principal": r3(sum(r["principal"] for r in x), len(x)),
+                      "precision_caras_48": c48["precision"], "recall_caras_48": c48["recall"], "f1_caras_48": c48["f1"],
                       "recall_secundarias": r3(sum(r["sec"] for r in x), sum(r["n_sec"] for r in x)),
                       "recall_secundarias_48_96": r3(sum(r["sec_48_96"] for r in x), sum(r["n_sec_48_96"] for r in x)),
                       "recall_secundarias_96": r3(sum(r["sec_96"] for r in x), sum(r["n_sec_96"] for r in x)),
@@ -147,7 +156,7 @@ def metricas(xs, preds):
         out["D1"] = "sin cifras: el detector no se corrió con «todas»"
     elif d1:
         tp = sum(r["tp"] for r in d1); fp = sum(r["fp"] for r in d1); fn = sum(r["fn"] for r in d1)
-        out["D1"] = {"imagenes": len(d1), "caras_48_o_mas": tp + fn, "recall": r3(tp, tp + fn), "precision": r3(tp, tp + fp),
+        out["D1"] = {"imagenes": len(d1), "caras_48_o_mas": tp + fn, "recall": r3(tp, tp + fn), "precision": r3(tp, tp + fp), "f1": prf(d1)["f1"],
                      "recall_48_96": r3(sum(r["chica"] for r in d1), sum(r["n_chica"] for r in d1)),
                      "recall_96": r3(sum(r["grande"] for r in d1), sum(r["n_grande"] for r in d1)), "fp_por_imagen": round(fp / len(d1), 3)}
     return out
@@ -189,4 +198,21 @@ if __name__ == "__main__":
                 xs = cargar_conjunto(c); preds = leer_preds(c, det)
                 if not preds: print(det, c, "sin predicciones"); continue
                 print(det, c, json.dumps(metricas(xs, preds), ensure_ascii=False), flush=True)
+    elif orden == "tabla":   # las mismas cifras de «resumir», en tablas Markdown: una fila por conjunto y detector, una columna por métrica
+        dets = sys.argv[2].split(","); nombres = dict(a.split("=", 1) for a in sys.argv[3].split(";")) if len(sys.argv) > 3 else {}
+        titulo = {"wider_test": "`test` WIDER", "openimages_test": "`test` Open Images", "wider_val_oficial": "`WIDER_val` oficial", "fddb": "FDDB"}
+        f = lambda v: "—" if v is None else f"{v:.3f}".replace(".", ",")
+        res = {(c, d): metricas(cargar_conjunto(c), leer_preds(c, d)) for c in CONJUNTOS for d in dets}
+        print("| Conjunto | Detector | Imágenes | Recall cara principal | Precisión (caras ≥ 48 px) | Recall (caras ≥ 48 px) | F1 (caras ≥ 48 px) | Falsos positivos por imagen |")
+        print("|---|---|---:|---:|---:|---:|---:|---:|")
+        for c in CONJUNTOS:
+            for d in dets:
+                m = res[(c, d)].get("D13")
+                if m: print(f"| {titulo[c]} | {nombres.get(d, d)} | {m['imagenes']} | {f(m['recall_principal'])} | {f(m['precision_caras_48'])} | {f(m['recall_caras_48'])} | {f(m['f1_caras_48'])} | {f(m['fp_por_imagen'])} |")
+        print("\n| Conjunto | Detector | Imágenes | Caras ≥ 48 px | Precisión | Recall | F1 | Recall 48–96 px | Recall ≥ 96 px | Falsos positivos por imagen |")
+        print("|---|---|---:|---:|---:|---:|---:|---:|---:|---:|")
+        for c in CONJUNTOS:
+            for d in dets:
+                m = res[(c, d)].get("D1")
+                if isinstance(m, dict): print(f"| {titulo[c]} | {nombres.get(d, d)} | {m['imagenes']} | {m['caras_48_o_mas']} | {f(m['precision'])} | {f(m['recall'])} | {f(m['f1'])} | {f(m['recall_48_96'])} | {f(m['recall_96'])} | {f(m['fp_por_imagen'])} |")
     else: sys.exit(__doc__)
