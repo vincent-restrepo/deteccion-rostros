@@ -323,6 +323,24 @@ table.mc td.mc0{color:var(--suave)}table.mc td.tot{font-weight:700}
     <p>Cómo leerla: cada fila es lo que de verdad se alteró y cada columna lo que dijo el revisor. La diagonal verde son los aciertos. La columna «no detectada» son zonas que el revisor no vio; la fila «falsa alarma» son cajas que marcó donde no había alteración. Se generó con src/matriz_confusion_revisor.py y reproduce exactamente las cifras de E29 (46/53 pixelado, 52/67 ruido, 36/60 tapado, 24/62 desenfoque).</p></aside>
 </section>
 
+<section class="tab" id="tab-modelos-matriz-grande" data-grupo="Modelos y métricas" data-titulo="Matriz: zonas de 100 px o más">
+  <!-- PARTE DE: [nombre] · ~1 min -->
+  <p class="etiqueta">Modelos y métricas · Revisor</p>
+  <h2>Matriz de confusión: zonas de 100 px o más</h2>
+  <table class="mc">
+    <tr><th></th><th>Dijo: desenfoque</th><th>Dijo: pixelado</th><th>Dijo: tapado</th><th>Dijo: ruido</th><th>Dijo: nada</th><th>Total</th></tr>
+    <tr><th class="fila">Real: desenfoque</th><td style="background:rgba(46,125,79,0.35);color:inherit">38</td><td class="mc0">0</td><td style="background:rgba(214,110,40,0.16);color:inherit">3</td><td style="background:rgba(214,110,40,0.15);color:inherit">1</td><td style="background:rgba(214,110,40,0.21);color:inherit">16</td><td class="tot">58</td></tr><tr><th class="fila">Real: pixelado</th><td class="mc0">0</td><td style="background:rgba(46,125,79,0.41);color:inherit">68</td><td class="mc0">0</td><td class="mc0">0</td><td style="background:rgba(214,110,40,0.17);color:inherit">5</td><td class="tot">73</td></tr><tr><th class="fila">Real: tapado</th><td style="background:rgba(214,110,40,0.15);color:inherit">1</td><td style="background:rgba(214,110,40,0.15);color:inherit">1</td><td style="background:rgba(46,125,79,0.35);color:inherit">42</td><td class="mc0">0</td><td style="background:rgba(214,110,40,0.18);color:inherit">8</td><td class="tot">52</td></tr><tr><th class="fila">Real: ruido</th><td class="mc0">0</td><td class="mc0">0</td><td class="mc0">0</td><td style="background:rgba(46,125,79,0.35);color:inherit">37</td><td style="background:rgba(214,110,40,0.16);color:inherit">2</td><td class="tot">39</td></tr><tr><th class="fila">Real: nada (falsa alarma)</th><td style="background:rgba(214,110,40,0.33);color:inherit">48</td><td style="background:rgba(214,110,40,0.38);color:inherit">61</td><td style="background:rgba(214,110,40,0.9);color:#fff">199</td><td style="background:rgba(214,110,40,0.22);color:inherit">18</td><td class="mc0">0</td><td class="tot">326</td></tr>
+  </table>
+  <ul>
+    <li><b>Encuentra 191 de 222 zonas (86 %)</b> y acierta el tipo en 185 de ellas (0,97). Los desenfoques suben de 42 % a 72 %.</li>
+    <li><b>Las zonas chicas casi no se ven</b> y pesan mucho en la matriz anterior. La app solo esconde la cara principal (96 px o más), así que sus zonas miden ≈ 100 px o más.</li>
+    <li><b>Lo que sigue mal son las falsas alarmas:</b> 326 cajas sobran, 199 de ellas como tapado.</li>
+  </ul>
+  <p class="pie">Imágenes 150–600 de validación (datos sintéticos, una sola semilla). Se cuentan solo las zonas reales con lado menor ≥ 100 px; las cajas sobre zonas más chicas no se cuentan ni como acierto ni como falsa alarma.</p>
+  <aside class="notas"><h3>Notas para quien expone</h3>
+    <p>Esta matriz no esconde el problema: es la misma medición, pero separando las caras pequeñas de fondo (que la app nunca esconde) de la cara principal. Las falsas alarmas se cuentan todas, también en esta matriz. Se probó además buscar la huella del reescalado del desenfoque (período de 4 píxeles) y no separó (AUC 0,55); ver E52. Generada con src/matriz_confusion_revisor.py val 600 150 0.95 100.</p></aside>
+</section>
+
 <section class="tab" id="tab-modelos-final" data-grupo="Modelos y métricas" data-titulo="Prueba final">
   <!-- PARTE DE: [nombre] · ~1 min -->
   <p class="etiqueta">Modelos y métricas · Prueba final del detector (E51)</p>
