@@ -159,8 +159,8 @@ ol.pasos{gap:.5vh;padding-left:1.4em}ol.pasos li{font-size:calc(var(--t)*.85);co
 .capa.oscura{background:var(--oscuro);color:#F2F5EE}.capa.oscura span{color:#C9D8C8}
 .barritas{height:18vh;width:100%;display:flex;align-items:flex-end;gap:6%;padding:0 8%}.barritas i{flex:1;background:var(--verde)}.barritas i:nth-child(even){background:#9FC9A3}
 .frontera{height:18vh;width:100%;background:linear-gradient(115deg,transparent 49%,#F2F5EE 49% 51%,transparent 51%),radial-gradient(circle at 25% 30%,#9ED06B 7px,transparent 8px),radial-gradient(circle at 30% 70%,#9ED06B 7px,transparent 8px),radial-gradient(circle at 72% 35%,#7FA88C 7px,transparent 8px),radial-gradient(circle at 78% 72%,#7FA88C 7px,transparent 8px)}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.stats div{background:#E4EEDD;border-radius:10px;padding:1.4vh 8px;text-align:center}.stats b{display:block;font-size:calc(var(--t)*1.35)}.stats span{font-size:calc(var(--t)*.75);color:var(--suave)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stats div{background:#E4EEDD;border-radius:10px;padding:1.1vh 12px}.stats p{margin:0;display:flex;align-items:baseline;gap:8px}.stats b{font-size:calc(var(--t)*1.25)}.stats span{font-size:calc(var(--t)*.8);font-weight:700;color:var(--tinta)}.stats em{display:block;font-style:normal;font-size:calc(var(--t)*.72);color:var(--suave);line-height:1.3;margin-top:3px}
 .cascada{display:flex;align-items:center;gap:10px}
 .cascada figure{margin:0;width:150px;text-align:center}.cascada figure img{width:120px}.cascada figcaption{font-size:calc(var(--t)*.75);color:var(--suave)}.cascada figcaption b{display:block;color:var(--tinta)}
 .etapa{flex:1;border:1px solid #8FB98A;border-radius:10px;padding:1vh 4px;text-align:center;display:flex;flex-direction:column;justify-content:center}
@@ -346,8 +346,8 @@ h2 .pastilla{vertical-align:middle;margin-left:12px}
     <div class="capa oscura"><span class="nro">5</span><div class="frontera"></div><b>SVM lineal</b><span>puntaje = w x + b</span></div>
   </div>
   <div class="dos">
-    <div><h3>Entrenamiento</h3><div class="stats"><div><b>7.580</b><span>caras con su espejo</span></div><div><b>54.318</b><span>fondos, 30.319 difíciles</span></div><div><b>C = 0,01</b><span>LinearSVC</span></div><div><b>2</b><span>rondas de minado</span></div></div></div>
-    <div><h3>Al detectar en una foto</h3><div class="stats"><div><b>1,05</b><span>escala de la pirámide</span></div><div><b>8 px</b><span>paso de la ventana</span></div><div><b>menos 0,5</b><span>umbral permisivo</span></div><div><b>15</b><span>mejores cajas</span></div></div></div>
+    <div><h3>Entrenamiento</h3><div class="stats"><div><p><b>7.580</b><span>caras</span></p><em>3.790 recortes de cara de 64x64 y su versión volteada.</em></div><div><p><b>54.318</b><span>fondos</span></p><em>Ventanas sin cara; 30.319 son errores del propio modelo que se volvieron a usar.</em></div><div><p><b>C = 0,01</b><span>LinearSVC</span></p><em>Cuánto castiga la SVM cada error. Un valor bajo da una frontera más simple y evita memorizar.</em></div><div><p><b>2</b><span>rondas de minado</span></p><em>Veces que se corrió el modelo sobre fotos sin caras para recoger sus errores y reentrenar.</em></div></div></div>
+    <div><h3>Al detectar en una foto</h3><div class="stats"><div><p><b>1,05</b><span>escala de la pirámide</span></p><em>La foto se achica 5 % cada vez, así la ventana de 64 px encuentra caras grandes.</em></div><div><p><b>8 px</b><span>paso de la ventana</span></p><em>La ventana se corre 8 px entre una revisión y la siguiente.</em></div><div><p><b>-0,5</b><span>umbral</span></p><em>Puntaje mínimo para proponer una caja. Es bajo para no perder caras; el clasificador final filtra.</em></div><div><p><b>15</b><span>mejores cajas</span></p><em>Máximo de propuestas por foto que pasan al clasificador final.</em></div></div></div>
   </div>
   <aside class="notas"><h3>Notas para quien expone</h3>
     <p>Bloques de 2x2 celdas normalizados: 7x7 bloques dan 1.764 números. El umbral es bajo a propósito porque el clasificador final filtra después.</p></aside>
@@ -363,8 +363,8 @@ h2 .pastilla{vertical-align:middle;margin-left:12px}
   </div>
   <p class="pie">Se muestran 6 de las 18 etapas. "Pasa" es la parte de los fondos que sigue después de cada etapa; el resto se descarta.</p>
   <div class="dos">
-    <div><h3>Entrenamiento</h3><div class="stats"><div><b>8.000</b><span>caras con su espejo</span></div><div><b>3.000</b><span>rasgos sorteados por etapa</span></div><div><b>99,5 %</b><span>de caras pasa cada etapa</span></div><div><b>516</b><span>clasificadores débiles</span></div></div></div>
-    <div><h3>Al detectar en una foto</h3><div class="stats"><div><b>640 px</b><span>ancho de la foto</span></div><div><b>80 px</b><span>cara mínima</span></div><div><b>16 de 18</b><span>etapas para aceptar</span></div><div><b>15</b><span>mejores cajas</span></div></div></div>
+    <div><h3>Entrenamiento</h3><div class="stats"><div><p><b>8.000</b><span>caras</span></p><em>4.000 caras de 24x24 y su versión volteada.</em></div><div><p><b>3.000</b><span>rasgos por etapa</span></p><em>De los 8.464 posibles, cada etapa prueba 3.000 al azar para entrenar más rápido.</em></div><div><p><b>99,5 %</b><span>meta por etapa</span></p><em>Cada etapa deja pasar casi todas las caras y descarta cerca de la mitad de los fondos.</em></div><div><p><b>516</b><span>clasificadores débiles</span></p><em>Reglas simples sobre un rasgo LBP, elegidas por AdaBoost; juntas forman las 18 etapas.</em></div></div></div>
+    <div><h3>Al detectar en una foto</h3><div class="stats"><div><p><b>640 px</b><span>ancho de la foto</span></p><em>La foto se reduce a este ancho antes de buscar, para ir más rápido.</em></div><div><p><b>80 px</b><span>cara mínima</span></p><em>No se buscan caras más pequeñas: menos errores y menos tiempo.</em></div><div><p><b>16 de 18</b><span>etapas para aceptar</span></p><em>Una ventana es cara si pasa al menos 16 etapas; se le perdonan 2 fallos.</em></div><div><p><b>15</b><span>mejores cajas</span></p><em>Máximo de propuestas por foto que pasan al clasificador final.</em></div></div></div>
   </div>
   <aside class="notas"><h3>Notas para quien expone</h3>
     <p>Cada débil es una tabla de 256 votos sobre un rasgo LBP. Si una etapa dice que no, la ventana se descarta: por eso es rápida. El entrenamiento se cortó por tiempo en 18 de 20 etapas, a las 2 h 57 min.</p></aside>
