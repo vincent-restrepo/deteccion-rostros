@@ -137,6 +137,43 @@ table.mc2{max-width:760px;font-size:calc(var(--t)*1.15)}
 @media (max-height:680px){.et span{display:none}}
 @media (max-width:760px){.dos{grid-template-columns:1fr}}
 @media print{header.barra,.progreso{display:none}body{overflow:visible;height:auto;display:block}.tab{display:flex;height:100vh;page-break-after:always}aside.notas{display:block!important;position:static}}
+
+/* Dos proyectos, arquitecturas y matrices por llenar */
+.proyectos{display:grid;grid-template-columns:1.6fr 1fr;gap:20px}
+.proy-principal{background:var(--oscuro);color:#F2F5EE;border-radius:8px;padding:2.2vh 26px}
+.proy-principal h2{color:#F2F5EE;margin:1vh 0}.proy-principal li{color:#C9D8C8}
+.tarjeta.gris{border-top-color:#8FA898}.tarjeta.punteada{border:2px dashed var(--avisoborde);border-top:2px dashed var(--avisoborde)}
+.formula-m.izq{align-items:flex-start;text-align:left}
+.hicimos{background:#E4EEDD;padding:.8vh 10px;border-radius:4px;color:var(--tinta)!important}
+.reconoce{background:#E4EEDD;padding:.8vh 10px;border-radius:4px;color:var(--tinta)!important;margin-bottom:1vh!important}
+ol.pasos{gap:.5vh;padding-left:1.4em}ol.pasos li{font-size:calc(var(--t)*.85);color:var(--suave)}
+.rasgos{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.rasgos figure{margin:0;background:var(--tarjeta);border:1px solid var(--borde);border-top:6px solid var(--verde);border-radius:6px;padding:12px}
+.rasgos img{width:100%;max-height:28vh;object-fit:contain;display:block}
+.rasgos figcaption{font-size:calc(var(--t)*.85);color:var(--suave);margin-top:8px}.rasgos figcaption b{display:block;color:var(--tinta);font-size:var(--t)}
+.capas{display:grid;grid-template-columns:repeat(5,1fr);gap:22px}
+.capa{position:relative;background:var(--tarjeta);border:1px solid var(--borde);border-radius:12px;padding:12px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.capa img{width:100%;max-height:18vh;object-fit:contain}.capa b{margin-top:6px}.capa span{font-size:calc(var(--t)*.8);color:var(--suave)}
+.capa .nro{position:absolute;top:8px;left:8px;width:28px;height:28px;border-radius:50%;background:var(--verde);color:#fff!important;display:grid;place-items:center;font-weight:700;font-size:14px}
+.capa:not(:last-child)::after{content:"→";position:absolute;right:-20px;top:40%;color:var(--verde);font-weight:700;font-size:22px}
+.capa.oscura{background:var(--oscuro);color:#F2F5EE}.capa.oscura span{color:#C9D8C8}
+.barritas{height:18vh;width:100%;display:flex;align-items:flex-end;gap:6%;padding:0 8%}.barritas i{flex:1;background:var(--verde)}.barritas i:nth-child(even){background:#9FC9A3}
+.frontera{height:18vh;width:100%;background:linear-gradient(115deg,transparent 49%,#F2F5EE 49% 51%,transparent 51%),radial-gradient(circle at 25% 30%,#9ED06B 7px,transparent 8px),radial-gradient(circle at 30% 70%,#9ED06B 7px,transparent 8px),radial-gradient(circle at 72% 35%,#7FA88C 7px,transparent 8px),radial-gradient(circle at 78% 72%,#7FA88C 7px,transparent 8px)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.stats div{background:#E4EEDD;border-radius:10px;padding:1.4vh 8px;text-align:center}.stats b{display:block;font-size:calc(var(--t)*1.35)}.stats span{font-size:calc(var(--t)*.75);color:var(--suave)}
+.cascada{display:flex;align-items:center;gap:10px}
+.cascada figure{margin:0;width:150px;text-align:center}.cascada figure img{width:120px}.cascada figcaption{font-size:calc(var(--t)*.75);color:var(--suave)}.cascada figcaption b{display:block;color:var(--tinta)}
+.etapa{flex:1;border:1px solid #8FB98A;border-radius:10px;padding:1vh 4px;text-align:center;display:flex;flex-direction:column;justify-content:center}
+.etapa b{font-size:calc(var(--t)*.85)}.etapa span{font-size:calc(var(--t)*.7);color:var(--suave)}.etapa em{font-style:normal;font-size:calc(var(--t)*.72);font-weight:700;color:var(--suave);margin-top:4px}
+.etapa.e0{background:#E1EEDA;min-height:20vh}.etapa.e1{background:#D2E6C3;min-height:18vh}.etapa.e2{background:#C3DDB0;min-height:16vh}.etapa.e3{background:#AFD19A;min-height:14vh}.etapa.e4{background:#8FC07E;min-height:12vh}.etapa.e5{background:var(--verde);min-height:10vh}.etapa.e5 b,.etapa.e5 span,.etapa.e5 em{color:#fff}
+.columnas{display:flex;align-items:flex-end;gap:20px;height:22vh;padding:0 10%}.columnas div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}.columnas i{width:70%;background:var(--verde)}.columnas span{font-size:calc(var(--t)*.8)}.columnas b{font-size:calc(var(--t)*.75);color:var(--suave);margin-top:4px}
+.barras{display:grid;gap:1vh;margin:1vh 0}.fila-b{display:grid;grid-template-columns:80px 1fr auto;align-items:center;gap:8px}.fila-b b{font-size:calc(var(--t)*.8)}.fila-b i{height:2.2vh;background:var(--verde);display:block}.fila-b span{font-size:calc(var(--t)*.8);color:var(--suave)}
+td.vacia{background:var(--aviso)!important}td.vacia.ok{background:#E4EEDD!important}td.vacia b{display:block;color:#8A6A10}td.vacia span{font-size:calc(var(--t)*.7);color:var(--suave)}
+.trans{display:flex;flex-direction:column;gap:1vh}.trans-tit{display:flex;justify-content:space-between;align-items:center}.trans .par img{max-height:calc(50vh - 215px)}.trans .formula-m p{text-align:left}
+ol.aprendizajes{gap:1.6vh}ol.aprendizajes li{font-size:calc(var(--t)*1.05)}
+h2 .pastilla{vertical-align:middle;margin-left:12px}
+.flecha{font-size:0;display:flex;align-items:center}.flecha::before{content:"";border:solid var(--verde);border-width:0 4px 4px 0;padding:6px;transform:rotate(-45deg)}
+.capa:not(:last-child)::after{content:"";border:solid var(--verde);border-width:0 4px 4px 0;padding:5px;transform:rotate(-45deg);right:-16px}
 </style>
 </head>
 <body>
@@ -158,309 +195,32 @@ table.mc2{max-width:760px;font-size:calc(var(--t)*1.15)}
 <!-- ============================================================ PORTADA -->
 <section class="tab" id="tab-portada" data-grupo="Portada" data-titulo="Portada">
   <!-- PARTE DE: [nombre] · ~30 s -->
-  <p class="etiqueta">Visión por Computador · Proyecto final</p>
+  <p class="etiqueta">Visión por Computador, proyecto final</p>
   <h1>Detector de rostros con visión clásica</h1>
-  <ul class="grande">
-    <li>Un detector de rostros que combina varios métodos clásicos</li>
-    <li>Esconde la cara con un efecto</li>
-    <li>Un revisor que encuentra dónde se alteró la imagen</li>
-  </ul>
-  <p><span class="cuando">Universidad Nacional de Colombia, sede Medellín</span><span class="cuando">[Integrantes del equipo]</span></p>
-  <div class="pendiente"><b>Por completar:</b> los integrantes del equipo.</div>
+  <div class="dos">
+    <ul class="grande">
+      <li><b>Proyecto principal:</b> un detector que encuentra la cara y la esconde con un efecto</li>
+      <li><b>Proyecto bonus:</b> un revisor que detecta qué cambio hubo en una imagen</li>
+    </ul>
+    <div class="tarjeta"><h3>Integrantes</h3><ul><li>Edgar Fernando Vega Morales</li><li>Juan Carlos Hurtado Martínez</li><li>Luis Fernando Becerra Monsalve</li><li>María Valentina Buitrago Aristizábal</li><li>Vincent David Restrepo Tangarife</li></ul></div>
+  </div>
+  <p><span class="cuando">Universidad Nacional de Colombia, sede Medellín</span><span class="cuando">Prof. John W. Branch</span></p>
   <aside class="notas"><h3>Notas para quien expone</h3>
-    <p>Presentar al equipo y el nombre del proyecto; el objetivo viene en la diapositiva siguiente.</p></aside>
+    <p>Presentar al equipo y los dos proyectos: el principal es el detector de rostros; el revisor es un bonus. En toda la presentación se usa una cara dibujada por código, nunca fotos de personas reales.</p></aside>
 </section>
 
 <section class="tab" id="tab-objetivo" data-grupo="Portada" data-titulo="Qué quisimos hacer">
   <!-- PARTE DE: [nombre] · ~1 min -->
   <h1>Qué quisimos hacer</h1>
-  <div class="tarjetas">
-    <div class="tarjeta"><h3>Detector de rostros</h3><ul><li>Encuentra la cara principal con varios métodos clásicos</li><li>La esconde con un efecto</li></ul></div>
-    <div class="tarjeta"><h3>Revisor de alteraciones</h3><ul><li>Recibe solo el archivo de la imagen</li><li>Marca dónde y cómo se alteró</li><li>No sabe qué hizo la aplicación</li></ul></div>
-    <div class="tarjeta"><h3>Algoritmos clásicos y explicables</h3><ul><li>Existen modelos ya entrenados para reconocer imágenes</li><li>Preferimos los algoritmos vistos en clase</li><li>Para poder explicar cada decisión</li></ul></div>
+  <div class="proyectos">
+    <div class="proy-principal"><span class="pastilla">Proyecto principal</span><h2>Detector de rostros</h2><ul><li>Encuentra la cara principal en una foto o en el video de la cámara</li><li>Combina dos modelos que entrenamos con tres preentrenados</li><li>El visor esconde la cara con un efecto, en tiempo real</li></ul></div>
+    <div class="tarjeta"><span class="cuando">Bonus</span><h3>Revisor de alteraciones</h3><ul><li>Recibe solo la imagen guardada</li><li>Detecta qué cambio hubo en la cara y dónde</li><li>No sabe qué hizo la aplicación</li></ul></div>
   </div>
-  <div class="pendiente"><b>Por completar:</b> si el equipo quiere anunciar otras características del proyecto, van aquí como una cuarta tarjeta.</div>
+  <p class="sub"><b>El visor une los dos:</b> primero detecta y esconde la cara, y después revisa la captura guardada.</p>
   <aside class="notas"><h3>Notas para quien expone</h3>
-    <p>La regla de «sin métodos preentrenados» nació porque Jesús lo pidió; después el profesor aclaró que sí se podía, pero se mantuvo el enfoque de bajo nivel. Si preguntan por dlib: su detector HOG viene ya entrenado, y lo decimos abiertamente; lo importante era no usar YOLO ni redes neuronales.</p></aside>
+    <p>El trabajo tiene dos proyectos. El principal es el detector de rostros y es la mayor parte de la presentación. El revisor es un bonus: recibe solo una imagen guardada y detecta qué cambio hubo en la cara y dónde. Todo se hizo con algoritmos vistos en clase, para poder explicar cada decisión. La regla de no usar métodos preentrenados nació porque Jesús lo pidió; el profesor aclaró después que sí se podía, pero se mantuvo el enfoque de bajo nivel. Si preguntan por dlib: su detector HOG viene ya entrenado, y lo decimos abiertamente.</p></aside>
 </section>
 
-<!-- ============================================================ LOS DATOS -->
-<section class="tab" id="tab-datos" data-grupo="Los datos" data-titulo="Cinco descargas">
-  <!-- PARTE DE: [nombre] · ~30 s -->
-  <p class="etiqueta">Los datos</p>
-  <h2>5 datasets, cada uno con un papel</h2>
-  <table>
-    <tr><th>Dataset</th><th class="n">Imágenes</th><th>Para qué lo usamos</th></tr>
-    <tr><td>WIDER (formato YOLO)</td><td class="n">12.880</td><td>Entrenar y medir la cara principal (es el WIDER_train oficial)</td></tr>
-    <tr><td>Open Images (caras)</td><td class="n">16.733</td><td>Entrenar y medir; caras más grandes y de más cerca, como en la cámara</td></tr>
-    <tr><td>WIDER oficial (mksaad)</td><td class="n">16.106</td><td>Su parte de validación es la prueba final</td></tr>
-    <tr><td>FDDB</td><td class="n">2.835 con cajas</td><td>Prueba externa, de otra fuente, una sola vez</td></tr>
-    <tr><td>Facial Keypoints</td><td class="n">7.049</td><td>Puntos de la cara (15 puntos, 96×96, gris)</td></tr>
-  </table>
-  <p class="pie">Los datos no están en el repositorio: cada persona los descarga y verifica su huella SHA-256.</p>
-  <aside class="notas"><h3>Notas para quien expone</h3>
-    <p>La pregunta que seguro hacen es «¿por qué cinco?»; se responde en la siguiente diapositiva. Detalle en decisiones D1, D2, D13, D14, D16 y D17.</p></aside>
-</section>
-
-<section class="tab" id="tab-datos-cinco" data-grupo="Los datos" data-titulo="¿Por qué cinco?">
-  <!-- PARTE DE: [nombre] · ~40 s -->
-  <p class="etiqueta">Los datos</p>
-  <h2>¿Por qué cinco?</h2>
-  <div class="tarjetas">
-    <div class="tarjeta"><h3>Entrenar (2)</h3><p>WIDER: muchas escenas, caras pequeñas y multitudes. Open Images: caras más grandes (la cara principal mide 174 px de mediana, frente a 108 px en WIDER).</p></div>
-    <div class="tarjeta"><h3>Probar (2)</h3><p>WIDER oficial como prueba final y FDDB como prueba externa, de otra fuente. Se miran una sola vez y nunca se usan para entrenar.</p></div>
-    <div class="tarjeta"><h3>Puntos de la cara (1)</h3><p>Facial Keypoints es el único con puntos marcados: ojos, nariz y boca.</p></div>
-  </div>
-  <p>En realidad son <b>cuatro fuentes</b>: comprobamos por huella de imagen que <code>wider-yolo</code> es el WIDER_train oficial, así que no se pueden «sumar»; del oficial solo usamos su parte de validación.</p>
-  <aside class="notas"><h3>Notas para quien expone</h3>
-    <p>Respuesta corta: dos para entrenar, dos para probar sin trampa y uno para los puntos de la cara. Mejor decir tú misma/o que en realidad son cuatro fuentes.</p></aside>
-</section>
-
-<section class="tab" id="tab-datos-proceso" data-grupo="Los datos" data-titulo="Qué se hizo con ellos">
-  <!-- PARTE DE: [nombre] · ~40 s -->
-  <p class="etiqueta">Los datos</p>
-  <h2>Qué se hizo con ellos</h2>
-  <div class="flujo">
-    <div class="paso">Unir los datasets</div><span class="flecha">→</span>
-    <div class="paso">Cajas en un formato</div><span class="flecha">→</span>
-    <div class="paso">Filtrar imágenes</div><span class="flecha">→</span>
-    <div class="paso">Quitar repetidas</div><span class="flecha">→</span>
-    <div class="paso">Dividir 70 / 15 / 15</div>
-  </div>
-  <div class="tarjetas">
-    <div class="tarjeta"><h3>Originales intactos</h3><p>No se modificaron los píxeles. Las alteraciones se hacen sobre copias, en otra carpeta.</p></div>
-    <div class="tarjeta"><h3>Dos datasets, un solo conjunto</h3><p>WIDER y Open Images se unieron para entrenar: 11.334 imágenes (3.809 + 7.525).</p></div>
-    <div class="tarjeta"><h3>Solo imágenes útiles</h3><p>Se dejaron las que tienen de 1 a 3 caras y donde la mayor mide al menos 96 px.</p></div>
-    <div class="tarjeta"><h3>Fotos repetidas fuera</h3><p>19 imágenes del WIDER oficial y 74 de Open Images eran casi iguales a imágenes de prueba: se sacaron para no hacer trampa.</p></div>
-  </div>
-  <aside class="notas"><h3>Notas para quien expone</h3>
-    <p>Las cajas de FDDB vienen como x1 y1 x2 y2 y se unificaron al mismo formato. 34 imágenes de Open Images heredan la división de WIDER porque eran casi idénticas a las de WIDER. Facial Keypoints no entra aquí: se usó solo para los puntos de la cara (landmarks), que todavía no están integrados en la app, no para encontrar la cara ni para poner los efectos.</p></aside>
-</section>
-
-<section class="tab" id="tab-datos-division" data-grupo="Los datos" data-titulo="Cómo dividimos los datos">
-  <!-- PARTE DE: [nombre] · ~40 s -->
-  <p class="etiqueta">Los datos</p>
-  <h2>Cómo dividimos los datos</h2>
-  <p class="sub">Si una misma foto queda en entrenamiento y también en la prueba, el modelo parece mejor de lo que es, solo porque ya la había visto. Eso se llama <b>fuga de datos</b> y hay que evitarlo.</p>
-  <div class="flujo">
-    <div class="paso">1 · Agrupar las fotos casi iguales</div><span class="flecha">→</span>
-    <div class="paso">2 · Cada grupo va entero a un solo lado</div><span class="flecha">→</span>
-    <div class="paso">3 · Dividir 70 / 15 / 15</div>
-  </div>
-  <div class="cifra">
-    <div><p class="num">11.334</p><p><b>Entrenar:</b> aquí el modelo aprende</p></div>
-    <div><p class="num">2.353</p><p><b>Validar:</b> se ajustan las opciones y umbrales</p></div>
-    <div><p class="num">2.407</p><p><b>Probar:</b> la nota final, se mira una sola vez</p></div>
-  </div>
-  <p class="pie">Además usamos FDDB como prueba externa, de otra fuente. Las fotos casi iguales se detectan con una huella de imagen (dHash). Semilla fija: 20261114.</p>
-</section>
-
-<!-- ============================================================ MODELOS Y MÉTRICAS -->
-<section class="tab" id="tab-modelos" data-grupo="Modelos y métricas" data-titulo="Qué entrenamos nosotros">
-  <!-- PARTE DE: [nombre] · ~1 min -->
-  <p class="etiqueta">Modelos y métricas · siete fuentes que proponen caras</p>
-  <h2>Qué entrenamos nosotros y qué ya venía entrenado</h2>
-  <table>
-    <tr><th>Método</th><th>Qué aporta</th><th>¿Lo entrenamos?</th><th>Con qué</th></tr>
-    <tr><td>dlib HOG (y girado ±30°)</td><td>Caras de frente y cabezas inclinadas</td><td>No</td><td>Ya venía entrenado; a ±30° solo se gira la foto al detectar</td></tr>
-    <tr><td>Haar frontal y de perfil</td><td>Perfiles; muy rápido</td><td>No</td><td>Los de OpenCV, ya entrenados</td></tr>
-    <tr><td>HOG + SVM propio</td><td>Caras variadas y borrosas</td><td>Sí</td><td>4.500 imágenes de entrenamiento</td></tr>
-    <tr><td>Cascada LBP propia</td><td>Caras frontales de 80 px o más</td><td>Sí</td><td>Las mismas 4.500; 18 etapas, 516 rasgos</td></tr>
-    <tr><td>Clasificador de boosting</td><td>Decide qué cajas son cara</td><td>Sí</td><td>Otras 2.000 imágenes (≈ 31.000 grupos de cajas)</td></tr>
-    <tr><td>Revisor: bosque aleatorio (más reglas sin entrenar)</td><td>Zonas alteradas y su tipo</td><td>Sí, desde cero</td><td>3.000 fotos de WIDER alteradas por nosotros: 218.743 parches alterados y 179.880 naturales</td></tr>
-    <tr><td>Puntos de la cara (Ridge)</td><td>Ojos, cejas, nariz y boca</td><td>Sí</td><td>4.935 caras de Facial Keypoints; aún no está en la app</td></tr>
-  </table>
-  <p class="pie">La única aumentación de datos es el espejo horizontal. Los fondos difíciles no son aumentación: son fondos reales donde el modelo se equivocó.</p>
-  <aside class="notas"><h3>Notas para quien expone</h3>
-    <p>Esta tabla responde «¿qué es suyo y qué no?» y «¿por qué cada método?». Lo preentrenado (dlib, Haar) se declara abiertamente; lo importante era no usar YOLO ni redes neuronales. Quitar Haar baja la cara principal de 0,784 a 0,746 (E15). La cascada LBP es un algoritmo escrito por nosotros (MB-LBP + AdaBoost), no un modelo preentrenado.</p></aside>
-</section>
-
-<section class="tab" id="tab-modelos-optim" data-grupo="Modelos y métricas" data-titulo="Cómo lo optimizamos">
-  <!-- PARTE DE: [nombre] · ~1 min -->
-  <p class="etiqueta">Modelos y métricas</p>
-  <h2>Cómo lo optimizamos</h2>
-  <p class="sub">Cada paso se agregó, se midió y solo se dejó si mejoraba. Cara principal encontrada (recall), en validación WIDER:</p>
-  <div class="ruta">
-    <div class="paso2"><p class="num">0,733</p><h3>Método simple</h3><p>dlib + clasificador</p></div>
-    <div class="paso2"><p class="num">0,786</p><h3>Fusión de fuentes</h3><p>4 fuentes que se combinan</p><span class="gan">+5,3 puntos</span></div>
-    <div class="paso2"><p class="num">0,810</p><h3>Giros de ±30°</h3><p>Cabezas inclinadas</p><span class="gan">+2,4 puntos · +0,6 s</span></div>
-    <div class="paso2"><p class="num">0,817</p><h3>Cascada LBP</h3><p>Caras de 80 px o más</p><span class="gan">+0,7 · +0,3 s</span></div>
-  </div>
-  <div class="tarjetas">
-    <div class="tarjeta"><h3>Revisor</h3><p>Reglas de píxeles más un clasificador; un modo experimental baja las cajas falsas de 220 a 161 en 300 fotos (E42–E48).</p></div>
-    <div class="tarjeta"><h3>Aplicación</h3><p>Margen de la caja según la forma y suavizado del movimiento: la cobertura sube de 0,71 a 0,81 y el temblor baja 37 % (E38–E39).</p></div>
-  </div>
-  <p class="pie">El último paso está dentro del margen de error (≈ ±1,5 puntos). Umbral de 0,1: es mejor tapar de más que dejar una cara visible.</p>
-</section>
-
-<section class="tab" id="tab-modelos-cifras" data-grupo="Modelos y métricas" data-titulo="Cuánto mejoró">
-  <!-- PARTE DE: [nombre] · ~40 s -->
-  <p class="etiqueta">Modelos y métricas</p>
-  <h2>Cuánto mejoró</h2>
-  <div class="cifra">
-    <div><p class="num">0,80 – 0,82</p><p>Cara principal encontrada (recall) en la prueba final; 0,97 en FDDB. ≈0,3 falsos positivos por imagen (E51)</p></div>
-    <div><p class="num">0,65</p><p>Revisor: zonas alteradas encontradas (recall), con precisión 0,60 y tipo acertado 0,96 (E29)</p></div>
-    <div><p class="num">0,148 → 0,088</p><p>Landmarks: error de los 4 puntos básicos (NME); 15 puntos de 0,104 a 0,042 (E31, E32)</p></div>
-  </div>
-  <p class="pie">El detector tiene prueba final (una sola vez); el revisor y los landmarks solo tienen cifras de validación, con una sola semilla (el revisor, con 150–300 imágenes). Son una medición honesta, no una garantía.</p>
-  <aside class="notas"><h3>Notas para quien expone</h3>
-    <p>Recall = de las caras que existen, cuántas encontramos. Falsos positivos por imagen = cajas que no eran cara. No hay sección de resultados aparte: las métricas y el demo la cubren.</p></aside>
-</section>
-
-<section class="tab" id="tab-modelos-matriz-detector" data-grupo="Modelos y métricas" data-titulo="Matriz del detector">
-  <!-- PARTE DE: [nombre] · ~1 min -->
-  <p class="etiqueta">Modelos y métricas · Detector de caras</p>
-  <h2>Matriz de confusión del detector: ¿es una cara?</h2>
-  <table class="mc mc2">
-    <tr><th></th><th>Dijo: cara</th><th>Dijo: no cara</th><th>Total</th></tr>
-    <tr><th class="fila">Real: cara</th><td style="background:rgba(46,125,79,0.5);color:inherit">1.324</td><td style="background:rgba(214,110,40,0.36);color:inherit">448</td><td class="tot">1.772</td></tr>
-    <tr><th class="fila">Real: no cara</th><td style="background:rgba(214,110,40,0.33);color:inherit">375</td><td style="background:rgba(46,125,79,0.88);color:#fff">16.451</td><td class="tot">16.826</td></tr>
-  </table>
-  <ul>
-    <li><b>Descarta bien lo que no es cara:</b> 16.451 de 16.826 (97,8 %). Las falsas alarmas son 375, ≈ 0,31 por imagen.</li>
-    <li><b>Se le escapan 448 de 1.772 caras (25 %):</b> en 310 ningún método propuso la caja y en 138 la propuso y el clasificador la descartó.</li>
-    <li><b>Precisión 0,78 · recall 0,75</b> sobre todas las caras de 48 px o más; con la cara principal sola el recall es ≈ 0,8.</li>
-  </ul>
-  <p class="pie">Cada unidad es un grupo de cajas candidatas, que es lo que decide el clasificador de boosting; hay muchas más «no cara» que «cara», por eso el número de abajo a la derecha es tan grande. Validación, 1.200 imágenes, umbral 0,1, modelo de 4 fuentes (el final de 7 fuentes se midió en la prueba final).</p>
-  <aside class="notas"><h3>Notas para quien expone</h3>
-    <p>Aquí sí hay «no cara» verdaderas: son los grupos de cajas que de verdad no son una cara y el clasificador descarta. Se cuenta como cara real un grupo que coincide con una cara marcada (IoU ≥ 0,5). Los grupos sobre caras de menos de 48 px no cuentan. Generada con src/matriz_confusion_detector.py (usa val; la prueba final no se toca).</p></aside>
-</section>
-
-<section class="tab" id="tab-modelos-matriz" data-grupo="Modelos y métricas" data-titulo="Matriz de confusión">
-  <!-- PARTE DE: [nombre] · ~1 min -->
-  <p class="etiqueta">Modelos y métricas · Revisor (E29)</p>
-  <h2>Matriz de confusión del revisor</h2>
-  <table class="mc">
-    <tr><th></th><th>Dijo: desenfoque</th><th>Dijo: pixelado</th><th>Dijo: tapado</th><th>Dijo: ruido</th><th>Dijo: nada</th><th>Total</th></tr>
-    <tr><th class="fila">Real: desenfoque</th><td style="background:rgba(46,125,79,0.37);color:inherit">21</td><td class="mc0">0</td><td style="background:rgba(214,110,40,0.18);color:inherit">3</td><td class="mc0">0</td><td style="background:rgba(214,110,40,0.55);color:inherit">38</td><td class="tot">62</td></tr><tr><th class="fila">Real: pixelado</th><td class="mc0">0</td><td style="background:rgba(46,125,79,0.64);color:#fff">46</td><td class="mc0">0</td><td class="mc0">0</td><td style="background:rgba(214,110,40,0.22);color:inherit">7</td><td class="tot">53</td></tr><tr><th class="fila">Real: tapado</th><td style="background:rgba(214,110,40,0.16);color:inherit">1</td><td style="background:rgba(214,110,40,0.16);color:inherit">1</td><td style="background:rgba(46,125,79,0.51);color:inherit">34</td><td class="mc0">0</td><td style="background:rgba(214,110,40,0.4);color:inherit">24</td><td class="tot">60</td></tr><tr><th class="fila">Real: ruido</th><td class="mc0">0</td><td class="mc0">0</td><td style="background:rgba(214,110,40,0.16);color:inherit">1</td><td style="background:rgba(46,125,79,0.69);color:#fff">51</td><td style="background:rgba(214,110,40,0.31);color:inherit">15</td><td class="tot">67</td></tr><tr><th class="fila">Real: nada (falsa alarma)</th><td style="background:rgba(214,110,40,0.32);color:inherit">16</td><td style="background:rgba(214,110,40,0.29);color:inherit">13</td><td style="background:rgba(214,110,40,0.9);color:#fff">71</td><td style="background:rgba(214,110,40,0.21);color:inherit">6</td><td class="mc0">0</td><td class="tot">106</td></tr>
-  </table>
-  <ul>
-    <li><b>Casi nunca confunde el tipo:</b> de las 158 zonas que encuentra, acierta el tipo en 152 (0,96).</li>
-    <li><b>Lo que más falla es no encontrar:</b> 84 de 242 zonas reales quedan sin detectar, sobre todo desenfoques (38 de 62).</li>
-    <li><b>Y las falsas alarmas:</b> 106 cajas sobran, 71 de ellas marcadas como tapado.</li>
-  </ul>
-  <p class="pie">Imágenes 150–300 de validación (datos sintéticos, una sola semilla). Una zona cuenta como encontrada si la caja la cubre al menos a la mitad (IoU ≥ 0,5). Recall 0,65 · precisión 0,60.</p>
-  <aside class="notas"><h3>Notas para quien expone</h3>
-    <p>Cómo leerla: cada fila es lo que de verdad se alteró y cada columna lo que dijo el revisor. La diagonal verde son los aciertos. La columna «no detectada» son zonas que el revisor no vio; la fila «falsa alarma» son cajas que marcó donde no había alteración. Se generó con src/matriz_confusion_revisor.py y reproduce exactamente las cifras de E29 (46/53 pixelado, 52/67 ruido, 36/60 tapado, 24/62 desenfoque).</p></aside>
-</section>
-
-<section class="tab" id="tab-modelos-matriz-grande" data-grupo="Modelos y métricas" data-titulo="Matriz: zonas de 100 px o más">
-  <!-- PARTE DE: [nombre] · ~1 min -->
-  <p class="etiqueta">Modelos y métricas · Revisor</p>
-  <h2>Matriz de confusión: zonas de 100 px o más</h2>
-  <table class="mc">
-    <tr><th></th><th>Dijo: desenfoque</th><th>Dijo: pixelado</th><th>Dijo: tapado</th><th>Dijo: ruido</th><th>Dijo: nada</th><th>Total</th></tr>
-    <tr><th class="fila">Real: desenfoque</th><td style="background:rgba(46,125,79,0.35);color:inherit">38</td><td class="mc0">0</td><td style="background:rgba(214,110,40,0.16);color:inherit">3</td><td style="background:rgba(214,110,40,0.15);color:inherit">1</td><td style="background:rgba(214,110,40,0.21);color:inherit">16</td><td class="tot">58</td></tr><tr><th class="fila">Real: pixelado</th><td class="mc0">0</td><td style="background:rgba(46,125,79,0.41);color:inherit">68</td><td class="mc0">0</td><td class="mc0">0</td><td style="background:rgba(214,110,40,0.17);color:inherit">5</td><td class="tot">73</td></tr><tr><th class="fila">Real: tapado</th><td style="background:rgba(214,110,40,0.15);color:inherit">1</td><td style="background:rgba(214,110,40,0.15);color:inherit">1</td><td style="background:rgba(46,125,79,0.35);color:inherit">42</td><td class="mc0">0</td><td style="background:rgba(214,110,40,0.18);color:inherit">8</td><td class="tot">52</td></tr><tr><th class="fila">Real: ruido</th><td class="mc0">0</td><td class="mc0">0</td><td class="mc0">0</td><td style="background:rgba(46,125,79,0.35);color:inherit">37</td><td style="background:rgba(214,110,40,0.16);color:inherit">2</td><td class="tot">39</td></tr><tr><th class="fila">Real: nada (falsa alarma)</th><td style="background:rgba(214,110,40,0.33);color:inherit">48</td><td style="background:rgba(214,110,40,0.38);color:inherit">61</td><td style="background:rgba(214,110,40,0.9);color:#fff">199</td><td style="background:rgba(214,110,40,0.22);color:inherit">18</td><td class="mc0">0</td><td class="tot">326</td></tr>
-  </table>
-  <ul>
-    <li><b>Encuentra 191 de 222 zonas (86 %)</b> y acierta el tipo en 185 de ellas (0,97). Los desenfoques suben de 42 % a 72 %.</li>
-    <li><b>Las zonas chicas casi no se ven</b> y pesan mucho en la matriz anterior. La app solo esconde la cara principal (96 px o más), así que sus zonas miden ≈ 100 px o más.</li>
-    <li><b>Lo que sigue mal son las falsas alarmas:</b> 326 cajas sobran, 199 de ellas como tapado.</li>
-  </ul>
-  <p class="pie">Imágenes 150–600 de validación (datos sintéticos, una sola semilla). Se cuentan solo las zonas reales con lado menor ≥ 100 px; las cajas sobre zonas más chicas no se cuentan ni como acierto ni como falsa alarma.</p>
-  <aside class="notas"><h3>Notas para quien expone</h3>
-    <p>Esta matriz no esconde el problema: es la misma medición, pero separando las caras pequeñas de fondo (que la app nunca esconde) de la cara principal. Las falsas alarmas se cuentan todas, también en esta matriz. Se probó además buscar la huella del reescalado del desenfoque (período de 4 píxeles) y no separó (AUC 0,55); ver E52. Generada con src/matriz_confusion_revisor.py val 600 150 0.95 100.</p></aside>
-</section>
-
-<section class="tab" id="tab-modelos-final" data-grupo="Modelos y métricas" data-titulo="Prueba final">
-  <!-- PARTE DE: [nombre] · ~1 min -->
-  <p class="etiqueta">Modelos y métricas · Prueba final del detector (E51)</p>
-  <h2>Prueba final: fotos que el modelo nunca vio</h2>
-  <p class="sub">Son imágenes reservadas desde el principio: no se usaron para entrenar ni para ajustar nada. Se midió una sola vez, con el modelo ya terminado.</p>
-  <table>
-    <tr><th>Conjunto</th><th class="n">Haar solo</th><th class="n">dlib solo</th><th class="n">Modelo anterior</th><th class="n">App final</th><th class="n">Falsos pos. por imagen</th></tr>
-    <tr><td>test WIDER</td><td class="n">0,601</td><td class="n">0,650</td><td class="n">0,796</td><td class="n"><b>0,823</b></td><td class="n">0,304</td></tr>
-    <tr><td>test Open Images</td><td class="n">0,519</td><td class="n">0,606</td><td class="n">0,780</td><td class="n"><b>0,798</b></td><td class="n">0,325</td></tr>
-    <tr><td>WIDER oficial (val)</td><td class="n">0,590</td><td class="n">0,634</td><td class="n">0,795</td><td class="n"><b>0,804</b></td><td class="n">0,311</td></tr>
-    <tr><td>FDDB (otra fuente)</td><td class="n">0,865</td><td class="n">0,848</td><td class="n">0,959</td><td class="n"><b>0,973</b></td><td class="n">0,130</td></tr>
-  </table>
-  <p class="pie">Recall de la cara principal (IoU ≥ 0,5), medido el 6 de diciembre. Los resultados quedan a ≈1 punto de los de validación: no hubo sobreajuste. Frente al modelo anterior la mejora es de 1 a 3 puntos, pequeña.</p>
-  <aside class="notas"><h3>Notas para quien expone</h3>
-    <p>Recall = de cada 100 caras principales, cuántas encuentra. Margen de error ≈ ±1–2 puntos, así que la mejora frente al modelo anterior en WIDER_val y FDDB cae dentro del margen. Gana a los métodos simples por 12 a 19 puntos (dlib) y por 11 a 28 (Haar). Con la regla de todas las caras, en WIDER la app encuentra menos caras que Haar porque se queda con 3 como máximo: está hecha para la cara principal, no para multitudes.</p></aside>
-</section>
-
-<!-- ============================================================ TRANSFORMACIONES -->
-<section class="tab" id="tab-transformaciones" data-grupo="Transformaciones" data-titulo="Pixelado">
-  <!-- PARTE DE: [nombre] · ~20 s -->
-  <p class="etiqueta">Las transformaciones</p>
-  <h2>Pixelado</h2>
-  <div class="par"><figure><img src="img/original.png" alt="Dibujo de una cara, original"><figcaption>Antes</figcaption></figure><figure><img src="img/pixelado.png" alt="El mismo dibujo con la cara en modo pixelado"><figcaption>Después</figcaption></figure></div>
-  <div class="dos">
-    <div class="formula-m"><p class="idea">cada bloque = promedio de sus píxeles</p>
-      <p>La cara se parte en cuadritos de 16 × 16 píxeles y cada cuadrito se pinta con el color promedio de lo que tenía dentro.</p></div>
-    <div class="formula-m"><math display="block"><mrow><msup><mi>I</mi><mo>′</mo></msup><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo><mo>=</mo><mfrac><mn>1</mn><msup><mi>b</mi><mn>2</mn></msup></mfrac><munder><mo>∑</mo><mrow><mo>(</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo>)</mo><mo>∈</mo><mi>B</mi></mrow></munder><mi>I</mi><mo>(</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo>)</mo></mrow></math>
-      <p>B es el bloque de b × b píxeles donde cae el píxel (x, y); b = 16.</p></div>
-  </div>
-</section>
-<section class="tab" id="tab-t-mosaico" data-grupo="Transformaciones" data-titulo="Mosaico">
-  <!-- PARTE DE: [nombre] · ~20 s -->
-  <p class="etiqueta">Las transformaciones</p>
-  <h2>Mosaico</h2>
-  <div class="par"><figure><img src="img/original.png" alt="Dibujo de una cara, original"><figcaption>Antes</figcaption></figure><figure><img src="img/mosaico.png" alt="El mismo dibujo con la cara en modo mosaico"><figcaption>Después</figcaption></figure></div>
-  <div class="dos">
-    <div class="formula-m"><p class="idea">los bloques cambian de lugar</p>
-      <p>La cara se parte en cuadritos y se revuelven de lugar, sin promediarlos. Se puede deshacer: es una demostración, no una protección.</p></div>
-    <div class="formula-m"><math display="block"><mrow><msup><mi>B</mi><mo>′</mo></msup><mo>[</mo><mi>i</mi><mo>]</mo><mo>=</mo><mi>B</mi><mo>[</mo><mi>π</mi><mo>(</mo><mi>i</mi><mo>)</mo><mo>]</mo></mrow></math>
-      <p>B[i] es el bloque i; π es una permutación fija (semilla 42), así el resultado se puede repetir en cualquier equipo.</p></div>
-  </div>
-</section>
-
-<section class="tab" id="tab-t-desenfoque" data-grupo="Transformaciones" data-titulo="Desenfoque">
-  <!-- PARTE DE: [nombre] · ~20 s -->
-  <p class="etiqueta">Las transformaciones</p>
-  <h2>Desenfoque</h2>
-  <div class="par"><figure><img src="img/original.png" alt="Dibujo de una cara, original"><figcaption>Antes</figcaption></figure><figure><img src="img/desenfoque.png" alt="El mismo dibujo con la cara en modo desenfoque"><figcaption>Después</figcaption></figure></div>
-  <div class="dos">
-    <div class="formula-m"><p class="idea">cada píxel = promedio ponderado de sus vecinos</p>
-      <p>Cada píxel se mezcla con los que tiene alrededor; los más cercanos pesan más (filtro gaussiano). Para ir rápido se hace sobre la región reducida a 1/4 y luego se agranda.</p></div>
-    <div class="formula-m"><math display="block"><mrow><msup><mi>I</mi><mo>′</mo></msup><mo>=</mo><msub><mi>G</mi><mi>σ</mi></msub><mo>∗</mo><mi>I</mi><mo>,</mo><mspace width="1em"/><msub><mi>G</mi><mi>σ</mi></msub><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo><mo>∝</mo><msup><mi>e</mi><mrow><mo>−</mo><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn><msup><mi>σ</mi><mn>2</mn></msup></mrow></mfrac></mrow></msup></mrow></math>
-      <p>∗ es la convolución con la campana gaussiana G; σ (qué tan ancha es) crece con el tamaño de la cara.</p></div>
-  </div>
-</section>
-<section class="tab" id="tab-t-tapado" data-grupo="Transformaciones" data-titulo="Tapado">
-  <!-- PARTE DE: [nombre] · ~20 s -->
-  <p class="etiqueta">Las transformaciones</p>
-  <h2>Tapado</h2>
-  <div class="par"><figure><img src="img/original.png" alt="Dibujo de una cara, original"><figcaption>Antes</figcaption></figure><figure><img src="img/tapado.png" alt="El mismo dibujo con la cara en modo tapado"><figcaption>Después</figcaption></figure></div>
-  <div class="dos">
-    <div class="formula-m"><p class="idea">región de la cara = un solo color</p>
-      <p>Toda la región se pinta de un color fijo: negro, blanco, el promedio de la región o uno aleatorio.</p></div>
-    <div class="formula-m"><math display="block"><mrow><msup><mi>I</mi><mo>′</mo></msup><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo><mo>=</mo><mi>c</mi><mtext>&#160;si&#160;</mtext><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo><mo>∈</mo><mi>R</mi></mrow></math>
-      <p>c es el color elegido y R, la región de la cara; fuera de R la imagen no cambia.</p></div>
-  </div>
-</section>
-<section class="tab" id="tab-t-ruido" data-grupo="Transformaciones" data-titulo="Ruido">
-  <!-- PARTE DE: [nombre] · ~20 s -->
-  <p class="etiqueta">Las transformaciones</p>
-  <h2>Ruido</h2>
-  <div class="par"><figure><img src="img/original.png" alt="Dibujo de una cara, original"><figcaption>Antes</figcaption></figure><figure><img src="img/ruido.png" alt="El mismo dibujo con la cara en modo ruido"><figcaption>Después</figcaption></figure></div>
-  <div class="dos">
-    <div class="formula-m"><p class="idea">nuevo = cara + puntos al azar</p>
-      <p>Cuánto se mezcla lo decide a: con a = 1 no queda nada de la cara; con a = 0 no cambia. En la foto, a = 0,8.</p></div>
-    <div class="formula-m"><math display="block"><mrow><msup><mi>I</mi><mo>′</mo></msup><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo><mo>=</mo><mo>(</mo><mn>1</mn><mo>−</mo><mi>a</mi><mo>)</mo><mo>·</mo><mi>I</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo><mo>+</mo><mi>a</mi><mo>·</mo><mi>N</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo></mrow></math>
-      <p>N es un valor al azar entre 0 y 255 para cada píxel y canal; a = ruido / 100.</p></div>
-  </div>
-</section>
-
-<section class="tab" id="tab-t-region" data-grupo="Transformaciones" data-titulo="De la imagen a la revisión">
-  <!-- PARTE DE: [nombre] · ~1 min -->
-  <p class="etiqueta">Las transformaciones</p>
-  <h2>Cómo se generan las imágenes alteradas y cómo se revisan</h2>
-  <div class="lane">
-    <h3>Generador · prepara imágenes con la alteración conocida</h3>
-    <div class="etapas"><div class="et"><div class="ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-file"/></svg></div><b>Foto del dataset</b><span>Una imagen de entrenamiento o validación</span></div><div class="et"><div class="ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-search"/></svg></div><b>Una cara</b><span>Se elige una de las caras de la foto</span></div><div class="et"><div class="ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-dice"/></svg></div><b>Efecto al azar</b><span>Tipo, margen y forma (rectángulo u óvalo)</span></div><div class="et"><div class="ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-effect"/></svg></div><b>Se aplica</b><span>Con el mismo código que usa la aplicación</span></div><div class="et"><div class="ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-tag"/></svg></div><b>JPG y etiqueta</b><span>Se guarda la imagen y la caja exacta de lo alterado</span></div></div>
-  </div>
-  <div class="muro"><span class="linea"></span><span class="pastilla"><svg class="i" viewBox="0 0 24 24"><use href="#i-file"/></svg>Solo viaja el archivo JPG</span><span class="linea"></span></div>
-  <div class="lane b">
-    <h3>Revisor · encuentra la alteración sin saber qué se hizo</h3>
-    <div class="etapas"><div class="et"><div class="ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-file"/></svg></div><b>Imagen JPG</b><span>Solo llega el archivo, sin datos de la app</span></div><div class="et"><div class="ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-patches"/></svg></div><b>Parches</b><span>Se divide en cuadritos pequeños</span></div><div class="et"><div class="ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-eye"/></svg></div><b>Detectores</b><span>Reglas y aprendizaje buscan señales de alteración</span></div><div class="et"><div class="ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-union"/></svg></div><b>Unir zonas</b><span>Las zonas vecinas se juntan en una sola</span></div><div class="et"><div class="ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-result"/></svg></div><b>Resultado</b><span>Contorno rojo y tipo de alteración</span></div></div>
-  </div>
-  <p class="pie">Rectángulo para pixelado y mosaico (sus bloques son cuadros); óvalo para desenfoque, tapado y ruido, que sigue mejor la forma de una cara. Las imágenes de ejemplo son un dibujo hecho por código: no hay personas reales.</p>
-  <aside class="notas"><h3>Notas para quien expone</h3>
-    <p>Idea clave: la independencia entre la aplicación y el revisor; el revisor solo recibe el JPG. El generador usa el mismo código de la aplicación (src/ediciones.py), con semilla fija. La reducción de colores se probó y se retiró (D18); no se menciona. Comprobamos que un proceso aparte que solo recibe el JPG da el mismo número de zonas (E24). Cómo se hizo el conjunto del revisor: se alteraron fotos de WIDER con el código de la app; cada cara de 48 px o más se edita con probabilidad 0,6, con tipo al azar, margen de 0 a 0,35, 40 % en óvalo y JPEG de calidad 70 a 98; el 15 % de las fotos queda sin editar; semillas fijas. Entrenamiento con 3.000 fotos (el bosque usa 1.500) y validación con 600; no hay prueba final del revisor.</p></aside>
-</section>
-
-<!-- ============================================================ ARQUITECTURA -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <symbol id="i-cam" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8 7l1.5-3h5L16 7"/></symbol>
   <symbol id="i-search" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l6 6"/></symbol>
@@ -475,13 +235,341 @@ table.mc2{max-width:760px;font-size:calc(var(--t)*1.15)}
   <symbol id="i-result" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="1"/><rect x="8" y="9" width="8" height="6" stroke-dasharray="2 2"/></symbol>
 </defs></svg>
 
-<section class="tab" id="tab-arq-revisor" data-grupo="Arquitectura" data-titulo="Cómo decide el revisor">
+<!-- ============================================================ DETECTOR DE ROSTROS -->
+<section class="tab" id="tab-datos" data-grupo="Detector de rostros" data-titulo="Las fuentes de datos">
   <!-- PARTE DE: [nombre] · ~40 s -->
-  <p class="etiqueta">Cómo funciona por dentro</p>
+  <p class="etiqueta">Detector: datos</p>
+  <h2>Tres fuentes de imágenes en cuatro descargas</h2>
+  <table>
+    <tr><th>Fuente</th><th>Descarga en Kaggle</th><th>Parte que usamos</th><th class="n">Imágenes</th><th>Para qué</th></tr>
+    <tr><td rowspan="2"><b>WIDER</b></td><td>wider-yolo</td><td>Entrenamiento</td><td class="n">12.880</td><td><b>Entrenar y validar</b></td></tr>
+    <tr><td>mksaad</td><td>Solo validación</td><td class="n">3.226</td><td><b>Prueba final</b></td></tr>
+    <tr><td><b>Open Images</b></td><td>fareselmenshawii</td><td>Todo</td><td class="n">16.733</td><td><b>Entrenar y validar</b></td></tr>
+    <tr><td><b>FDDB</b></td><td>faizanarif15</td><td>Las fotos con cajas</td><td class="n">2.835</td><td><b>Prueba externa</b></td></tr>
+  </table>
+  <div class="formula-m izq"><p><b>WIDER viene en dos descargas.</b> De wider-yolo usamos la parte de entrenamiento y de mksaad solo la de validación, así que las fotos de prueba nunca se usaron para entrenar.</p></div>
+  <p class="pie">Cada descarga se verifica con su huella SHA-256.</p>
+  <aside class="notas"><h3>Notas para quien expone</h3>
+    <p>Tres fuentes en cuatro descargas. Comprobamos por huella de imagen que wider-yolo es el mismo WIDER_train oficial y sacamos 19 fotos de validación que se repetían. Open Images aporta caras grandes y cercanas, como las de una cámara. FDDB es una prueba externa que se usó una sola vez. </p></aside>
+</section>
+
+<section class="tab" id="tab-datos-division" data-grupo="Detector de rostros" data-titulo="Tratamiento y división">
+  <!-- PARTE DE: [nombre] · ~50 s -->
+  <p class="etiqueta">Detector: datos</p>
+  <h2>Cómo tratamos y dividimos los datos</h2>
+  <div class="flujo">
+    <div class="paso">Unir WIDER y Open Images</div><span class="flecha"></span>
+    <div class="paso">Cajas en un formato</div><span class="flecha"></span>
+    <div class="paso">Filtrar: 1 a 3 caras</div><span class="flecha"></span>
+    <div class="paso">Quitar repetidas (dHash)</div><span class="flecha"></span>
+    <div class="paso b">Dividir 70 / 15 / 15</div>
+  </div>
+  <div class="cifra">
+    <div><p class="num">11.334</p><p><b>Entrenar:</b> aquí aprende el modelo</p></div>
+    <div><p class="num">2.353</p><p><b>Validar:</b> se elige el umbral</p></div>
+    <div><p class="num">2.407</p><p><b>Probar:</b> se usa una sola vez</p></div>
+  </div>
+  <div class="formula-m izq"><p><b>Sin fuga de datos:</b> las fotos casi iguales se agrupan y cada grupo va entero a un solo lado. Se sacaron 93 imágenes repetidas de la prueba y los píxeles originales no se modificaron.</p></div>
+  <p class="pie">Semilla fija: 20261114. Una cara cuenta como encontrada si su caja coincide con la etiqueta en IoU de 0,5 o más.</p>
+  <aside class="notas"><h3>Notas para quien expone</h3>
+    <p>Si una foto cae en entrenamiento y también en prueba, el modelo parece mejor de lo que es: eso es fuga de datos. Se dejaron imágenes con 1 a 3 caras donde la mayor mide al menos 96 px. Se sacaron 19 fotos del WIDER oficial y 74 de Open Images. Las cajas de FDDB vienen como x1 y1 x2 y2 y se unificaron.</p></aside>
+</section>
+
+<section class="tab" id="tab-rasgos" data-grupo="Detector de rostros" data-titulo="De la imagen a los rasgos">
+  <!-- PARTE DE: [nombre] · ~40 s -->
+  <p class="etiqueta">Detector: extracción de características</p>
+  <h2>De la imagen a los rasgos que usan los modelos</h2>
+  <div class="rasgos">
+    <figure><img src="img/rasgo-gris.png" alt="Cara dibujada en gris"><figcaption><b>1. Gris y escala</b>Un canal de 0 a 255 y la foto a 640 px de ancho.</figcaption></figure>
+    <figure><img src="img/rasgo-gradientes.png" alt="Bordes de la cara dibujada"><figcaption><b>2. Gradientes (Sobel)</b>Derivadas en x e y por convolución: marcan los bordes.</figcaption></figure>
+    <figure><img src="img/rasgo-hog.png" alt="Histogramas HOG de la cara dibujada"><figcaption><b>3. HOG</b>Dirección de los bordes en celdas de 8x8: 1.764 números.</figcaption></figure>
+    <figure><img src="img/rasgo-lbp.png" alt="Códigos LBP de la cara dibujada"><figcaption><b>4. LBP por bloques</b>Cada bloque contra sus 8 vecinos da un código; resiste cambios de luz.</figcaption></figure>
+  </div>
+  <aside class="notas"><h3>Notas para quien expone</h3>
+    <p>Los detectores no ven caras: reciben números. Gris y escala son operaciones píxel a píxel; Sobel es una convolución; el HOG cuenta direcciones de borde y normaliza por bloques; el LBP compara claro contra oscuro. Las imágenes son de la cara dibujada por código, hechas con OpenCV y scikit-image.</p></aside>
+</section>
+
+<section class="tab" id="tab-metodologia" data-grupo="Detector de rostros" data-titulo="De dónde sale cada modelo">
+  <!-- PARTE DE: [nombre] · ~1 min -->
+  <p class="etiqueta">Detector: metodología</p>
+  <h2>De dónde sale cada modelo</h2>
+  <div class="dos">
+    <div class="tarjeta gris"><h3>Preentrenados por otros, sin nuestros datos</h3><ul><li><b>dlib HOG:</b> fotos de LFW</li><li><b>Haar frontal:</b> Intel, en OpenCV</li><li><b>Haar de perfil:</b> Princeton, en OpenCV</li></ul></div>
+    <div class="tarjeta"><h3>Entrenados por nosotros con 4.500 imágenes de train</h3><ul><li><b>HOG + SVM propio</b></li><li><b>Cascada LBP propia</b></li></ul></div>
+  </div>
+  <div class="flujo">
+    <div class="paso">Las fuentes proponen cajas</div><span class="flecha"></span>
+    <div class="paso">Un clasificador decide qué cajas son cara</div><span class="flecha"></span>
+    <div class="paso b">Cara principal: umbral 0,1, máximo 3</div>
+  </div>
+  <p class="pie">Girar o espejar la foto no es reentrenar: se usa el mismo modelo sobre la foto transformada. Validación solo se usó para elegir el umbral; la prueba se usó una vez.</p>
+  <aside class="notas"><h3>Notas para quien expone</h3>
+    <p>El conjunto de entrenamiento se partió en dos grupos: 4.500 imágenes para los modelos propios y otras 2.000, distintas, para el clasificador final, que así aprende con fotos que los modelos propios no vieron.</p></aside>
+</section>
+
+<section class="tab" id="tab-preentrenados" data-grupo="Detector de rostros" data-titulo="Los preentrenados">
+  <!-- PARTE DE: [nombre] · ~1 min -->
+  <p class="etiqueta">Detector: metodología</p>
+  <h2>Cómo se preentrenaron los modelos externos</h2>
+  <div class="tarjetas">
+    <div class="tarjeta gris"><h3>dlib HOG</h3><p><b>Algoritmo:</b> HOG con SVM lineal, entrenada con el método MMOD de dlib.</p><p><b>Datos:</b> fotos de LFW, 4.748 frontales con su espejo y 493 de perfil.</p><p><b>Modelo:</b> 5 filtros de 80x80 px: de frente, de lado a cada lado y de frente girado 27° a cada lado.</p><p class="hicimos"><b>Lo que hicimos:</b> también la aplicamos a la foto girada 30° a cada lado.</p></div>
+    <div class="tarjeta gris"><h3>Haar frontal (alt2)</h3><p><b>Algoritmo:</b> Viola-Jones: rasgos Haar sobre la imagen integral y Gentle AdaBoost con árboles.</p><p><b>Datos:</b> OpenCV no publica con qué fotos se entrenó.</p><p><b>Modelo:</b> ventana de 20x20 px y cascada de 20 etapas.</p><p class="hicimos"><b>Lo que hicimos:</b> la usamos tal cual, con la corrección de cajas medida en train.</p></div>
+    <div class="tarjeta gris"><h3>Haar de perfil</h3><p><b>Algoritmo:</b> Viola-Jones: rasgos Haar y AdaBoost en cascada.</p><p><b>Datos:</b> OpenCV no publica con qué fotos se entrenó.</p><p><b>Modelo:</b> ventana de 20x20 px y cascada de 26 etapas.</p><p class="hicimos"><b>Lo que hicimos:</b> para ver el otro lado, la aplicamos también a la foto espejada.</p></div>
+  </div>
+  <aside class="notas"><h3>Notas para quien expone</h3>
+    <p>Datos tomados del registro de entrenamiento que trae el código de dlib y de las cabeceras de las cascadas de OpenCV: la frontal es de Rainer Lienhart (Intel) y la de perfil de David Bradley (Princeton).</p></aside>
+</section>
+
+<section class="tab" id="tab-propios" data-grupo="Detector de rostros" data-titulo="Cómo entrenamos los dos modelos">
+  <!-- PARTE DE: [nombre] · ~1 min 30 s -->
+  <p class="etiqueta">Detector: metodología</p>
+  <h2>Cómo entrenamos nuestros dos modelos</h2>
+  <div class="dos">
+    <div class="tarjeta"><h3>HOG + SVM propio</h3><p class="reconoce"><b>Reconoce</b> la forma de los bordes de la cara (contorno, ojos, nariz, boca), no el color. <b>Se eligió</b> porque es un detector clásico que podíamos entrenar desde cero; aporta caras borrosas.</p>
+      <ol class="pasos"><li><b>Datos:</b> 3.000 imágenes de train y 1.500 para minar errores</li><li><b>Caras:</b> recortes de 64x64 en gris, con su espejo: 7.580</li><li><b>Fondos:</b> 23.999 ventanas al azar sin caras</li><li><b>Rasgos:</b> HOG, 1.764 números por recorte</li><li><b>Entrenar:</b> SVM lineal (LinearSVC, C = 0,01)</li><li><b>Minar errores:</b> 2 rondas; 54.318 fondos en total</li><li><b>Resultado:</b> sola no supera a dlib (0,523 frente a 0,725): queda como fuente</li></ol></div>
+    <div class="tarjeta"><h3>Cascada LBP propia</h3><p class="reconoce"><b>Reconoce</b> contrastes de claro y oscuro entre bloques, como los ojos más oscuros que las mejillas. <b>Se eligió</b> porque aguanta cambios de luz y es rápida.</p>
+      <ol class="pasos"><li><b>Datos:</b> las mismas 4.500 imágenes de train</li><li><b>Caras:</b> ventanas de 24x24, con su espejo: 8.000</li><li><b>Fondos:</b> 26.999 al azar, más los minados en cada etapa</li><li><b>Rasgos:</b> MB-LBP con imagen integral: 8.464 posibles</li><li><b>Entrenar etapa:</b> Gentle AdaBoost elige el rasgo que mejor separa</li><li><b>Cerrar etapa:</b> cuando pasa el 99,5 % de las caras y la mitad de los fondos</li><li><b>Resultado:</b> 18 etapas y 516 rasgos elegidos de 8.464</li></ol></div>
+  </div>
+  <aside class="notas"><h3>Notas para quien expone</h3>
+    <p>El minado de negativos difíciles: se corre el detector sobre otras fotos y sus errores se agregan como fondos. En la segunda ronda casi no aparecían errores nuevos. En la cascada, quedarse con 516 de 8.464 rasgos es selección de características.</p></aside>
+</section>
+
+<section class="tab" id="tab-arq-hog" data-grupo="Detector de rostros" data-titulo="Arquitectura del HOG + SVM">
+  <!-- PARTE DE: [nombre] · ~1 min -->
+  <p class="etiqueta">Detector: arquitectura de los modelos propios</p>
+  <h2>Arquitectura del HOG + SVM propio</h2>
+  <div class="capas">
+    <div class="capa"><span class="nro">1</span><img src="img/rasgo-gris.png" alt=""><b>Entrada</b><span>recorte de 64x64 en gris</span></div>
+    <div class="capa"><span class="nro">2</span><img src="img/rasgo-gradientes.png" alt=""><b>Gradientes</b><span>dirección y fuerza del borde</span></div>
+    <div class="capa"><span class="nro">3</span><img src="img/rasgo-hog.png" alt=""><b>Histogramas HOG</b><span>celdas de 8x8 px, 9 direcciones</span></div>
+    <div class="capa"><span class="nro">4</span><div class="barritas"><i style="height:40%"></i><i style="height:80%"></i><i style="height:25%"></i><i style="height:95%"></i><i style="height:55%"></i><i style="height:35%"></i><i style="height:85%"></i><i style="height:50%"></i></div><b>Vector</b><span>1.764 números por recorte</span></div>
+    <div class="capa oscura"><span class="nro">5</span><div class="frontera"></div><b>SVM lineal</b><span>puntaje = w x + b</span></div>
+  </div>
+  <div class="dos">
+    <div><h3>Entrenamiento</h3><div class="stats"><div><b>7.580</b><span>caras con su espejo</span></div><div><b>54.318</b><span>fondos, 30.319 difíciles</span></div><div><b>C = 0,01</b><span>LinearSVC</span></div><div><b>2</b><span>rondas de minado</span></div></div></div>
+    <div><h3>Al detectar en una foto</h3><div class="stats"><div><b>1,05</b><span>escala de la pirámide</span></div><div><b>8 px</b><span>paso de la ventana</span></div><div><b>menos 0,5</b><span>umbral permisivo</span></div><div><b>15</b><span>mejores cajas</span></div></div></div>
+  </div>
+  <aside class="notas"><h3>Notas para quien expone</h3>
+    <p>Bloques de 2x2 celdas normalizados: 7x7 bloques dan 1.764 números. El umbral es bajo a propósito porque el clasificador final filtra después.</p></aside>
+</section>
+
+<section class="tab" id="tab-arq-lbp" data-grupo="Detector de rostros" data-titulo="Arquitectura de la cascada LBP">
+  <!-- PARTE DE: [nombre] · ~1 min -->
+  <p class="etiqueta">Detector: arquitectura de los modelos propios</p>
+  <h2>Arquitectura de la cascada LBP propia</h2>
+  <div class="cascada">
+    <figure><img src="img/rasgo-lbp.png" alt="Códigos LBP de la cara dibujada"><figcaption><b>Ventana de 24x24</b>rasgos LBP con imagen integral</figcaption></figure>
+    <span class="flecha"></span><div class="etapa e0"><b>Etapa 1</b><span>13 débiles</span><em>pasa 44 %</em></div><div class="etapa e1"><b>Etapa 2</b><span>18 débiles</span><em>pasa 23 %</em></div><div class="etapa e2"><b>Etapa 3</b><span>20 débiles</span><em>pasa 12 %</em></div><div class="etapa e3"><b>Etapa 6</b><span>25 débiles</span><em>pasa 2 %</em></div><div class="etapa e4"><b>Etapa 12</b><span>34 débiles</span><em>pasa 0,1 %</em></div><div class="etapa e5"><b>Etapa 18</b><span>34 débiles</span><em>pasa 0,003 %</em></div><span class="flecha"></span><span class="pastilla">Cara</span>
+  </div>
+  <p class="pie">Se muestran 6 de las 18 etapas. "Pasa" es la parte de los fondos que sigue después de cada etapa; el resto se descarta.</p>
+  <div class="dos">
+    <div><h3>Entrenamiento</h3><div class="stats"><div><b>8.000</b><span>caras con su espejo</span></div><div><b>3.000</b><span>rasgos sorteados por etapa</span></div><div><b>99,5 %</b><span>de caras pasa cada etapa</span></div><div><b>516</b><span>clasificadores débiles</span></div></div></div>
+    <div><h3>Al detectar en una foto</h3><div class="stats"><div><b>640 px</b><span>ancho de la foto</span></div><div><b>80 px</b><span>cara mínima</span></div><div><b>16 de 18</b><span>etapas para aceptar</span></div><div><b>15</b><span>mejores cajas</span></div></div></div>
+  </div>
+  <aside class="notas"><h3>Notas para quien expone</h3>
+    <p>Cada débil es una tabla de 256 votos sobre un rasgo LBP. Si una etapa dice que no, la ventana se descarta: por eso es rápida. El entrenamiento se cortó por tiempo en 18 de 20 etapas, a las 2 h 57 min.</p></aside>
+</section>
+
+<section class="tab" id="tab-metricas" data-grupo="Detector de rostros" data-titulo="Métricas de entrenamiento">
+  <!-- PARTE DE: [nombre] · ~40 s -->
+  <p class="etiqueta">Detector: métricas de entrenamiento</p>
+  <h2>Métricas del entrenamiento de los dos modelos propios</h2>
+  <table>
+    <tr><th>Modelo</th><th>Cómo se entrena</th><th>Métrica de entrenamiento</th><th class="n">Valor</th><th>Resultado en validación</th></tr>
+    <tr><td><b>HOG + SVM propio</b></td><td>Por rondas de minado</td><td>Exactitud en la última ronda</td><td class="n"><b>0,933</b></td><td>Solo: recall 0,523 y precisión 0,845</td></tr>
+    <tr><td><b>Cascada LBP propia</b></td><td>Por etapas</td><td>Caras y fondos que pasan cada etapa</td><td class="n"><b>99,5 % y 49 %</b></td><td>Suma 0,7 puntos al detector</td></tr>
+  </table>
+  <div class="formula-m izq"><p><b>Sin épocas:</b> estos modelos no se entrenan por épocas. La SVM se resuelve completa en cada ronda de minado, y la cascada avanza etapa por etapa hasta cumplir su meta de caras y fondos.</p></div>
+  <aside class="notas"><h3>Notas para quien expone</h3>
+    <p>Exactitud del HOG + SVM por ronda: 0,950, 0,938 y 0,933. Validación del HOG + SVM solo con umbral 0.</p></aside>
+</section>
+
+<section class="tab" id="tab-avance" data-grupo="Detector de rostros" data-titulo="Cómo avanzó el entrenamiento">
+  <!-- PARTE DE: [nombre] · ~50 s -->
+  <p class="etiqueta">Detector: métricas de entrenamiento</p>
+  <h2>Cómo avanzó el entrenamiento</h2>
+  <div class="dos">
+    <div class="tarjeta"><h3>HOG + SVM</h3><p>Exactitud en cada ronda de minado</p>
+      <div class="columnas"><div><span>0,950</span><i style="height:100%"></i><b>Ronda 0</b></div><div><span>0,938</span><i style="height:80%"></i><b>Ronda 1</b></div><div><span>0,933</span><i style="height:72%"></i><b>Ronda 2</b></div></div>
+      <p>Baja un poco porque cada ronda agrega fondos más difíciles.</p></div>
+    <div class="tarjeta"><h3>Cascada LBP</h3><p>Fondos que siguen pasando por etapa</p><div class="barras"><div class="fila-b"><b>Etapa 1</b><i style="width:100%"></i><span>44 de cada 100</span></div><div class="fila-b"><b>Etapa 3</b><i style="width:78%"></i><span>12 de cada 100</span></div><div class="fila-b"><b>Etapa 6</b><i style="width:58%"></i><span>2 de cada 100</span></div><div class="fila-b"><b>Etapa 9</b><i style="width:41%"></i><span>3 de cada 1.000</span></div><div class="fila-b"><b>Etapa 12</b><i style="width:27%"></i><span>1 de cada 1.000</span></div><div class="fila-b"><b>Etapa 18</b><i style="width:12%"></i><span>3 de cada 100.000</span></div></div>
+      <p>Cada etapa deja pasar el 99,5 % de las caras y descarta cerca de la mitad de los fondos que quedan.</p></div>
+  </div>
+  <aside class="notas"><h3>Notas para quien expone</h3>
+    <p>Como estos modelos no usan épocas, se muestra cómo avanzó cada uno según su propia forma de entrenar. Las columnas del HOG + SVM empiezan en 0,90 para que se note la diferencia.</p></aside>
+</section>
+
+<section class="tab" id="tab-matrices-entrenamiento" data-grupo="Detector de rostros" data-titulo="Matrices del entrenamiento">
+  <!-- PARTE DE: [nombre] · ~30 s -->
+  <p class="etiqueta">Detector: métricas de entrenamiento</p>
+  <h2>Matrices de confusión del entrenamiento</h2>
+  <p class="sub">Espacio reservado para pegar cada matriz cuando esté disponible.</p>
+  <div class="dos"><div class="tarjeta punteada"><h3>HOG + SVM propio</h3><table class="mc mc2"><tr><th></th><th>Dijo: cara</th><th>Dijo: fondo</th></tr><tr><th class="fila">Real: cara</th><td class="vacia ok"><b>Por llenar</b><span>Verdaderos positivos</span></td><td class="vacia mal"><b>Por llenar</b><span>Falsos negativos</span></td></tr><tr><th class="fila">Real: fondo</th><td class="vacia mal"><b>Por llenar</b><span>Falsos positivos</span></td><td class="vacia ok"><b>Por llenar</b><span>Verdaderos negativos</span></td></tr></table></div><div class="tarjeta punteada"><h3>Cascada LBP propia</h3><table class="mc mc2"><tr><th></th><th>Dijo: cara</th><th>Dijo: fondo</th></tr><tr><th class="fila">Real: cara</th><td class="vacia ok"><b>Por llenar</b><span>Verdaderos positivos</span></td><td class="vacia mal"><b>Por llenar</b><span>Falsos negativos</span></td></tr><tr><th class="fila">Real: fondo</th><td class="vacia mal"><b>Por llenar</b><span>Falsos positivos</span></td><td class="vacia ok"><b>Por llenar</b><span>Verdaderos negativos</span></td></tr></table></div></div>
+  <div class="pendiente"><b>Por llenar con Vincent:</b> las matrices de confusión de entrenamiento de los dos modelos.</div>
+</section>
+
+<section class="tab" id="tab-modelos-matriz-detector" data-grupo="Detector de rostros" data-titulo="Matriz del detector">
+  <!-- PARTE DE: [nombre], ~1 min -->
+  <p class="etiqueta">Detector: resultados</p>
+  <h2>Matriz de confusión del detector completo</h2>
+  <table class="mc mc2">
+    <tr><th></th><th>Dijo: cara</th><th>Dijo: no cara</th><th>Total</th></tr>
+    <tr><th class="fila">Real: cara</th><td style="background:rgba(46,125,79,0.5);color:inherit">1.324</td><td style="background:rgba(214,110,40,0.36);color:inherit">448</td><td class="tot">1.772</td></tr>
+    <tr><th class="fila">Real: no cara</th><td style="background:rgba(214,110,40,0.33);color:inherit">375</td><td style="background:rgba(46,125,79,0.88);color:#fff">16.451</td><td class="tot">16.826</td></tr>
+  </table>
+  <ul>
+    <li><b>Descarta bien lo que no es cara:</b> 16.451 de 16.826 (97,8 %). Las falsas alarmas son 375, cerca de 0,31 por imagen.</li>
+    <li><b>Se le escapan 448 de 1.772 caras (25 %):</b> en 310 ningún método propuso la caja y en 138 la propuso y el clasificador la descartó.</li>
+    <li><b>Precisión 0,78, recall 0,75</b> sobre todas las caras de 48 px o más; con la cara principal sola el recall es cerca de 0,8.</li>
+  </ul>
+  <p class="pie">Cada unidad es un grupo de cajas candidatas, que es lo que decide el clasificador de boosting; hay muchas más "no cara" que "cara", por eso el número de abajo a la derecha es tan grande. Validación, 1.200 imágenes, umbral 0,1, modelo de 4 fuentes (el final de 7 fuentes se midió en la prueba final).</p>
+  <aside class="notas"><h3>Notas para quien expone</h3>
+    <p>Aquí sí hay "no cara" verdaderas: son los grupos de cajas que de verdad no son una cara y el clasificador descarta. Se cuenta como cara real un grupo que coincide con una cara marcada (IoU de 0,5 o más). Los grupos sobre caras de menos de 48 px no cuentan.</p></aside>
+</section>
+
+<section class="tab" id="tab-arq-detector" data-grupo="Detector de rostros" data-titulo="Cómo decide el detector">
+  <!-- PARTE DE: [nombre] · ~1 min -->
+  <p class="etiqueta">Detector: arquitectura</p>
+  <h2>Cómo decide el detector</h2>
+  <div class="flujo">
+    <div class="paso">Foto en gris</div><span class="flecha"></span>
+    <div class="paso">7 fuentes proponen cajas</div><span class="flecha"></span>
+    <div class="paso">Agrupar cajas parecidas</div><span class="flecha"></span>
+    <div class="paso">El clasificador decide</div><span class="flecha"></span>
+    <div class="paso b">Cara principal: umbral 0,1, máximo 3</div>
+  </div>
+  <div class="tarjetas">
+    <div class="tarjeta"><h3>Siete fuentes</h3><p>dlib, dlib girado 30° a cada lado, Haar frontal, Haar de perfil, HOG + SVM propio y cascada LBP propia. Cada una cubre un tipo de cara distinto.</p></div>
+    <div class="tarjeta"><h3>Un clasificador decide</h3><p>Mira qué fuentes coinciden, sus puntajes, el tamaño y la nitidez.</p></div>
+    <div class="tarjeta"><h3>En la cámara</h3><p>Cada detección tarda cerca de 1,2 s; entre detecciones, el flujo óptico (Lucas-Kanade) mueve la caja.</p></div>
+  </div>
+  <aside class="notas"><h3>Notas para quien expone</h3>
+    <p>El clasificador es un HistGradientBoosting; el umbral 0,1 y el máximo de 3 caras se eligieron con validación: es mejor tapar de más que dejar una cara visible. Una cara perdida se sigue escondiendo 1,6 s más.</p></aside>
+</section>
+
+<section class="tab" id="tab-modelos-optim" data-grupo="Detector de rostros" data-titulo="Cómo lo optimizamos">
+  <!-- PARTE DE: [nombre], ~1 min -->
+  <p class="etiqueta">Detector: optimización</p>
+  <h2>Cómo lo optimizamos</h2>
+  <p class="sub">Cada paso se agregó, se midió y solo se dejó si mejoraba. Cara principal encontrada (recall), en validación WIDER:</p>
+  <div class="ruta">
+    <div class="paso2"><p class="num">0,733</p><h3>Método simple</h3><p>dlib + clasificador</p></div>
+    <div class="paso2"><p class="num">0,786</p><h3>Fusión de fuentes</h3><p>4 fuentes que se combinan</p><span class="gan">+5,3 puntos</span></div>
+    <div class="paso2"><p class="num">0,810</p><h3>Giros de 30°</h3><p>Cabezas inclinadas</p><span class="gan">+2,4 puntos</span></div>
+    <div class="paso2"><p class="num">0,817</p><h3>Cascada LBP</h3><p>Caras de 80 px o más</p><span class="gan">+0,7 puntos</span></div>
+  </div>
+  <div class="tarjetas">
+    <div class="tarjeta"><h3>Aplicación</h3><p>Margen de la caja según la forma y suavizado del movimiento: la cobertura sube de 0,71 a 0,81 y el temblor baja 37 %.</p></div>
+  </div>
+  <p class="pie">El último paso está dentro del margen de error (cerca de más o menos 1,5 puntos). Umbral de 0,1: es mejor tapar de más que dejar una cara visible.</p>
+</section>
+
+<section class="tab" id="tab-modelos-final" data-grupo="Detector de rostros" data-titulo="Prueba final">
+  <!-- PARTE DE: [nombre], ~1 min -->
+  <p class="etiqueta">Detector: resultados</p>
+  <h2>Prueba final: fotos que el modelo nunca vio</h2>
+  <p class="sub">Son imágenes reservadas desde el principio: no se usaron para entrenar ni para ajustar nada. Se midió una sola vez, con el modelo ya terminado.</p>
+  <table>
+    <tr><th>Conjunto</th><th class="n">Haar solo</th><th class="n">dlib solo</th><th class="n">Modelo anterior</th><th class="n">App final</th><th class="n">Falsos pos. por imagen</th></tr>
+    <tr><td>test WIDER</td><td class="n">0,601</td><td class="n">0,650</td><td class="n">0,796</td><td class="n"><b>0,823</b></td><td class="n">0,304</td></tr>
+    <tr><td>test Open Images</td><td class="n">0,519</td><td class="n">0,606</td><td class="n">0,780</td><td class="n"><b>0,798</b></td><td class="n">0,325</td></tr>
+    <tr><td>WIDER oficial (val)</td><td class="n">0,590</td><td class="n">0,634</td><td class="n">0,795</td><td class="n"><b>0,804</b></td><td class="n">0,311</td></tr>
+    <tr><td>FDDB (otra fuente)</td><td class="n">0,865</td><td class="n">0,848</td><td class="n">0,959</td><td class="n"><b>0,973</b></td><td class="n">0,130</td></tr>
+  </table>
+  <p class="pie">Recall de la cara principal (IoU de 0,5 o más), medido el 6 de diciembre. Los resultados quedan a cerca de 1 punto de los de validación: no hubo sobreajuste. Frente al modelo anterior la mejora es de 1 a 3 puntos, pequeña.</p>
+  <aside class="notas"><h3>Notas para quien expone</h3>
+    <p>Recall = de cada 100 caras principales, cuántas encuentra. Margen de error cerca de más o menos 1 a 2 puntos, así que la mejora frente al modelo anterior en WIDER_val y FDDB cae dentro del margen. Gana a los métodos simples por 12 a 19 puntos (dlib) y por 11 a 28 (Haar). Con la regla de todas las caras, en WIDER la app encuentra menos caras que Haar porque se queda con 3 como máximo: está hecha para la cara principal, no para multitudes.</p></aside>
+</section>
+
+<section class="tab" id="tab-t-pixelado-mosaico" data-grupo="Detector de rostros" data-titulo="Pixelado y mosaico">
+  <!-- PARTE DE: [nombre] · ~40 s -->
+  <p class="etiqueta">Detector: cómo se esconde la cara</p>
+  <h2>Pixelado y mosaico</h2>
+  <div class="dos"><div class="trans"><div class="trans-tit"><h3>Pixelado</h3><span class="pastilla">Submuestreo, operación de vecindad</span></div><div class="par"><figure><img src="img/original.png" alt="Dibujo de una cara, original"><figcaption>Antes</figcaption></figure><figure><img src="img/pixelado.png" alt="El mismo dibujo con la cara en modo pixelado"><figcaption>Después</figcaption></figure></div><div class="formula-m"><p class="idea">cada bloque = promedio de sus píxeles</p>
+      <p>La cara se parte en cuadritos de 16x16 píxeles y cada cuadrito se pinta con el color promedio de lo que tenía dentro.</p></div><div class="formula-m"><math display="block"><mrow><msup><mi>I</mi><mo>′</mo></msup><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo><mo>=</mo><mfrac><mn>1</mn><msup><mi>b</mi><mn>2</mn></msup></mfrac><munder><mo>∑</mo><mrow><mo>(</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo>)</mo><mo>∈</mo><mi>B</mi></mrow></munder><mi>I</mi><mo>(</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo>)</mo></mrow></math>
+      <p>I: imagen original. I′: imagen resultante.<br>b: lado del bloque en píxeles (16 por defecto).<br>B: bloque que contiene al píxel (x,y); (u,v) recorre sus píxeles.</p></div></div><div class="trans"><div class="trans-tit"><h3>Mosaico</h3><span class="pastilla">Transformación geométrica, permutación</span></div><div class="par"><figure><img src="img/original.png" alt="Dibujo de una cara, original"><figcaption>Antes</figcaption></figure><figure><img src="img/mosaico.png" alt="El mismo dibujo con la cara en modo mosaico"><figcaption>Después</figcaption></figure></div><div class="formula-m"><p class="idea">los bloques cambian de lugar</p>
+      <p>La cara se parte en cuadritos y se revuelven de lugar, sin promediarlos. Se puede deshacer: es una demostración, no una protección.</p></div><div class="formula-m"><math display="block"><mrow><msup><mi>B</mi><mo>′</mo></msup><mo>[</mo><mi>i</mi><mo>]</mo><mo>=</mo><mi>B</mi><mo>[</mo><mi>π</mi><mo>(</mo><mi>i</mi><mo>)</mo><mo>]</mo></mrow></math>
+      <p>B[i]: bloque en la posición i. B′[i]: bloque que queda en esa posición.<br>π: orden revuelto fijo, generado con semilla 42.</p></div></div></div>
+</section>
+
+<section class="tab" id="tab-t-desenfoque-tapado" data-grupo="Detector de rostros" data-titulo="Desenfoque y tapado">
+  <!-- PARTE DE: [nombre] · ~40 s -->
+  <p class="etiqueta">Detector: cómo se esconde la cara</p>
+  <h2>Desenfoque y tapado</h2>
+  <div class="dos"><div class="trans"><div class="trans-tit"><h3>Desenfoque</h3><span class="pastilla">Convolución, filtro pasa bajos</span></div><div class="par"><figure><img src="img/original.png" alt="Dibujo de una cara, original"><figcaption>Antes</figcaption></figure><figure><img src="img/desenfoque.png" alt="El mismo dibujo con la cara en modo desenfoque"><figcaption>Después</figcaption></figure></div><div class="formula-m"><p class="idea">cada píxel = promedio ponderado de sus vecinos</p>
+      <p>Cada píxel se mezcla con los que tiene alrededor; los más cercanos pesan más (filtro gaussiano). Para ir rápido se hace sobre la región reducida a 1/4 y luego se agranda.</p></div><div class="formula-m"><math display="block"><mrow><msup><mi>I</mi><mo>′</mo></msup><mo>=</mo><msub><mi>G</mi><mi>σ</mi></msub><mo>∗</mo><mi>I</mi><mo>,</mo><mspace width="1em"/><msub><mi>G</mi><mi>σ</mi></msub><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo><mo>∝</mo><msup><mi>e</mi><mrow><mo>−</mo><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn><msup><mi>σ</mi><mn>2</mn></msup></mrow></mfrac></mrow></msup></mrow></math>
+      <p>∗: convolución. G: campana gaussiana que da los pesos.<br>σ: ancho de la campana; crece con el tamaño de la cara.<br>x, y: distancia de cada vecino al píxel central.</p></div></div><div class="trans"><div class="trans-tit"><h3>Tapado</h3><span class="pastilla">Máscara, operación binaria</span></div><div class="par"><figure><img src="img/original.png" alt="Dibujo de una cara, original"><figcaption>Antes</figcaption></figure><figure><img src="img/tapado.png" alt="El mismo dibujo con la cara en modo tapado"><figcaption>Después</figcaption></figure></div><div class="formula-m"><p class="idea">región de la cara = un solo color</p>
+      <p>Toda la región se pinta de un color fijo: negro, blanco, el promedio de la región o uno aleatorio.</p></div><div class="formula-m"><math display="block"><mrow><msup><mi>I</mi><mo>′</mo></msup><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo><mo>=</mo><mi>c</mi><mtext>&#160;si&#160;</mtext><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo><mo>∈</mo><mi>R</mi></mrow></math>
+      <p>c: color elegido (negro, blanco o el promedio de la cara).<br>R: región de la cara (óvalo). Fuera de R la imagen no cambia.</p></div></div></div>
+</section>
+
+<section class="tab" id="tab-t-ruido" data-grupo="Detector de rostros" data-titulo="Ruido">
+  <!-- PARTE DE: [nombre], ~20 s -->
+  <p class="etiqueta">Detector: cómo se esconde la cara</p>
+  <h2>Ruido <span class="pastilla">Ruido, operación píxel a píxel</span></h2>
+  <div class="par"><figure><img src="img/original.png" alt="Dibujo de una cara, original"><figcaption>Antes</figcaption></figure><figure><img src="img/ruido.png" alt="El mismo dibujo con la cara en modo ruido"><figcaption>Después</figcaption></figure></div>
+  <div class="dos">
+    <div class="formula-m"><p class="idea">nuevo = cara + puntos al azar</p>
+      <p>Cuánto se mezcla lo decide a: con a = 1 no queda nada de la cara; con a = 0 no cambia. En la foto, a = 0,8.</p></div>
+    <div class="formula-m"><math display="block"><mrow><msup><mi>I</mi><mo>′</mo></msup><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo><mo>=</mo><mo>(</mo><mn>1</mn><mo>−</mo><mi>a</mi><mo>)</mo><mo>&#8290;</mo><mi>I</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo><mo>+</mo><mi>a</mi><mo>&#8290;</mo><mi>N</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo></mrow></math>
+      <p>a: intensidad entre 0 y 1 (0,8 por defecto).<br>N: valor al azar entre 0 y 255 para cada píxel.<br>I: imagen original.</p></div>
+  </div>
+</section>
+
+<section class="tab" id="tab-limites" data-grupo="Detector de rostros" data-titulo="Lo que no hace bien">
+  <!-- PARTE DE: [nombre] · ~40 s -->
+  <p class="etiqueta">Detector: límites</p>
+  <h2>Lo que el detector no hace bien, y por qué</h2>
+  <ul class="grande">
+    <li><b>Faltan 2 de cada 10 caras principales:</b> recall de 0,80 a 0,82 (0,97 en FDDB).</li>
+    <li><b>No sirve para multitudes:</b> máximo 3 caras y de 80 px o más.</li>
+    <li><b>Cabezas muy inclinadas</b> fallan más; los giros ayudan.</li>
+    <li><b>Cada detección tarda 1,2 s;</b> el video sigue fluido gracias al flujo óptico.</li>
+  </ul>
+  <aside class="notas"><h3>Notas para quien expone</h3>
+    <p>Con caras de 96 px o más la app gana a Haar por 13 a 20 puntos; con caras de 48 a 96 px pierde, porque está hecha para la cara principal.</p></aside>
+</section>
+
+<!-- ============================================================ REVISOR (BONUS) -->
+<section class="tab" id="tab-t-region" data-grupo="Revisor (bonus)" data-titulo="De la imagen a la revisión">
+  <!-- PARTE DE: [nombre], ~1 min -->
+  <p class="etiqueta">Revisor: qué hace</p>
+  <h2>Qué hace el revisor y de dónde salen sus datos</h2>
+  <div class="lane">
+    <h3>Generador, prepara imágenes con la alteración conocida</h3>
+    <div class="etapas"><div class="et"><div class="ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-file"/></svg></div><b>Foto del dataset</b><span>Una imagen de entrenamiento o validación</span></div><div class="et"><div class="ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-search"/></svg></div><b>Una cara</b><span>Se elige una de las caras de la foto</span></div><div class="et"><div class="ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-dice"/></svg></div><b>Efecto al azar</b><span>Tipo, margen y forma (rectángulo u óvalo)</span></div><div class="et"><div class="ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-effect"/></svg></div><b>Se aplica</b><span>Con el mismo código que usa la aplicación</span></div><div class="et"><div class="ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-tag"/></svg></div><b>JPG y etiqueta</b><span>Se guarda la imagen y la caja exacta de lo alterado</span></div></div>
+  </div>
+  <div class="muro"><span class="linea"></span><span class="pastilla"><svg class="i" viewBox="0 0 24 24"><use href="#i-file"/></svg>Solo viaja el archivo JPG</span><span class="linea"></span></div>
+  <div class="lane b">
+    <h3>Revisor, encuentra la alteración sin saber qué se hizo</h3>
+    <div class="etapas"><div class="et"><div class="ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-file"/></svg></div><b>Imagen JPG</b><span>Solo llega el archivo, sin datos de la app</span></div><div class="et"><div class="ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-patches"/></svg></div><b>Parches</b><span>Se divide en cuadritos pequeños</span></div><div class="et"><div class="ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-eye"/></svg></div><b>Detectores</b><span>Reglas y aprendizaje buscan señales de alteración</span></div><div class="et"><div class="ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-union"/></svg></div><b>Unir zonas</b><span>Las zonas vecinas se juntan en una sola</span></div><div class="et"><div class="ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-result"/></svg></div><b>Resultado</b><span>Contorno rojo y tipo de alteración</span></div></div>
+  </div>
+  <div class="pendiente"><b>Dato por precisar con Vincent:</b> el resultado medido en las 13 capturas reales de cámara que se revisaron.</div>
+  <aside class="notas"><h3>Notas para quien expone</h3>
+    <p>Idea clave: la independencia entre la aplicación y el revisor; el revisor solo recibe el JPG. El generador usa el mismo código de la aplicación, con semilla fija. La reducción de colores se probó y se retiró; no se menciona. Comprobamos que un proceso aparte que solo recibe el JPG da el mismo número de zonas. Cómo se hizo el conjunto del revisor: se alteraron fotos de WIDER con el código de la app; cada cara de 48 px o más se edita con probabilidad 0,6, con tipo al azar, margen de 0 a 0,35, 40 % en óvalo y JPEG de calidad 70 a 98; el 15 % de las fotos queda sin editar; semillas fijas. Entrenamiento con 3.000 fotos (el bosque usa 1.500) y validación con 600; no hay prueba final del revisor.</p></aside>
+</section>
+
+<section class="tab" id="tab-revisor-entrenamiento" data-grupo="Revisor (bonus)" data-titulo="Cómo entrenamos el revisor">
+  <!-- PARTE DE: [nombre] · ~1 min -->
+  <p class="etiqueta">Revisor: metodología</p>
+  <h2>Cómo entrenamos el revisor</h2>
+  <p class="sub"><b>Reconoce</b> la huella que deja cada edición: bloques planos en cuadrícula (pixelado), zonas lisas (desenfoque), color sólido (tapado) y píxeles al azar (ruido).</p>
+  <div class="dos">
+    <div class="tarjeta"><h3>Los datos: fotos alteradas por nosotros</h3><ul><li>Fotos de WIDER, con la misma división sin fuga</li><li>3.000 para entrenar y 600 para validar</li><li>Cada cara de 48 px o más se edita con probabilidad 0,6; el 15 % de las fotos queda sin editar</li><li>Tipo al azar entre los 4; el 40 % en óvalo</li><li>Se guardan como JPEG de calidad 70 a 98</li><li>La etiqueta es la región exacta y su tipo</li></ul></div>
+    <div class="tarjeta"><h3>El entrenamiento</h3><ol class="pasos"><li><b>Parches:</b> cuadros de 32x32, uno cada 16 px</li><li><b>Etiqueta:</b> alterado si cae completo en la región; natural si no toca nada</li><li><b>Rasgos:</b> nitidez (Laplaciano), bordes, zonas planas, cuadrícula y residuo frente a la mediana</li><li><b>Bosque 1:</b> decide alterado o natural; 218.743 parches alterados y 179.880 naturales</li><li><b>Bosque 2:</b> decide el tipo de cada zona, con unas 530 regiones por tipo</li><li><b>Umbral:</b> 0,95, elegido con las fotos 1 a 150 de validación</li><li><b>Resultado:</b> recall 0,65, precisión 0,60 y tipo correcto 0,96</li></ol></div>
+  </div>
+  <p class="pie">Las reglas no se entrenan: sus umbrales se ajustaron en validación. Mandan en pixelado y tapado, y el bosque completa el desenfoque y el ruido.</p>
+  <aside class="notas"><h3>Notas para quien expone</h3>
+    <p>Bosque 1: 150 árboles; bosque 2: 300 árboles. Se entrenó con 1.500 de las 3.000 fotos. No se compararon otros tipos de modelo para el revisor.</p></aside>
+</section>
+
+<section class="tab" id="tab-arq-revisor" data-grupo="Revisor (bonus)" data-titulo="Cómo decide el revisor">
+  <!-- PARTE DE: [nombre], ~40 s -->
+  <p class="etiqueta">Revisor: arquitectura</p>
   <h2>Cómo decide el revisor</h2>
   <svg class="diagrama" viewBox="0 0 900 250" role="img" aria-label="Cada parche pasa por reglas directas y por un clasificador entrenado; luego se combinan y se unen las zonas vecinas">
     <defs><marker id="pt" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 1l8 4-8 4z" fill="var(--verde)"/></marker></defs>
-    <g class="nodo"><rect x="10" y="95" width="150" height="60" rx="10"/><text x="85" y="122" text-anchor="middle">Un parche</text><text x="85" y="142" text-anchor="middle" class="sm">de 32 × 32 píxeles</text></g>
+    <g class="nodo"><rect x="10" y="95" width="150" height="60" rx="10"/><text x="85" y="122" text-anchor="middle">Un parche</text><text x="85" y="142" text-anchor="middle" class="sm">de 32x32 píxeles</text></g>
     <path d="M160 125 C 210 125 210 55 260 55" class="cx"/><path d="M160 125 C 210 125 210 195 260 195" class="cx"/>
     <g class="nodo v"><rect x="260" y="20" width="270" height="70" rx="10"/><text x="395" y="48" text-anchor="middle">Reglas directas</text><text x="395" y="70" text-anchor="middle" class="sm">pixelado y tapado: bloques planos</text></g>
     <g class="nodo v"><rect x="260" y="160" width="270" height="70" rx="10"/><text x="395" y="188" text-anchor="middle">Clasificador entrenado</text><text x="395" y="210" text-anchor="middle" class="sm">desenfoque y ruido: bordes y textura</text></g>
@@ -497,56 +585,78 @@ table.mc2{max-width:760px;font-size:calc(var(--t)*1.15)}
     <p>Nombres concretos, si los piden: reglas de píxeles (cuadrícula de bloques planos para el pixelado, componente plano grande para el tapado); bosque aleatorio sobre rasgos de bordes y textura (Laplaciano, gradientes, residuo de mediana).</p></aside>
 </section>
 
-<!-- ============================================================ LÍMITES -->
-<section class="tab" id="tab-limites" data-grupo="Límites" data-titulo="Lo que no hace bien">
-  <!-- PARTE DE: [nombre] · ~40 s -->
-  <p class="etiqueta">Límites y lo que falta</p>
-  <h2>Lo que no hace bien, y por qué</h2>
-  <ul class="grande">
-    <li><b>Faltan 2 de cada 10 caras principales:</b> recall de 0,80 a 0,82 (0,97 en FDDB)</li>
-    <li><b>Máximo 3 caras</b> y de 80 px o más: no sirve para multitudes</li>
-    <li><b>Cabezas muy inclinadas</b> fallan más; los giros de ±30° ayudan</li>
-    <li><b>≈ 1,2 s por detección;</b> el video sigue fluido (≈ 18 cuadros por segundo)</li>
-    <li><b>Revisor:</b> el desenfoque es su punto débil, da falsas alarmas y no conoce el mosaico</li>
-    <li><b>Revisor sin prueba final:</b> solo cifras de validación, con datos sintéticos (recall ≈ 0,65)</li>
-  </ul>
-  <aside class="notas"><h3>Notas para quien expone</h3>
-    <p>Decir la limitación y explicar por qué ocurre suma puntos: demuestra que se entiende el método. Los rostros girados se pueden mencionar también durante el demo. El mosaico se puede deshacer (la semilla es pública): es una demostración, no una protección.</p></aside>
-</section>
-
-<section class="tab" id="tab-limites-despues" data-grupo="Límites" data-titulo="Lo que haríamos después">
-  <!-- PARTE DE: [nombre] · ~20 s -->
-  <p class="etiqueta">Límites y lo que falta</p>
-  <h2>Lo que haríamos después</h2>
+<section class="tab" id="tab-modelos-matriz" data-grupo="Revisor (bonus)" data-titulo="Matriz de confusión">
+  <!-- PARTE DE: [nombre], ~1 min -->
+  <p class="etiqueta">Revisor: resultados</p>
+  <h2>Matriz de confusión del revisor</h2>
+  <table class="mc">
+    <tr><th></th><th>Dijo: desenfoque</th><th>Dijo: pixelado</th><th>Dijo: tapado</th><th>Dijo: ruido</th><th>Dijo: nada</th><th>Total</th></tr>
+    <tr><th class="fila">Real: desenfoque</th><td style="background:rgba(46,125,79,0.37);color:inherit">21</td><td class="mc0">0</td><td style="background:rgba(214,110,40,0.18);color:inherit">3</td><td class="mc0">0</td><td style="background:rgba(214,110,40,0.55);color:inherit">38</td><td class="tot">62</td></tr><tr><th class="fila">Real: pixelado</th><td class="mc0">0</td><td style="background:rgba(46,125,79,0.64);color:#fff">46</td><td class="mc0">0</td><td class="mc0">0</td><td style="background:rgba(214,110,40,0.22);color:inherit">7</td><td class="tot">53</td></tr><tr><th class="fila">Real: tapado</th><td style="background:rgba(214,110,40,0.16);color:inherit">1</td><td style="background:rgba(214,110,40,0.16);color:inherit">1</td><td style="background:rgba(46,125,79,0.51);color:inherit">34</td><td class="mc0">0</td><td style="background:rgba(214,110,40,0.4);color:inherit">24</td><td class="tot">60</td></tr><tr><th class="fila">Real: ruido</th><td class="mc0">0</td><td class="mc0">0</td><td style="background:rgba(214,110,40,0.16);color:inherit">1</td><td style="background:rgba(46,125,79,0.69);color:#fff">51</td><td style="background:rgba(214,110,40,0.31);color:inherit">15</td><td class="tot">67</td></tr><tr><th class="fila">Real: nada (falsa alarma)</th><td style="background:rgba(214,110,40,0.32);color:inherit">16</td><td style="background:rgba(214,110,40,0.29);color:inherit">13</td><td style="background:rgba(214,110,40,0.9);color:#fff">71</td><td style="background:rgba(214,110,40,0.21);color:inherit">6</td><td class="mc0">0</td><td class="tot">106</td></tr>
+  </table>
   <ul>
-    <li>Entrenar con caras de más tamaños de píxel, para fotos con mucha gente.</li>
-    <li>Medir el revisor con fotos de cámara anotadas, no solo con imágenes generadas, y repetir con varias semillas.</li>
-    <li>Ajustar la caja al contorno ovalado en el desenfoque y el tapado.</li>
-    <li>Integrar los puntos de la cara en la aplicación y hacer una prueba final del revisor.</li>
+    <li><b>Casi nunca confunde el tipo:</b> de las 158 zonas que encuentra, acierta el tipo en 152 (0,96).</li>
+    <li><b>Lo que más falla es no encontrar:</b> 84 de 242 zonas reales quedan sin detectar, sobre todo desenfoques (38 de 62).</li>
+    <li><b>Y las falsas alarmas:</b> 106 cajas sobran, 71 de ellas marcadas como tapado.</li>
   </ul>
+  <p class="pie">Imágenes 150 a 300 de validación (datos sintéticos, una sola semilla). Una zona cuenta como encontrada si la caja la cubre al menos a la mitad (IoU de 0,5 o más). Recall 0,65, precisión 0,60.</p>
+  <aside class="notas"><h3>Notas para quien expone</h3>
+    <p>Cómo leerla: cada fila es lo que de verdad se alteró y cada columna lo que dijo el revisor. La diagonal verde son los aciertos. La columna "no detectada" son zonas que el revisor no vio; la fila "falsa alarma" son cajas que marcó donde no había alteración.</p></aside>
 </section>
 
-<!-- ============================================================ DEMO -->
-<section class="tab" id="tab-demo" data-grupo="Demo" data-titulo="Antes de empezar">
-  <!-- PARTE DE: [nombre] · 2 a 3 min (más si el profesor da tiempo) -->
-  <p class="etiqueta">Demo</p>
+<section class="tab" id="tab-modelos-matriz-grande" data-grupo="Revisor (bonus)" data-titulo="Matriz: zonas de 100 px o más">
+  <!-- PARTE DE: [nombre], ~1 min -->
+  <p class="etiqueta">Revisor: resultados</p>
+  <h2>Matriz de confusión: zonas de 100 px o más</h2>
+  <table class="mc">
+    <tr><th></th><th>Dijo: desenfoque</th><th>Dijo: pixelado</th><th>Dijo: tapado</th><th>Dijo: ruido</th><th>Dijo: nada</th><th>Total</th></tr>
+    <tr><th class="fila">Real: desenfoque</th><td style="background:rgba(46,125,79,0.35);color:inherit">38</td><td class="mc0">0</td><td style="background:rgba(214,110,40,0.16);color:inherit">3</td><td style="background:rgba(214,110,40,0.15);color:inherit">1</td><td style="background:rgba(214,110,40,0.21);color:inherit">16</td><td class="tot">58</td></tr><tr><th class="fila">Real: pixelado</th><td class="mc0">0</td><td style="background:rgba(46,125,79,0.41);color:inherit">68</td><td class="mc0">0</td><td class="mc0">0</td><td style="background:rgba(214,110,40,0.17);color:inherit">5</td><td class="tot">73</td></tr><tr><th class="fila">Real: tapado</th><td style="background:rgba(214,110,40,0.15);color:inherit">1</td><td style="background:rgba(214,110,40,0.15);color:inherit">1</td><td style="background:rgba(46,125,79,0.35);color:inherit">42</td><td class="mc0">0</td><td style="background:rgba(214,110,40,0.18);color:inherit">8</td><td class="tot">52</td></tr><tr><th class="fila">Real: ruido</th><td class="mc0">0</td><td class="mc0">0</td><td class="mc0">0</td><td style="background:rgba(46,125,79,0.35);color:inherit">37</td><td style="background:rgba(214,110,40,0.16);color:inherit">2</td><td class="tot">39</td></tr><tr><th class="fila">Real: nada (falsa alarma)</th><td style="background:rgba(214,110,40,0.33);color:inherit">48</td><td style="background:rgba(214,110,40,0.38);color:inherit">61</td><td style="background:rgba(214,110,40,0.9);color:#fff">199</td><td style="background:rgba(214,110,40,0.22);color:inherit">18</td><td class="mc0">0</td><td class="tot">326</td></tr>
+  </table>
+  <ul>
+    <li><b>Encuentra 191 de 222 zonas (86 %)</b> y acierta el tipo en 185 de ellas (0,97). Los desenfoques suben de 42 % a 72 %.</li>
+    <li><b>Las zonas chicas casi no se ven</b> y pesan mucho en la matriz anterior. La app solo esconde la cara principal (96 px o más), así que sus zonas miden cerca de 100 px o más.</li>
+    <li><b>Lo que sigue mal son las falsas alarmas:</b> 326 cajas sobran, 199 de ellas como tapado.</li>
+  </ul>
+  <p class="pie">Imágenes 150 a 600 de validación (datos sintéticos, una sola semilla). Se cuentan solo las zonas reales con lado menor de 100 px o más; las cajas sobre zonas más chicas no se cuentan ni como acierto ni como falsa alarma.</p>
+  <aside class="notas"><h3>Notas para quien expone</h3>
+    <p>Esta matriz no esconde el problema: es la misma medición, pero separando las caras pequeñas de fondo (que la app nunca esconde) de la cara principal. Las falsas alarmas se cuentan todas, también en esta matriz. Se probó además buscar la huella del reescalado del desenfoque (período de 4 píxeles) y no separó (AUC 0,55).</p></aside>
+</section>
+
+<!-- ============================================================ CIERRE -->
+<section class="tab" id="tab-aprendimos" data-grupo="Cierre" data-titulo="Lo que aprendimos">
+  <!-- PARTE DE: [nombre] · ~1 min -->
+  <p class="etiqueta">Cierre</p>
+  <h2>Lo que aprendimos y lo que haríamos después</h2>
+  <div class="dos">
+    <ol class="aprendizajes">
+      <li><b>La combinación gana a cualquier método solo.</b> Llega a 0,80 a 0,82 de la cara principal solo con métodos clásicos.</li>
+      <li><b>El protocolo de datos pesa tanto como el modelo.</b> Validación y prueba quedaron a 1 punto de diferencia.</li>
+      <li><b>Las mejoras se agotan rápido.</b> Después de la fusión y los giros, lo demás aportó dentro del margen.</li>
+      <li><b>En el revisor (bonus), reglas donde hay estructura.</b> El pixelado se reconoce con reglas; el desenfoque sigue siendo el límite.</li>
+    </ol>
+    <div class="tarjeta"><h3>Siguientes pasos</h3><ul><li>Entrenar con caras pequeñas, para fotos con mucha gente.</li><li>Medir el revisor con fotos reales de cámara y varias semillas.</li><li>Ajustar la caja al contorno ovalado.</li></ul></div>
+  </div>
+</section>
+
+<section class="tab" id="tab-demo" data-grupo="Cierre" data-titulo="Antes de empezar">
+  <!-- PARTE DE: [nombre], 2 a 3 min (más si el profesor da tiempo) -->
+  <p class="etiqueta">Cierre: demo</p>
   <h2>La aplicación en vivo</h2>
   <p class="sub">Corre en el computador de quien presenta y se muestra en la siguiente diapositiva.</p>
   <h3>Guion de la demo</h3>
   <ol>
     <li>La cámara encuentra la cara principal.</li>
-    <li>Aplicar un efecto (desenfoque, pixelado, mosaico, tapado o ruido) y capturar.</li>
+    <li>Aplicar un efecto y capturar.</li>
     <li>Mostrar el panel de calidad: nitidez y brillo de la cara.</li>
-    <li>«Comprobar metadatos»: el JPG no dice dónde está la transformación.</li>
-    <li>«Reconocer transformación»: el revisor marca la zona y el tipo.</li>
+    <li>"Comprobar metadatos": el JPG no dice dónde está la transformación.</li>
+    <li>Bonus, "Reconocer transformación": el revisor marca la zona y el tipo.</li>
     <li>Inclinar la cabeza para mostrar los rostros girados (el límite que vimos).</li>
   </ol>
-  <div class="pendiente"><b>Antes de presentar:</b> encender la app con <code>.venv/bin/python src/app_blur.py</code> (queda en <code>http://127.0.0.1:8765</code>). Plan B si falla la cámara: usar capturas que ya hayas guardado (no subirlas al repositorio).</div>
+  <div class="pendiente"><b>Antes de presentar:</b> encender la app en el computador de quien presenta. Plan B si falla la cámara: usar capturas que ya hayas guardado (no subirlas al repositorio).</div>
   <aside class="notas"><h3>Notas para quien expone</h3>
-    <p>El demo es el mejor resultado y va al final; nadie se queja si se alarga. La app solo escucha en 127.0.0.1: nadie más puede verla. Si el marco sale en blanco, usar «Abrir en otra pestaña».</p></aside>
+    <p>El demo es el mejor resultado y va al final; nadie se queja si se alarga. La app solo escucha en 127.0.0.1: nadie más puede verla. Se enciende con .venv/bin/python src/app_blur.py y queda en http://127.0.0.1:8765. Si el marco sale en blanco, usar "Abrir en otra pestaña".</p></aside>
 </section>
 
-<section class="tab" id="tab-demo-app" data-grupo="Demo" data-titulo="La app">
+<section class="tab" id="tab-demo-app" data-grupo="Cierre" data-titulo="La app">
   <div class="botones">
     <button id="probar">Comprobar si la app está encendida</button>
     <a id="abrir" href="http://127.0.0.1:8765/" target="_blank" rel="noopener">Abrir en otra pestaña</a>
