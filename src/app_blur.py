@@ -264,10 +264,14 @@ label{display:flex;gap:10px;align-items:center;padding:8px 0;cursor:pointer}inpu
 .num{font-size:34px;font-weight:600}button{width:100%;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;cursor:pointer;margin-top:8px}
 button:hover{border-color:var(--acc)}#err{color:#c0392b;margin-top:8px}
 .video{position:relative}
+.izq{min-width:0}.acciones{display:flex;gap:8px}.acciones button{flex:1}
 #aviso{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:24px;background:#111;color:#f1f0ea;font-size:22px;line-height:1.4}
 #aviso small{display:block;margin-top:8px;font-size:15px;color:#b8b6ad}
 </style></head><body><main>
-<div class="video"><img id="vid" src="/video" alt="Video con blur"><div id="aviso" role="status" aria-live="polite"></div></div>
+<div class="izq"><div class="video"><img id="vid" src="/video" alt="Video con blur"><div id="aviso" role="status" aria-live="polite"></div></div>
+<div class="acciones"><button id="cap">Guardar captura</button>
+<button id="sig" style="display:none;background:var(--acc);color:#fff;border-color:var(--acc);font-weight:600">Siguiente: reconocer transformación →</button></div>
+<small id="msg"></small><div id="err"></div></div>
 <aside>
 <h1>Desenfoque de privacidad</h1>
 <h2>Esconder</h2>
@@ -287,10 +291,7 @@ button:hover{border-color:var(--acc)}#err{color:#c0392b;margin-top:8px}
 <h2>Detectado ahora</h2>
 <div><span class="num" id="n">0</span> <span>caras</span> · <small id="fps"></small></div>
 <h2>Calidad</h2>
-<ul id="cal" style="margin:0;padding-left:18px;line-height:1.45;height:calc(3*1.45em);overflow:hidden"><li>—</li></ul>
-<button id="cap">Guardar captura</button><small id="msg"></small>
-<button id="sig" style="display:none;background:var(--acc);color:#fff;border-color:var(--acc);font-weight:600">Siguiente: reconocer transformación →</button>
-<div id="err"></div>
+<ul id="cal" style="margin:0;padding-left:18px"><li>—</li></ul>
 </aside></main>
 <section id="p2" style="display:none;max-width:1280px;margin:0 auto;padding:16px">
 <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px">
@@ -334,7 +335,7 @@ catch(e){$('estado2').textContent='Error: '+e}$('rec').disabled=false}
 let estaba='ok';
 function aviso(t,peq){const a=$('aviso');if(!t){a.style.display='none';return}a.innerHTML='<div>'+t+(peq?'<small>'+peq+'</small>':'')+'</div>';a.style.display='flex'}
 const num=(v,d)=>(+v).toFixed(d).replace('.',',');
-function panelCalidad(e){const ul=$('cal');ul.textContent='';const li=t=>{const x=document.createElement('li');x.textContent=t;x.style.whiteSpace='nowrap';x.style.overflow='hidden';x.style.textOverflow='ellipsis';ul.appendChild(x)};   // D23: «—» sin caras o sin cámara
+function panelCalidad(e){const ul=$('cal');ul.textContent='';const li=t=>{const x=document.createElement('li');x.textContent=t;ul.appendChild(x)};   // D23: «—» sin caras o sin cámara
 if(!e){li('—');return}if(!e.calidad_activa){li('Calidad apagada');return}if(e.camara!=='ok'||!e.calidad||!e.calidad.length){li('—');return}
 e.calidad.forEach((c,i)=>li('Cara '+(i+1)+': nitidez '+num(c.nitidez,1)+' · brillo '+num(c.brillo,0)+' · '+c.alto_cara+' px'))}
 setInterval(async()=>{let e;try{e=await (await fetch('/estado',{cache:'no-store'})).json()}catch(_){panelCalidad(null);estaba='apagada';aviso('La aplicación está apagada.','Enciéndela para volver a ver el video.');return}
