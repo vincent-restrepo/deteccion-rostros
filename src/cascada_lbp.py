@@ -200,7 +200,7 @@ def _minar(args):
     random.Random(sem).shuffle(idx); out = []
     for i in idx[:maximo]:
         l, ox, oy = niv[i]; out.append(imgs[l][oy:oy + VENT, ox:ox + VENT].copy())
-    return out, len(base), len(idx)
+    return out, len(r[1]), len(idx)   # r[1] = base: una entrada por ventana revisada
 
 
 def _histogramas(X, w, nP, bloque=400):
