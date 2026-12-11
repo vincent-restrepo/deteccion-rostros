@@ -13,7 +13,7 @@ Se pasa una diapositiva a la vez. Arriba se ve el **tema** (uno por persona) y �
 | Los datos | Los cinco datasets, por qué cinco, cómo se trataron, división sin fuga y prueba externa | [por definir] |
 | Modelos y métricas | Qué modelos usamos, por qué, métricas y cómo se optimizaron | [por definir] |
 | Transformaciones | Foto y fórmula de pixelado, desenfoque, tapado y ruido; cómo se generan las alteradas | [por definir] |
-| Arquitectura | Parte A (encontrar la cara), parte B (encontrar la alteración) y diagrama de proceso | [por definir] |
+| Arquitectura | Cómo decide el revisor (la vista general de las dos partes está en la última diapositiva de Transformaciones) | [por definir] |
 | Límites | Por qué no detecta bien fotos grupales ni rostros girados; qué falta | [por definir] |
 | Demo | La app en vivo (al final) | [por definir] |
 
