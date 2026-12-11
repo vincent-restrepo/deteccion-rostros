@@ -21,5 +21,8 @@ salidas_demo/
 # Candidatas de E11 (se regeneran con src/verificador.py)
 datos/*.pkl
 
+# Cajas predichas de la prueba final (E51); el resumen y el log crudo sí van en borradores/
+datos/prueba_final/
+
 # Herramienta local de pruebas de interfaz
 .playwright-cli/

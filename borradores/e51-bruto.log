@@ -1,0 +1,238 @@
+=== E51 inicio 2026-12-06T16:47:12 · PROCESOS_EVAL=3, prioridad baja, ANCHO_EVAL=800 · rama trabajo/prueba-final 00cafb1
+=== detectar todos haar_0grados todas · 2026-12-06T16:47:12
+wider_test haar_0grados: 1931 imágenes (todas), ya hechas 0, faltan 1931
+  200/1931  0.4 min
+  400/1931  0.6 min
+  600/1931  0.9 min
+  800/1931  1.2 min
+  1000/1931  1.7 min
+  1200/1931  2.0 min
+  1400/1931  2.3 min
+  1600/1931  2.6 min
+  1800/1931  2.9 min
+wider_test haar_0grados: listo en 3.1 min; ilegibles 0
+openimages_test haar_0grados: 2494 imágenes (todas), ya hechas 0, faltan 2494
+  200/2494  0.3 min
+  400/2494  0.6 min
+  600/2494  0.8 min
+  800/2494  1.1 min
+  1000/2494  1.3 min
+  1200/2494  1.6 min
+  1400/2494  1.8 min
+  1600/2494  2.1 min
+  1800/2494  2.3 min
+  2000/2494  2.6 min
+  2200/2494  2.8 min
+  2400/2494  3.1 min
+openimages_test haar_0grados: listo en 3.2 min; ilegibles 0
+wider_val_oficial haar_0grados: 3203 imágenes (todas), ya hechas 0, faltan 3203
+  200/3203  0.3 min
+  400/3203  0.6 min
+  600/3203  0.8 min
+  800/3203  1.1 min
+  1000/3203  1.4 min
+  1200/3203  1.7 min
+  1400/3203  2.0 min
+  1600/3203  2.3 min
+  1800/3203  2.6 min
+  2000/3203  2.8 min
+  2200/3203  3.1 min
+  2400/3203  3.4 min
+  2600/3203  3.7 min
+  2800/3203  3.9 min
+  3000/3203  4.2 min
+  3200/3203  4.5 min
+wider_val_oficial haar_0grados: listo en 4.5 min; ilegibles 0
+fddb haar_0grados: 2835 imágenes (todas), ya hechas 0, faltan 2835
+  200/2835  0.1 min
+  400/2835  0.2 min
+  600/2835  0.2 min
+  800/2835  0.3 min
+  1000/2835  0.4 min
+  1200/2835  0.5 min
+  1400/2835  0.5 min
+  1600/2835  0.6 min
+  1800/2835  0.7 min
+  2000/2835  0.8 min
+  2200/2835  0.8 min
+  2400/2835  0.9 min
+  2600/2835  1.0 min
+  2800/2835  1.1 min
+fddb haar_0grados: listo en 1.1 min; ilegibles 0
+=== detectar todos dlib_x0 todas · 2026-12-06T16:59:06
+wider_test dlib_x0: 1931 imágenes (todas), ya hechas 0, faltan 1931
+  200/1931  0.1 min
+  400/1931  0.2 min
+  600/1931  0.3 min
+  800/1931  0.3 min
+  1000/1931  0.4 min
+  1200/1931  0.5 min
+  1400/1931  0.6 min
+  1600/1931  0.6 min
+  1800/1931  0.7 min
+wider_test dlib_x0: listo en 0.8 min; ilegibles 0
+openimages_test dlib_x0: 2494 imágenes (todas), ya hechas 0, faltan 2494
+  200/2494  0.1 min
+  400/2494  0.2 min
+  600/2494  0.3 min
+  800/2494  0.3 min
+  1000/2494  0.4 min
+  1200/2494  0.5 min
+  1400/2494  0.6 min
+  1600/2494  0.6 min
+  1800/2494  0.7 min
+  2000/2494  0.8 min
+  2200/2494  0.9 min
+  2400/2494  1.0 min
+openimages_test dlib_x0: listo en 1.0 min; ilegibles 0
+wider_val_oficial dlib_x0: 3203 imágenes (todas), ya hechas 0, faltan 3203
+  200/3203  0.1 min
+  400/3203  0.2 min
+  600/3203  0.3 min
+  800/3203  0.3 min
+  1000/3203  0.4 min
+  1200/3203  0.5 min
+  1400/3203  0.6 min
+  1600/3203  0.7 min
+  1800/3203  0.7 min
+  2000/3203  0.8 min
+  2200/3203  0.9 min
+  2400/3203  1.0 min
+  2600/3203  1.1 min
+  2800/3203  1.2 min
+  3000/3203  1.2 min
+  3200/3203  1.3 min
+wider_val_oficial dlib_x0: listo en 1.3 min; ilegibles 0
+fddb dlib_x0: 2835 imágenes (todas), ya hechas 0, faltan 2835
+  200/2835  0.0 min
+  400/2835  0.1 min
+  600/2835  0.1 min
+  800/2835  0.1 min
+  1000/2835  0.1 min
+  1200/2835  0.2 min
+  1400/2835  0.2 min
+  1600/2835  0.2 min
+  1800/2835  0.2 min
+  2000/2835  0.3 min
+  2200/2835  0.3 min
+  2400/2835  0.3 min
+  2600/2835  0.3 min
+  2800/2835  0.4 min
+fddb dlib_x0: listo en 0.4 min; ilegibles 0
+=== detectar todos fusionlbpgiros30_t0.1 todas · 2026-12-06T17:02:36
+wider_test fusionlbpgiros30_t0.1: 1931 imágenes (todas), ya hechas 0, faltan 1931
+  200/1931  2.4 min
+  400/1931  4.4 min
+  600/1931  6.5 min
+  800/1931  8.7 min
+  1000/1931  10.5 min
+  1200/1931  12.5 min
+  1400/1931  14.5 min
+  1600/1931  16.4 min
+  1800/1931  18.2 min
+wider_test fusionlbpgiros30_t0.1: listo en 19.4 min; ilegibles 0
+openimages_test fusionlbpgiros30_t0.1: 2494 imágenes (todas), ya hechas 0, faltan 2494
+  200/2494  2.0 min
+  400/2494  3.9 min
+  600/2494  5.6 min
+  800/2494  7.5 min
+  1000/2494  9.3 min
+  1200/2494  11.2 min
+  1400/2494  13.0 min
+  1600/2494  14.8 min
+  1800/2494  16.6 min
+  2000/2494  18.5 min
+  2200/2494  20.5 min
+  2400/2494  22.5 min
+openimages_test fusionlbpgiros30_t0.1: listo en 23.3 min; ilegibles 0
+wider_val_oficial fusionlbpgiros30_t0.1: 3203 imágenes (todas), ya hechas 0, faltan 3203
+  200/3203  2.0 min
+  400/3203  3.8 min
+  600/3203  5.9 min
+  800/3203  7.9 min
+  1000/3203  9.8 min
+  1200/3203  11.7 min
+  1400/3203  13.6 min
+  1600/3203  15.6 min
+  1800/3203  17.7 min
+  2000/3203  20.4 min
+  2200/3203  23.0 min
+  2400/3203  25.6 min
+  2600/3203  27.9 min
+  2800/3203  30.2 min
+  3000/3203  32.4 min
+  3200/3203  34.7 min
+wider_val_oficial fusionlbpgiros30_t0.1: listo en 34.7 min; ilegibles 0
+fddb fusionlbpgiros30_t0.1: 2835 imágenes (todas), ya hechas 0, faltan 2835
+  200/2835  0.7 min
+  400/2835  1.3 min
+  600/2835  1.9 min
+  800/2835  2.6 min
+  1000/2835  3.2 min
+  1200/2835  3.8 min
+  1400/2835  4.4 min
+  1600/2835  5.0 min
+  1800/2835  5.6 min
+  2000/2835  6.2 min
+  2200/2835  7.0 min
+  2400/2835  8.0 min
+  2600/2835  8.9 min
+  2800/2835  10.0 min
+fddb fusionlbpgiros30_t0.1: listo en 10.2 min; ilegibles 0
+=== detectar todos fusionrapido_t0.1 principal · 2026-12-06T18:30:15
+wider_test fusionrapido_t0.1: 800 imágenes (principal), ya hechas 0, faltan 800
+  200/800  2.9 min
+  400/800  5.1 min
+  600/800  7.1 min
+  800/800  8.7 min
+wider_test fusionrapido_t0.1: listo en 8.7 min; ilegibles 0
+openimages_test fusionrapido_t0.1: 1607 imágenes (principal), ya hechas 0, faltan 1607
+  200/1607  1.7 min
+  400/1607  3.3 min
+  600/1607  5.0 min
+  800/1607  6.6 min
+  1000/1607  8.1 min
+  1200/1607  10.0 min
+  1400/1607  11.6 min
+  1600/1607  13.1 min
+openimages_test fusionrapido_t0.1: listo en 13.1 min; ilegibles 0
+wider_val_oficial fusionrapido_t0.1: 1288 imágenes (principal), ya hechas 0, faltan 1288
+  200/1288  1.9 min
+  400/1288  3.9 min
+  600/1288  5.5 min
+  800/1288  6.9 min
+  1000/1288  8.5 min
+  1200/1288  10.7 min
+wider_val_oficial fusionrapido_t0.1: listo en 11.5 min; ilegibles 0
+fddb fusionrapido_t0.1: 2524 imágenes (principal), ya hechas 0, faltan 2524
+  200/2524  0.5 min
+  400/2524  0.8 min
+  600/2524  1.2 min
+  800/2524  1.6 min
+  1000/2524  2.1 min
+  1200/2524  2.5 min
+  1400/2524  2.8 min
+  1600/2524  3.2 min
+  1800/2524  3.6 min
+  2000/2524  75.7 min
+  2200/2524  76.1 min
+  2400/2524  76.4 min
+fddb fusionrapido_t0.1: listo en 76.7 min; ilegibles 0
+=== resumir · 2026-12-06T20:20:18
+haar_0grados wider_test {"D13": {"imagenes": 800, "recall_principal": 0.601, "recall_secundarias": 0.52, "recall_secundarias_48_96": 0.461, "recall_secundarias_96": 0.536, "fp_por_imagen": 0.365, "precision": 0.694, "seg_por_imagen_deteccion": 0.258}, "D1": {"imagenes": 1931, "caras_48_o_mas": 4600, "recall": 0.499, "precision": 0.766, "recall_48_96": 0.456, "recall_96": 0.568, "fp_por_imagen": 0.363}}
+haar_0grados openimages_test {"D13": {"imagenes": 1607, "recall_principal": 0.519, "recall_secundarias": 0.518, "recall_secundarias_48_96": 0.399, "recall_secundarias_96": 0.545, "fp_por_imagen": 0.357, "precision": 0.69, "seg_por_imagen_deteccion": 0.206}, "D1": {"imagenes": 2494, "caras_48_o_mas": 5936, "recall": 0.487, "precision": 0.748, "recall_48_96": 0.451, "recall_96": 0.511, "fp_por_imagen": 0.391}}
+haar_0grados wider_val_oficial {"D13": {"imagenes": 1288, "recall_principal": 0.59, "recall_secundarias": 0.5, "recall_secundarias_48_96": 0.393, "recall_secundarias_96": 0.531, "fp_por_imagen": 0.4, "precision": 0.665, "seg_por_imagen_deteccion": 0.249}, "D1": {"imagenes": 3203, "caras_48_o_mas": 7710, "recall": 0.473, "precision": 0.755, "recall_48_96": 0.436, "recall_96": 0.535, "fp_por_imagen": 0.369}}
+haar_0grados fddb {"D13": {"imagenes": 2524, "recall_principal": 0.865, "recall_secundarias": 0.617, "recall_secundarias_48_96": 0.469, "recall_secundarias_96": 0.671, "fp_por_imagen": 0.165, "precision": 0.873, "seg_por_imagen_deteccion": 0.062}, "D1": {"imagenes": 2835, "caras_48_o_mas": 4767, "recall": 0.739, "precision": 0.876, "recall_48_96": 0.487, "recall_96": 0.8, "fp_por_imagen": 0.176}}
+dlib_x0 wider_test {"D13": {"imagenes": 800, "recall_principal": 0.65, "recall_secundarias": 0.471, "recall_secundarias_48_96": 0.158, "recall_secundarias_96": 0.558, "fp_por_imagen": 0.036, "precision": 0.959, "seg_por_imagen_deteccion": 0.068}, "D1": {"imagenes": 1931, "caras_48_o_mas": 4600, "recall": 0.256, "precision": 0.951, "recall_48_96": 0.043, "recall_96": 0.602, "fp_por_imagen": 0.032}}
+dlib_x0 openimages_test {"D13": {"imagenes": 1607, "recall_principal": 0.606, "recall_secundarias": 0.522, "recall_secundarias_48_96": 0.15, "recall_secundarias_96": 0.604, "fp_por_imagen": 0.037, "precision": 0.959, "seg_por_imagen_deteccion": 0.06}, "D1": {"imagenes": 2494, "caras_48_o_mas": 5936, "recall": 0.384, "precision": 0.956, "recall_48_96": 0.092, "recall_96": 0.579, "fp_por_imagen": 0.043}}
+dlib_x0 wider_val_oficial {"D13": {"imagenes": 1288, "recall_principal": 0.634, "recall_secundarias": 0.492, "recall_secundarias_48_96": 0.171, "recall_secundarias_96": 0.586, "fp_por_imagen": 0.033, "precision": 0.961, "seg_por_imagen_deteccion": 0.072}, "D1": {"imagenes": 3203, "caras_48_o_mas": 7710, "recall": 0.243, "precision": 0.956, "recall_48_96": 0.047, "recall_96": 0.572, "fp_por_imagen": 0.027}}
+dlib_x0 fddb {"D13": {"imagenes": 2524, "recall_principal": 0.848, "recall_secundarias": 0.576, "recall_secundarias_48_96": 0.301, "recall_secundarias_96": 0.678, "fp_por_imagen": 0.134, "precision": 0.891, "seg_por_imagen_deteccion": 0.02}, "D1": {"imagenes": 2835, "caras_48_o_mas": 4767, "recall": 0.687, "precision": 0.897, "recall_48_96": 0.241, "recall_96": 0.794, "fp_por_imagen": 0.133}}
+fusionlbpgiros30_t0.1 wider_test {"D13": {"imagenes": 800, "recall_principal": 0.823, "recall_secundarias": 0.723, "recall_secundarias_48_96": 0.632, "recall_secundarias_96": 0.748, "fp_por_imagen": 0.304, "precision": 0.789, "seg_por_imagen_deteccion": 2.048}, "D1": {"imagenes": 1931, "caras_48_o_mas": 4600, "recall": 0.435, "precision": 0.738, "recall_48_96": 0.277, "recall_96": 0.694, "fp_por_imagen": 0.368}}
+fusionlbpgiros30_t0.1 openimages_test {"D13": {"imagenes": 1607, "recall_principal": 0.798, "recall_secundarias": 0.708, "recall_secundarias_48_96": 0.49, "recall_secundarias_96": 0.756, "fp_por_imagen": 0.325, "precision": 0.783, "seg_por_imagen_deteccion": 1.696}, "D1": {"imagenes": 2494, "caras_48_o_mas": 5936, "recall": 0.566, "precision": 0.813, "recall_48_96": 0.344, "recall_96": 0.714, "fp_por_imagen": 0.309}}
+fusionlbpgiros30_t0.1 wider_val_oficial {"D13": {"imagenes": 1288, "recall_principal": 0.804, "recall_secundarias": 0.715, "recall_secundarias_48_96": 0.479, "recall_secundarias_96": 0.784, "fp_por_imagen": 0.311, "precision": 0.778, "seg_por_imagen_deteccion": 2.269}, "D1": {"imagenes": 3203, "caras_48_o_mas": 7710, "recall": 0.442, "precision": 0.741, "recall_48_96": 0.296, "recall_96": 0.688, "fp_por_imagen": 0.372}}
+fusionlbpgiros30_t0.1 fddb {"D13": {"imagenes": 2524, "recall_principal": 0.973, "recall_secundarias": 0.788, "recall_secundarias_48_96": 0.622, "recall_secundarias_96": 0.849, "fp_por_imagen": 0.13, "precision": 0.909, "seg_por_imagen_deteccion": 0.642}, "D1": {"imagenes": 2835, "caras_48_o_mas": 4767, "recall": 0.837, "precision": 0.918, "recall_48_96": 0.509, "recall_96": 0.916, "fp_por_imagen": 0.126}}
+fusionrapido_t0.1 wider_test {"D13": {"imagenes": 800, "recall_principal": 0.796, "recall_secundarias": 0.691, "recall_secundarias_48_96": 0.592, "recall_secundarias_96": 0.719, "fp_por_imagen": 0.282, "precision": 0.795, "seg_por_imagen_deteccion": 1.913}, "D1": {"imagenes": 800, "caras_48_o_mas": 1150, "recall": 0.764, "precision": 0.795, "recall_48_96": 0.592, "recall_96": 0.777, "fp_por_imagen": 0.282}}
+fusionrapido_t0.1 openimages_test {"D13": {"imagenes": 1607, "recall_principal": 0.78, "recall_secundarias": 0.686, "recall_secundarias_48_96": 0.464, "recall_secundarias_96": 0.736, "fp_por_imagen": 0.286, "precision": 0.8, "seg_por_imagen_deteccion": 1.435}, "D1": {"imagenes": 1607, "caras_48_o_mas": 2452, "recall": 0.748, "precision": 0.799, "recall_48_96": 0.464, "recall_96": 0.766, "fp_por_imagen": 0.286}}
+fusionrapido_t0.1 wider_val_oficial {"D13": {"imagenes": 1288, "recall_principal": 0.795, "recall_secundarias": 0.69, "recall_secundarias_48_96": 0.47, "recall_secundarias_96": 0.754, "fp_por_imagen": 0.322, "precision": 0.769, "seg_por_imagen_deteccion": 1.571}, "D1": {"imagenes": 1288, "caras_48_o_mas": 1808, "recall": 0.765, "precision": 0.769, "recall_48_96": 0.47, "recall_96": 0.785, "fp_por_imagen": 0.322}}
+fusionrapido_t0.1 fddb {"D13": {"imagenes": 2524, "recall_principal": 0.959, "recall_secundarias": 0.767, "recall_secundarias_48_96": 0.605, "recall_secundarias_96": 0.827, "fp_por_imagen": 0.163, "precision": 0.887, "seg_por_imagen_deteccion": 5.461}, "D1": {"imagenes": 2524, "caras_48_o_mas": 3586, "recall": 0.902, "precision": 0.887, "recall_48_96": 0.605, "recall_96": 0.928, "fp_por_imagen": 0.163}}
+=== E51 fin 2026-12-06T20:20:28

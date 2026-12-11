@@ -557,3 +557,75 @@ Con las mismas 150 fotos y buscando la mejor coincidencia por etiqueta real (sin
 - Resultado en la app: 90 fotos, con 40 desenfoques (13 óvalos), 25 tapados (9 óvalos) y 25 intactas. Cajas falsas 120 → 83 (1,333 → 0,922 por foto), todas las descartadas tenían etiqueta de tapado (81 → 44). Fotos intactas con alarma 9/25 → 8/25. Desenfoques correctos 30/40 → 30/40, con 9/13 óvalos correctos en ambos casos. Tapados correctos 22/25 → 18/25.
 - Conclusión: el descenso de falsas se repite en escenas externas, pero se pierden cuatro tapados correctos y no se reproduce la mejora de desenfoque. La variante sigue siendo opcional y no se ajustaron umbrales con esta muestra. Las ediciones se aplicaron a una cara por foto, con un solo sorteo; quedaron fuera pixelado y ruido como ediciones reales.
 - Salida cruda en `borradores/e48-bruto.log`. Las utilidades locales de selección y evaluación son `preparar_open_images_e37.py` y `evaluar_open_images_e37.py` en la carpeta de trabajo de la sesión.
+
+## E51 · 2026-12-06 · Prueba final del detector de la app (siete fuentes) — plan, antes de correr
+(E49 y E50 son del punto 5, D23.)
+- **Pregunta:** ¿cuánto encuentra el detector de la app en datos que nunca se usaron, por conjunto, y cuánto se aleja de lo medido en validación (recall de la cara principal 0,812 / 0,813 con 0,31 / 0,30 falsos positivos por imagen en WIDER / Open Images, E41)? Es una medición, no una elección: **no se cambia nada después de ver el resultado**, y se reporta tal como salga.
+- **Modelo congelado (D22):** `modelos/fusion_lbp_giros30.pkl`, que reúne siete fuentes: dlib, dlib ±30°, Haar frontal, Haar de perfil, HOG+SVM y la cascada LBP propia con cara mínima de 80 px. Umbral 0,1 y máximo 3 caras, como en la app. Para la trazabilidad, los primeros 16 caracteres del SHA-256 de cada archivo usado: `fusion_lbp_giros30.pkl` a83dcf4a54d4e7e1, `cascada_lbp.pkl` a4fecc0ddfdb010d, `hogsvm_cara.npz` 92b44f17fe95d59e, `datos/correccion_cajas.json` 01279a70918dc1c6, y para la línea base `fusion_rapido.pkl` 01e6bea579d65c36. Son los modelos de la máquina de Edgar (reconstruidos en E41).
+- **Líneas base, sobre las mismas imágenes:** `fusionrapido_t0.1` (el modelo anterior de la app), `dlib_x0` y `haar_0grados` (el método trivial).
+- **Datos:** los cuatro conjuntos reservados, cargados con `src/prueba_final.py` (detalle en `procesamiento-dataset.md`). Conteos de `prueba_final.py contar`, que solo lee las anotaciones y no corre ningún detector:
+
+  | Conjunto | Imágenes | Regla D13 (cara principal) | Regla D1 (al menos una cara) | Caras ≥ 48 px |
+  |---|---|---|---|---|
+  | `test` de WIDER (`division_wider.csv`) | 1.932 | 800 | 1.931 | 4.600 |
+  | `test` de Open Images (`division_openimages.csv`) | 2.494 | 1.607 | 2.494 | 5.936 |
+  | `WIDER_val` oficial sin las 19 repetidas (D14) | 3.207 | 1.288 | 3.203 | 7.710 |
+  | FDDB (las 2.835 anotadas) | 2.835 | 2.524 | 2.835 | 4.767 |
+
+- **Cómo se cuenta (igual que en validación):** imagen a 800 px de ancho e IoU ≥ 0,5. Con la regla D13 se toman las imágenes de 1 a 3 caras cuya cara mayor mide 96 px o más, y se reportan el recall de la cara principal, el recall de las caras secundarias de 48 px o más (en total, de 48 a 96 px y de 96 px o más), los falsos positivos por imagen, la precisión y los segundos por imagen; las cuentas son las de `evaluar_principal.py`. Con la regla D1 se toman todas las imágenes con al menos una cara, y solo cuentan las caras de 48 px o más (recall, precisión y recall por tamaño); las cuentas son las de `evaluar_caras.py`. Todo se reporta **por conjunto** y las dos reglas no se comparan entre sí.
+- **Qué se corre:** la regla D13 con los cuatro detectores; la regla D1 con el de la app, `dlib_x0` y `haar_0grados`. `fusion_rapido` solo entra en D13, por tiempo. Comandos, desde la raíz del repo, con `PROCESOS_EVAL=3` y prioridad baja:
+  `python src/prueba_final.py detectar todos <detector> <principal|todas> --confirmo-una-vez`, después `python src/prueba_final.py resumir <detectores>`. Las cajas quedan en `datos/prueba_final/` (fuera de git) y la salida de la consola en `borradores/e51-bruto.log`. Si se corta, se reanuda donde quedó; eso no cuenta como volver a correr.
+- **Tiempo estimado (sin medir en la prueba):** el detector de la app tardó entre 1,9 y 4,9 s por imagen y proceso con 3 procesos (ensayo de abajo y E41). Para las 6.219 imágenes de D13 serían entre 1,1 y 2,8 h; para las 10.463 de D1, entre 1,8 y 4,8 h. `fusion_rapido` tarda alrededor de un 35 % menos, y dlib y Haar son mucho más rápidos.
+- **Límites conocidos de antemano:** las cajas de FDDB vienen de elipses pasadas a rectángulos, con otra forma que las de WIDER y Open Images, y eso puede bajar el IoU. No se recalcula la corrección de cajas para FDDB, porque eso sería ajustar con la prueba. `WIDER_val` cuenta también las caras marcadas «invalid», igual que `wider-yolo`, que guarda 159.420 de las 159.424 cajas de `WIDER_train`, invalid incluidas. Con unas 800–2.500 imágenes por conjunto, el margen estadístico del recall de la cara principal es de unos ±1–2 puntos.
+- **Comprobación del código (2026-12-06, solo con `val`, no es la prueba):** `prueba_final.py ensayo 15 1 dlib_x0,fusionlbpgiros30_t0.1` y `evaluar_principal.py val 15 1` con los mismos dos detectores dan **las mismas cifras** en las 15 + 15 imágenes (por ejemplo, el de la app: recall de la principal 0,867 / 0,733, falsos positivos 0,467 / 0,6, precisión 0,75 / 0,625; solo cambian los segundos). La regla D1 se copió de `evaluar_caras.py`, pero no se comparó con él, porque ese script solo lee `wider-yolo`. Sin `--confirmo-una-vez`, `detectar` se niega a correr.
+- **Corrida (2026-12-06, de 16:47 a 20:20, 3 h 33 min; log `borradores/e51-bruto.log`):** una sola vez, en el orden del plan, sin cortes. Ninguna imagen ilegible. No se cambió nada después.
+- **Resultado, regla D13 (cara principal).** Tabla generada con `python src/prueba_final.py tabla` a partir de las cajas guardadas: una fila por conjunto y detector, una columna por métrica.
+
+  | Conjunto | Detector | Imágenes | Recall cara principal | Precisión (caras ≥ 48 px) | Recall (caras ≥ 48 px) | F1 (caras ≥ 48 px) | Falsos positivos por imagen |
+  |---|---|---:|---:|---:|---:|---:|---:|
+  | `test` WIDER | Haar 0° (trivial) | 800 | 0,601 | 0,694 | 0,577 | 0,630 | 0,365 |
+  | `test` WIDER | dlib ×0 | 800 | 0,650 | 0,959 | 0,596 | 0,735 | 0,036 |
+  | `test` WIDER | Combinado rápido (app anterior) | 800 | 0,796 | 0,795 | 0,764 | 0,780 | 0,282 |
+  | `test` WIDER | **App: 7 fuentes** | 800 | 0,823 | 0,789 | 0,792 | 0,791 | 0,304 |
+  | `test` Open Images | Haar 0° (trivial) | 1607 | 0,519 | 0,689 | 0,519 | 0,592 | 0,357 |
+  | `test` Open Images | dlib ×0 | 1607 | 0,606 | 0,959 | 0,577 | 0,721 | 0,037 |
+  | `test` Open Images | Combinado rápido (app anterior) | 1607 | 0,780 | 0,799 | 0,748 | 0,773 | 0,286 |
+  | `test` Open Images | **App: 7 fuentes** | 1607 | 0,798 | 0,783 | 0,767 | 0,775 | 0,325 |
+  | `WIDER_val` oficial | Haar 0° (trivial) | 1288 | 0,590 | 0,664 | 0,564 | 0,610 | 0,400 |
+  | `WIDER_val` oficial | dlib ×0 | 1288 | 0,634 | 0,961 | 0,593 | 0,734 | 0,033 |
+  | `WIDER_val` oficial | Combinado rápido (app anterior) | 1288 | 0,795 | 0,769 | 0,765 | 0,767 | 0,322 |
+  | `WIDER_val` oficial | **App: 7 fuentes** | 1288 | 0,804 | 0,778 | 0,779 | 0,779 | 0,311 |
+  | FDDB | Haar 0° (trivial) | 2524 | 0,865 | 0,872 | 0,791 | 0,830 | 0,165 |
+  | FDDB | dlib ×0 | 2524 | 0,848 | 0,891 | 0,767 | 0,825 | 0,134 |
+  | FDDB | Combinado rápido (app anterior) | 2524 | 0,959 | 0,887 | 0,902 | 0,895 | 0,163 |
+  | FDDB | **App: 7 fuentes** | 2524 | 0,973 | 0,909 | 0,918 | 0,914 | 0,130 |
+
+  Precisión, recall y F1 se calculan sobre todas las caras de 48 px o más de esas imágenes (la principal y las secundarias), con F1 = 2·TP / (2·TP + FP + FN). Si una predicción acierta una cara más chica, no se cuenta ni como acierto ni como error (D1). **El F1 se agregó después de ver los resultados**, a pedido del equipo para el informe. Sale de las mismas cajas, sin volver a correr nada, y no se usó para elegir ni ajustar nada. La precisión de esta tabla coincide con la de `evaluar_principal.py`, salvo en Haar, donde difiere en 0,001 (0,689 frente a 0,690 en Open Images y 0,664 frente a 0,665 en `WIDER_val`), porque esta cuenta no tiene en cuenta los aciertos a caras de menos de 48 px.
+  Recall de las caras secundarias de 48 px o más, en el mismo orden de conjuntos: Haar 0,520 / 0,518 / 0,500 / 0,617; dlib ×0 0,471 / 0,522 / 0,492 / 0,576; `fusion_rapido` 0,691 / 0,686 / 0,690 / 0,767; app 0,723 / 0,708 / 0,715 / 0,788.
+- **Resultado, regla D1 (todas las imágenes; solo cuentan las caras de 48 px o más).** Misma tabla generada:
+
+  | Conjunto | Detector | Imágenes | Caras ≥ 48 px | Precisión | Recall | F1 | Recall 48–96 px | Recall ≥ 96 px | Falsos positivos por imagen |
+  |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+  | `test` WIDER | Haar 0° (trivial) | 1931 | 4600 | 0,766 | 0,499 | 0,604 | 0,456 | 0,568 | 0,363 |
+  | `test` WIDER | dlib ×0 | 1931 | 4600 | 0,951 | 0,256 | 0,403 | 0,043 | 0,602 | 0,032 |
+  | `test` WIDER | **App: 7 fuentes** | 1931 | 4600 | 0,738 | 0,435 | 0,548 | 0,277 | 0,694 | 0,368 |
+  | `test` Open Images | Haar 0° (trivial) | 2494 | 5936 | 0,748 | 0,487 | 0,590 | 0,451 | 0,511 | 0,391 |
+  | `test` Open Images | dlib ×0 | 2494 | 5936 | 0,956 | 0,384 | 0,548 | 0,092 | 0,579 | 0,043 |
+  | `test` Open Images | **App: 7 fuentes** | 2494 | 5936 | 0,813 | 0,566 | 0,667 | 0,344 | 0,714 | 0,309 |
+  | `WIDER_val` oficial | Haar 0° (trivial) | 3203 | 7710 | 0,755 | 0,473 | 0,582 | 0,436 | 0,535 | 0,369 |
+  | `WIDER_val` oficial | dlib ×0 | 3203 | 7710 | 0,956 | 0,243 | 0,387 | 0,047 | 0,572 | 0,027 |
+  | `WIDER_val` oficial | **App: 7 fuentes** | 3203 | 7710 | 0,741 | 0,442 | 0,554 | 0,296 | 0,688 | 0,372 |
+  | FDDB | Haar 0° (trivial) | 2835 | 4767 | 0,876 | 0,739 | 0,802 | 0,487 | 0,800 | 0,176 |
+  | FDDB | dlib ×0 | 2835 | 4767 | 0,897 | 0,687 | 0,778 | 0,241 | 0,794 | 0,133 |
+  | FDDB | **App: 7 fuentes** | 2835 | 4767 | 0,918 | 0,837 | 0,876 | 0,509 | 0,916 | 0,126 |
+
+  **`fusion_rapido` no tiene cifras D1**: por tiempo, solo se corrió en las imágenes de D13 (así estaba en el plan). `resumir` igual imprime una línea «D1» para él, pero esa línea usa solo esas imágenes y **no vale**: era un error del script, que no limitaba D1 a los detectores corridos con «todas». Ya está corregido: ahora `resumir` muestra «sin cifras» en ese caso, y las demás cifras salen idénticas.
+- **Lectura:**
+  - **Frente a validación** (E41: 0,812 / 0,813): el recall de la cara principal en datos nuevos es 0,823 (`test` WIDER), 0,798 (`test` Open Images) y 0,804 (`WIDER_val`). Las diferencias son de +1,1, −1,5 y −0,8 puntos, dentro del margen. **No hubo sobreajuste visible a la validación.** Los falsos positivos por imagen también se mantienen (0,30–0,33 frente a 0,30–0,31).
+  - **Frente al modelo anterior de la app:** el de 7 fuentes gana en los cuatro conjuntos (+2,7, +1,8, +0,9 y +1,4 puntos), con los falsos positivos casi iguales. La ventaja es más chica que en validación (+2,5 y +2,6). En `WIDER_val` y FDDB queda dentro del margen, así que **en datos nuevos la mejora es pequeña y no es segura en todos los conjuntos**.
+  - **Frente a los métodos simples:** en la cara principal gana entre 12 y 19 puntos a dlib ×0 y entre 11 y 28 puntos a Haar (la diferencia más chica es en FDDB). dlib ×0 sigue siendo el más preciso (0,96), pero pierde 1 de cada 3 caras principales.
+  - **F1 (agregado después):** con la regla D13, el detector de la app tiene el F1 más alto en los cuatro conjuntos (0,791 / 0,775 / 0,779 / 0,914). Frente al modelo anterior gana +1,1, +0,2, +1,2 y +1,9 puntos: en Open Images es prácticamente un empate, porque la app gana recall pero pierde precisión. dlib ×0 queda en 0,72–0,74 (0,83 en FDDB) y Haar en 0,59–0,63 (0,83 en FDDB). Con la regla D1, en WIDER el F1 más alto es el de Haar (0,604 y 0,582 frente a 0,548 y 0,554), por el tope de 3 caras; en Open Images y FDDB gana la app (0,667 y 0,876).
+  - **FDDB (el dataset que quedó fuera):** 0,973 de recall de la cara principal. Son fotos de prensa, con caras más grandes y de frente; los métodos simples también suben (0,85–0,87). La forma distinta de las cajas de FDDB no bajó el recall de la cara principal.
+  - **Regla D1:** en WIDER, el detector de la app encuentra menos caras que Haar (0,435 frente a 0,499), porque **se queda con 3 caras como máximo** (D13). Ese tope es la razón de diseño: buscar la cara principal, no todas las caras de una multitud. En Open Images y FDDB, que tienen menos caras por foto, gana a Haar.
+  - **Segundos por imagen:** no sirven para comparar velocidades. Corrieron 3 procesos a la vez con prioridad baja, y el último tramo (`fusion_rapido` en FDDB, 5,46 s por imagen frente a 0,64 s del modelo de la app en esas mismas fotos) coincidió con otra carga en el portátil. Las cifras de velocidad válidas siguen siendo las de E41, medidas en un solo hilo.
+- **Límites:** una sola corrida; los modelos son los de la máquina de Edgar; los márgenes son de unos ±1–2 puntos por conjunto; en FDDB y `WIDER_val` las cajas no son las mismas que se usaron para entrenar la corrección de cajas.
