@@ -287,7 +287,7 @@ button:hover{border-color:var(--acc)}#err{color:#c0392b;margin-top:8px}
 <h2>Detectado ahora</h2>
 <div><span class="num" id="n">0</span> <span>caras</span> · <small id="fps"></small></div>
 <h2>Calidad</h2>
-<ul id="cal" style="margin:0;padding-left:18px"><li>—</li></ul>
+<ul id="cal" style="margin:0;padding-left:18px;line-height:1.45;height:calc(3*1.45em);overflow:hidden"><li>—</li></ul>
 <button id="cap">Guardar captura</button><small id="msg"></small>
 <button id="sig" style="display:none;background:var(--acc);color:#fff;border-color:var(--acc);font-weight:600">Siguiente: reconocer transformación →</button>
 <div id="err"></div>
@@ -334,7 +334,7 @@ catch(e){$('estado2').textContent='Error: '+e}$('rec').disabled=false}
 let estaba='ok';
 function aviso(t,peq){const a=$('aviso');if(!t){a.style.display='none';return}a.innerHTML='<div>'+t+(peq?'<small>'+peq+'</small>':'')+'</div>';a.style.display='flex'}
 const num=(v,d)=>(+v).toFixed(d).replace('.',',');
-function panelCalidad(e){const ul=$('cal');ul.textContent='';const li=t=>{const x=document.createElement('li');x.textContent=t;ul.appendChild(x)};   // D23: «—» sin caras o sin cámara
+function panelCalidad(e){const ul=$('cal');ul.textContent='';const li=t=>{const x=document.createElement('li');x.textContent=t;x.style.whiteSpace='nowrap';x.style.overflow='hidden';x.style.textOverflow='ellipsis';ul.appendChild(x)};   // D23: «—» sin caras o sin cámara
 if(!e){li('—');return}if(!e.calidad_activa){li('Calidad apagada');return}if(e.camara!=='ok'||!e.calidad||!e.calidad.length){li('—');return}
 e.calidad.forEach((c,i)=>li('Cara '+(i+1)+': nitidez '+num(c.nitidez,1)+' · brillo '+num(c.brillo,0)+' · '+c.alto_cara+' px'))}
 setInterval(async()=>{let e;try{e=await (await fetch('/estado',{cache:'no-store'})).json()}catch(_){panelCalidad(null);estaba='apagada';aviso('La aplicación está apagada.','Enciéndela para volver a ver el video.');return}
