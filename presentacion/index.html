@@ -266,6 +266,7 @@ table.mc td.mc0{color:var(--suave)}table.mc td.tot{font-weight:700}
     <tr><td>HOG + SVM propio</td><td>Caras variadas y borrosas</td><td>Sí</td><td>4.500 imágenes de entrenamiento</td></tr>
     <tr><td>Cascada LBP propia</td><td>Caras frontales de 80 px o más</td><td>Sí</td><td>Las mismas 4.500; 18 etapas, 516 rasgos</td></tr>
     <tr><td>Clasificador de boosting</td><td>Decide qué cajas son cara</td><td>Sí</td><td>Otras 2.000 imágenes (≈ 31.000 grupos de cajas)</td></tr>
+    <tr><td>Revisor: bosque aleatorio (más reglas sin entrenar)</td><td>Zonas alteradas y su tipo</td><td>Sí, desde cero</td><td>3.000 fotos de WIDER alteradas por nosotros: 218.743 parches alterados y 179.880 naturales</td></tr>
     <tr><td>Puntos de la cara (Ridge)</td><td>Ojos, cejas, nariz y boca</td><td>Sí</td><td>4.935 caras de Facial Keypoints; aún no está en la app</td></tr>
   </table>
   <p class="pie">La única aumentación de datos es el espejo horizontal. Los fondos difíciles no son aumentación: son fondos reales donde el modelo se equivocó.</p>
@@ -436,7 +437,7 @@ table.mc td.mc0{color:var(--suave)}table.mc td.tot{font-weight:700}
   </div>
   <p class="pie">Rectángulo para pixelado y mosaico (sus bloques son cuadros); óvalo para desenfoque, tapado y ruido, que sigue mejor la forma de una cara. Las imágenes de ejemplo son un dibujo hecho por código: no hay personas reales.</p>
   <aside class="notas"><h3>Notas para quien expone</h3>
-    <p>Idea clave: la independencia entre la aplicación y el revisor; el revisor solo recibe el JPG. El generador usa el mismo código de la aplicación (src/ediciones.py), con semilla fija. La reducción de colores se probó y se retiró (D18); no se menciona. Comprobamos que un proceso aparte que solo recibe el JPG da el mismo número de zonas (E24).</p></aside>
+    <p>Idea clave: la independencia entre la aplicación y el revisor; el revisor solo recibe el JPG. El generador usa el mismo código de la aplicación (src/ediciones.py), con semilla fija. La reducción de colores se probó y se retiró (D18); no se menciona. Comprobamos que un proceso aparte que solo recibe el JPG da el mismo número de zonas (E24). Cómo se hizo el conjunto del revisor: se alteraron fotos de WIDER con el código de la app; cada cara de 48 px o más se edita con probabilidad 0,6, con tipo al azar, margen de 0 a 0,35, 40 % en óvalo y JPEG de calidad 70 a 98; el 15 % de las fotos queda sin editar; semillas fijas. Entrenamiento con 3.000 fotos (el bosque usa 1.500) y validación con 600; no hay prueba final del revisor.</p></aside>
 </section>
 
 <!-- ============================================================ ARQUITECTURA -->
