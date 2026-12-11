@@ -104,6 +104,10 @@ ul.grande{gap:1.6vh}ul.grande li{font-size:calc(var(--t)*1.15)}
 .paso2 .num{font-size:clamp(26px,5.6vh,46px);font-weight:700;line-height:1.05}
 .paso2 h3{margin:.4vh 0 0}.paso2 p:not(.num){font-size:calc(var(--t)*.85);color:var(--suave)}
 .gan{display:inline-block;margin-top:.8vh;background:var(--oscuro);color:#9ED06B;font-weight:700;font-size:calc(var(--t)*.8);padding:2px 10px;border-radius:999px}
+table.mc{text-align:center;font-size:calc(var(--t)*.95)}
+table.mc td,table.mc th{text-align:center;padding:1.2vh 10px}
+table.mc th.fila{text-align:left;background:var(--oscuro)}
+table.mc td.mc0{color:var(--suave)}table.mc td.tot{font-weight:700}
 .lane{background:var(--tarjeta);border:1px solid var(--borde);border-radius:12px;padding:1.4vh 20px 1.6vh}
 .lane.b{background:var(--oscuro);border-color:var(--oscuro);color:#F2F5EE}
 .lane h3{margin:0 0 1vh;font-size:clamp(16px,2.5vh,20px)}
@@ -299,6 +303,24 @@ ul.grande{gap:1.6vh}ul.grande li{font-size:calc(var(--t)*1.15)}
   <p class="pie">El detector tiene prueba final (una sola vez); el revisor y los landmarks solo tienen cifras de validación, con una sola semilla (el revisor, con 150–300 imágenes). Son una medición honesta, no una garantía.</p>
   <aside class="notas"><h3>Notas para quien expone</h3>
     <p>Recall = de las caras que existen, cuántas encontramos. Falsos positivos por imagen = cajas que no eran cara. No hay sección de resultados aparte: las métricas y el demo la cubren.</p></aside>
+</section>
+
+<section class="tab" id="tab-modelos-matriz" data-grupo="Modelos y métricas" data-titulo="Matriz de confusión">
+  <!-- PARTE DE: [nombre] · ~1 min -->
+  <p class="etiqueta">Modelos y métricas · Revisor (E29)</p>
+  <h2>Matriz de confusión del revisor</h2>
+  <table class="mc">
+    <tr><th></th><th>Dijo: desenfoque</th><th>Dijo: pixelado</th><th>Dijo: tapado</th><th>Dijo: ruido</th><th>Dijo: nada</th><th>Total</th></tr>
+    <tr><th class="fila">Real: desenfoque</th><td style="background:rgba(46,125,79,0.37);color:inherit">21</td><td class="mc0">0</td><td style="background:rgba(214,110,40,0.18);color:inherit">3</td><td class="mc0">0</td><td style="background:rgba(214,110,40,0.55);color:inherit">38</td><td class="tot">62</td></tr><tr><th class="fila">Real: pixelado</th><td class="mc0">0</td><td style="background:rgba(46,125,79,0.64);color:#fff">46</td><td class="mc0">0</td><td class="mc0">0</td><td style="background:rgba(214,110,40,0.22);color:inherit">7</td><td class="tot">53</td></tr><tr><th class="fila">Real: tapado</th><td style="background:rgba(214,110,40,0.16);color:inherit">1</td><td style="background:rgba(214,110,40,0.16);color:inherit">1</td><td style="background:rgba(46,125,79,0.51);color:inherit">34</td><td class="mc0">0</td><td style="background:rgba(214,110,40,0.4);color:inherit">24</td><td class="tot">60</td></tr><tr><th class="fila">Real: ruido</th><td class="mc0">0</td><td class="mc0">0</td><td style="background:rgba(214,110,40,0.16);color:inherit">1</td><td style="background:rgba(46,125,79,0.69);color:#fff">51</td><td style="background:rgba(214,110,40,0.31);color:inherit">15</td><td class="tot">67</td></tr><tr><th class="fila">Real: nada (falsa alarma)</th><td style="background:rgba(214,110,40,0.32);color:inherit">16</td><td style="background:rgba(214,110,40,0.29);color:inherit">13</td><td style="background:rgba(214,110,40,0.9);color:#fff">71</td><td style="background:rgba(214,110,40,0.21);color:inherit">6</td><td class="mc0">0</td><td class="tot">106</td></tr>
+  </table>
+  <ul>
+    <li><b>Casi nunca confunde el tipo:</b> de las 158 zonas que encuentra, acierta el tipo en 152 (0,96).</li>
+    <li><b>Lo que más falla es no encontrar:</b> 84 de 242 zonas reales quedan sin detectar, sobre todo desenfoques (38 de 62).</li>
+    <li><b>Y las falsas alarmas:</b> 106 cajas sobran, 71 de ellas marcadas como tapado.</li>
+  </ul>
+  <p class="pie">Imágenes 150–300 de validación (datos sintéticos, una sola semilla). Una zona cuenta como encontrada si la caja la cubre al menos a la mitad (IoU ≥ 0,5). Recall 0,65 · precisión 0,60.</p>
+  <aside class="notas"><h3>Notas para quien expone</h3>
+    <p>Cómo leerla: cada fila es lo que de verdad se alteró y cada columna lo que dijo el revisor. La diagonal verde son los aciertos. La columna «no detectada» son zonas que el revisor no vio; la fila «falsa alarma» son cajas que marcó donde no había alteración. Se generó con src/matriz_confusion_revisor.py y reproduce exactamente las cifras de E29 (46/53 pixelado, 52/67 ruido, 36/60 tapado, 24/62 desenfoque).</p></aside>
 </section>
 
 <section class="tab" id="tab-modelos-final" data-grupo="Modelos y métricas" data-titulo="Prueba final">
