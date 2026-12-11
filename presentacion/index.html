@@ -108,6 +108,7 @@ table.mc{text-align:center;font-size:calc(var(--t)*.95)}
 table.mc td,table.mc th{text-align:center;padding:1.2vh 10px}
 table.mc th.fila{text-align:left;background:var(--oscuro)}
 table.mc td.mc0{color:var(--suave)}table.mc td.tot{font-weight:700}
+table.mc2{max-width:760px;font-size:calc(var(--t)*1.15)}
 .lane{background:var(--tarjeta);border:1px solid var(--borde);border-radius:12px;padding:1.4vh 20px 1.6vh}
 .lane.b{background:var(--oscuro);border-color:var(--oscuro);color:#F2F5EE}
 .lane h3{margin:0 0 1vh;font-size:clamp(16px,2.5vh,20px)}
@@ -304,6 +305,25 @@ table.mc td.mc0{color:var(--suave)}table.mc td.tot{font-weight:700}
   <p class="pie">El detector tiene prueba final (una sola vez); el revisor y los landmarks solo tienen cifras de validación, con una sola semilla (el revisor, con 150–300 imágenes). Son una medición honesta, no una garantía.</p>
   <aside class="notas"><h3>Notas para quien expone</h3>
     <p>Recall = de las caras que existen, cuántas encontramos. Falsos positivos por imagen = cajas que no eran cara. No hay sección de resultados aparte: las métricas y el demo la cubren.</p></aside>
+</section>
+
+<section class="tab" id="tab-modelos-matriz-detector" data-grupo="Modelos y métricas" data-titulo="Matriz del detector">
+  <!-- PARTE DE: [nombre] · ~1 min -->
+  <p class="etiqueta">Modelos y métricas · Detector de caras</p>
+  <h2>Matriz de confusión del detector: ¿es una cara?</h2>
+  <table class="mc mc2">
+    <tr><th></th><th>Dijo: cara</th><th>Dijo: no cara</th><th>Total</th></tr>
+    <tr><th class="fila">Real: cara</th><td style="background:rgba(46,125,79,0.5);color:inherit">1.324</td><td style="background:rgba(214,110,40,0.36);color:inherit">448</td><td class="tot">1.772</td></tr>
+    <tr><th class="fila">Real: no cara</th><td style="background:rgba(214,110,40,0.33);color:inherit">375</td><td style="background:rgba(46,125,79,0.88);color:#fff">16.451</td><td class="tot">16.826</td></tr>
+  </table>
+  <ul>
+    <li><b>Descarta bien lo que no es cara:</b> 16.451 de 16.826 (97,8 %). Las falsas alarmas son 375, ≈ 0,31 por imagen.</li>
+    <li><b>Se le escapan 448 de 1.772 caras (25 %):</b> en 310 ningún método propuso la caja y en 138 la propuso y el clasificador la descartó.</li>
+    <li><b>Precisión 0,78 · recall 0,75</b> sobre todas las caras de 48 px o más; con la cara principal sola el recall es ≈ 0,8.</li>
+  </ul>
+  <p class="pie">Cada unidad es un grupo de cajas candidatas, que es lo que decide el clasificador de boosting; hay muchas más «no cara» que «cara», por eso el número de abajo a la derecha es tan grande. Validación, 1.200 imágenes, umbral 0,1, modelo de 4 fuentes (el final de 7 fuentes se midió en la prueba final).</p>
+  <aside class="notas"><h3>Notas para quien expone</h3>
+    <p>Aquí sí hay «no cara» verdaderas: son los grupos de cajas que de verdad no son una cara y el clasificador descarta. Se cuenta como cara real un grupo que coincide con una cara marcada (IoU ≥ 0,5). Los grupos sobre caras de menos de 48 px no cuentan. Generada con src/matriz_confusion_detector.py (usa val; la prueba final no se toca).</p></aside>
 </section>
 
 <section class="tab" id="tab-modelos-matriz" data-grupo="Modelos y métricas" data-titulo="Matriz de confusión">
