@@ -155,7 +155,7 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--tarjeta)
   <p class="etiqueta">Qué quisimos hacer</p>
   <h2>Tres ideas guían el proyecto</h2>
   <div class="tarjetas">
-    <div class="tarjeta"><h3>Un detector de rostros</h3><p>Una aplicación con cámara que encuentra la cara principal combinando varios métodos clásicos, y la esconde con pixelado, desenfoque, tapado o ruido.</p></div>
+    <div class="tarjeta"><h3>Un detector de rostros</h3><p>Una aplicación con cámara que encuentra la cara principal combinando varios métodos clásicos, y la esconde con desenfoque, pixelado, mosaico, tapado o ruido.</p></div>
     <div class="tarjeta"><h3>Un revisor de alteraciones</h3><p>Un programa aparte que recibe solo el archivo JPG y marca dónde y cómo se alteró la imagen, sin saber nada de lo que hizo la aplicación.</p></div>
     <div class="tarjeta"><h3>Lo más de bajo nivel posible</h3><p>Ya existen modelos muy entrenados para reconocer imágenes. Preferimos aplicar los algoritmos que vimos en clase y poder explicar cada decisión.</p></div>
   </div>
@@ -225,13 +225,13 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--tarjeta)
     <div><p class="num">2.353</p><p>para validar (15 %)</p></div>
     <div><p class="num">2.407</p><p>para probar (15 %)</p></div>
   </div>
-  <p>División con semilla fija (20261114). Test y FDDB se miran una sola vez, al final.</p>
+  <p>División con semilla fija (20261114). Test, WIDER_val y FDDB se miraron una sola vez, al final (6 de diciembre). La única aumentación es el espejo horizontal.</p>
 </section>
 
 <!-- ============================================================ MODELOS Y MÉTRICAS -->
 <section class="tab" id="tab-modelos" data-grupo="Modelos y métricas" data-titulo="Qué usamos y por qué">
   <!-- PARTE DE: [nombre] · ~40 s -->
-  <p class="etiqueta">Modelos y métricas · Parte A: encontrar la cara principal</p>
+  <p class="etiqueta">Modelos y métricas · Parte A: encontrar la cara principal (siete fuentes)</p>
   <h2>Qué usamos y por qué</h2>
   <table>
     <tr><th>Método</th><th>Para qué</th><th>Por qué lo elegimos</th></tr>
@@ -245,19 +245,56 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--tarjeta)
     <p>Aquí se juega la nota: hay que saber explicar cada método. La cascada LBP es un algoritmo (arquitectura), no un modelo preentrenado; los giros son una aumentación del dataset (entrenar también con caras inclinadas 30°).</p></aside>
 </section>
 
+<section class="tab" id="tab-modelos-entrenado" data-grupo="Modelos y métricas" data-titulo="Qué entrenamos nosotros">
+  <!-- PARTE DE: [nombre] · ~40 s -->
+  <p class="etiqueta">Modelos y métricas</p>
+  <h2>Qué entrenamos nosotros y qué ya venía entrenado</h2>
+  <table>
+    <tr><th>Componente</th><th>¿Lo entrenamos?</th><th>Con qué</th></tr>
+    <tr><td>dlib HOG y dlib girado ±30°</td><td>No</td><td>Ya entrenado (con LFW); a los ±30° solo se gira la foto al detectar</td></tr>
+    <tr><td>Haar frontal y de perfil</td><td>No</td><td>Los de OpenCV, ya entrenados</td></tr>
+    <tr><td>HOG + SVM propio</td><td>Sí</td><td>4.500 imágenes de train: 3.000 para caras y fondos y 1.500 para minar fondos difíciles</td></tr>
+    <tr><td>Cascada LBP propia</td><td>Sí</td><td>Las mismas 4.500 imágenes: 18 etapas y 516 rasgos</td></tr>
+    <tr><td>Clasificador de boosting</td><td>Sí</td><td>Otras 2.000 imágenes que los detectores propios no vieron (≈31.000 grupos de cajas)</td></tr>
+    <tr><td>Puntos de la cara (Ridge)</td><td>Sí</td><td>4.935 caras de Facial Keypoints; todavía no están en la app</td></tr>
+  </table>
+  <p class="pie">La única aumentación de datos es el espejo horizontal. Los fondos difíciles no son aumentación: son fondos reales donde el modelo se equivocó.</p>
+  <aside class="notas"><h3>Notas para quien expone</h3>
+    <p>Esta tabla responde «¿qué es suyo y qué no?». Lo preentrenado (dlib, Haar) se declara abiertamente; lo importante era no usar YOLO ni redes neuronales.</p></aside>
+</section>
+
 <section class="tab" id="tab-modelos-cifras" data-grupo="Modelos y métricas" data-titulo="Cuánto mejoró">
   <!-- PARTE DE: [nombre] · ~40 s -->
   <p class="etiqueta">Modelos y métricas</p>
   <h2>Cuánto mejoró</h2>
   <div class="cifra">
-    <div><p class="num">0,787 → 0,812</p><p>Cara principal encontrada (recall), WIDER; 0,787 → 0,813 en Open Images. Mismos falsos positivos (≈0,3 por imagen) (E41)</p></div>
+    <div><p class="num">0,80 – 0,82</p><p>Cara principal encontrada (recall) en datos nunca usados; 0,97 en FDDB. ≈0,3 falsos positivos por imagen (E51)</p></div>
     <div><p class="num">0,65</p><p>Revisor: zonas alteradas encontradas (recall), con precisión 0,60 y tipo acertado 0,96 (E29)</p></div>
     <div><p class="num">0,148 → 0,088</p><p>Landmarks: error de los 4 puntos básicos (NME); 15 puntos de 0,104 a 0,042 (E31, E32)</p></div>
   </div>
-  <div class="pendiente"><b>Por completar:</b> Fernán debe confirmar la lectura de la tabla de variantes de la cascada (cara mínima 40 px, 80 px, con y sin giros) antes de exponerla. La cifra de arriba sale de la medición de punta a punta del experimento E41.</div>
-  <p class="pie">Las cifras son de validación, con una sola semilla; el revisor se midió con 150–300 imágenes. Son una medición honesta, no una garantía.</p>
+  <p class="pie">El detector tiene prueba final (una sola vez); el revisor y los landmarks solo tienen cifras de validación, con una sola semilla (el revisor, con 150–300 imágenes). Son una medición honesta, no una garantía.</p>
   <aside class="notas"><h3>Notas para quien expone</h3>
     <p>Recall = de las caras que existen, cuántas encontramos. Falsos positivos por imagen = cajas que no eran cara. No hay sección de resultados aparte: las métricas y el demo la cubren.</p></aside>
+</section>
+
+<section class="tab" id="tab-modelos-final" data-grupo="Modelos y métricas" data-titulo="Prueba final">
+  <!-- PARTE DE: [nombre] · ~1 min -->
+  <p class="etiqueta">Modelos y métricas · Prueba final del detector (E51)</p>
+  <h2>Datos que nunca se habían usado</h2>
+  <table>
+    <tr><th>Conjunto</th><th class="n">Haar solo</th><th class="n">dlib solo</th><th class="n">Modelo anterior</th><th class="n">App final</th><th class="n">Falsos pos. por imagen</th></tr>
+    <tr><td>test WIDER</td><td class="n">0,601</td><td class="n">0,650</td><td class="n">0,796</td><td class="n"><b>0,823</b></td><td class="n">0,304</td></tr>
+    <tr><td>test Open Images</td><td class="n">0,519</td><td class="n">0,606</td><td class="n">0,780</td><td class="n"><b>0,798</b></td><td class="n">0,325</td></tr>
+    <tr><td>WIDER oficial (val)</td><td class="n">0,590</td><td class="n">0,634</td><td class="n">0,795</td><td class="n"><b>0,804</b></td><td class="n">0,311</td></tr>
+    <tr><td>FDDB (otra fuente)</td><td class="n">0,865</td><td class="n">0,848</td><td class="n">0,959</td><td class="n"><b>0,973</b></td><td class="n">0,130</td></tr>
+  </table>
+  <p class="pie">Recall de la cara principal (IoU ≥ 0,5). Se corrió una sola vez, el 6 de diciembre, con el modelo congelado.</p>
+  <ul>
+    <li>No hubo sobreajuste: los resultados quedan a ≈1 punto de los de validación.</li>
+    <li>Gana a los métodos simples por 12 a 19 puntos (dlib) y por 11 a 28 (Haar), y al modelo anterior por 1 a 3 puntos: ahí la mejora es pequeña.</li>
+  </ul>
+  <aside class="notas"><h3>Notas para quien expone</h3>
+    <p>Recall = de cada 100 caras principales, cuántas encuentra. Margen de error ≈ ±1–2 puntos, así que la mejora frente al modelo anterior en WIDER_val y FDDB cae dentro del margen. Con la regla de todas las caras, en WIDER la app encuentra menos caras que Haar porque se queda con 3 como máximo: está hecha para la cara principal, no para multitudes.</p></aside>
 </section>
 
 <section class="tab" id="tab-modelos-optim" data-grupo="Modelos y métricas" data-titulo="Cómo lo optimizamos">
@@ -285,6 +322,19 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--tarjeta)
       <p>B es el bloque de b × b píxeles donde cae el píxel (x, y); b = 16.</p></div>
   </div>
 </section>
+<section class="tab" id="tab-t-mosaico" data-grupo="Transformaciones" data-titulo="Mosaico">
+  <!-- PARTE DE: [nombre] · ~20 s -->
+  <p class="etiqueta">Las transformaciones</p>
+  <h2>Mosaico</h2>
+  <div class="par"><figure><img src="img/original.png" alt="Dibujo de una cara, original"><figcaption>Antes</figcaption></figure><figure><img src="img/mosaico.png" alt="El mismo dibujo con la cara en modo mosaico"><figcaption>Después</figcaption></figure></div>
+  <div class="dos">
+    <div class="formula-m"><math display="block"><mrow><mtext>cada bloque&#160;</mtext><mo>=</mo><mtext>&#160;otro bloque, de lugar</mtext></mrow></math>
+      <p>La cara se parte en cuadritos y se revuelven de lugar, sin promediarlos. Se puede deshacer: es una demostración, no una protección.</p></div>
+    <div class="formula-m"><math display="block"><mrow><msup><mi>B</mi><mo>′</mo></msup><mo>[</mo><mi>i</mi><mo>]</mo><mo>=</mo><mi>B</mi><mo>[</mo><mi>π</mi><mo>(</mo><mi>i</mi><mo>)</mo><mo>]</mo></mrow></math>
+      <p>B[i] es el bloque i; π es una permutación fija (semilla 42), así el resultado se puede repetir en cualquier equipo.</p></div>
+  </div>
+</section>
+
 <section class="tab" id="tab-t-desenfoque" data-grupo="Transformaciones" data-titulo="Desenfoque">
   <!-- PARTE DE: [nombre] · ~20 s -->
   <p class="etiqueta">Las transformaciones</p>
@@ -396,12 +446,15 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--tarjeta)
   <p class="etiqueta">Límites y lo que falta</p>
   <h2>Lo que no hace bien, y por qué</h2>
   <div class="tarjetas">
-    <div class="tarjeta"><h3>Fotos grupales</h3><p>Intentamos que tomara muchas caras de una foto con mucha gente y no funcionó bien: el detector necesita caras de al menos 40×40 u 80×80 píxeles.</p></div>
-    <div class="tarjeta"><h3>Rostros girados</h3><p>De frente funciona; con la cabeza inclinada dejaba de reconocer. Por eso agregamos giros de ±30° (E41), pero sigue siendo una limitación.</p></div>
-    <div class="tarjeta"><h3>Falsas alarmas del revisor</h3><p>Aparecen zonas falsas pequeñas sobre superficies lisas (luces, pared) y el tapado en óvalo a veces sale en trozos. Recall ≈ 0,65 con datos sintéticos.</p></div>
+    <div class="tarjeta"><h3>Faltan 2 de cada 10 caras</h3><p>En la prueba final encuentra la cara principal entre el 80 % y el 82 % de las veces (97 % en FDDB, fotos de prensa con caras grandes y de frente).</p></div>
+    <div class="tarjeta"><h3>Fotos grupales</h3><p>Se queda con 3 caras como máximo y el detector necesita caras de al menos 80 píxeles: está hecho para la cara principal, no para multitudes.</p></div>
+    <div class="tarjeta"><h3>Rostros girados</h3><p>De frente funciona; con la cabeza inclinada falla más. Los giros de ±30° (E41) ayudaron, pero sigue siendo una limitación.</p></div>
+    <div class="tarjeta"><h3>Velocidad</h3><p>Una detección tarda ≈ 1,2 s con la cámara (≈ 0,8 por segundo). El video sigue fluido, ≈ 18 cuadros por segundo, y las cajas siguen a la cara entre detecciones.</p></div>
+    <div class="tarjeta"><h3>Revisor: desenfoque y falsas alarmas</h3><p>El desenfoque es su punto débil, hay zonas falsas pequeñas sobre superficies lisas y no conoce el mosaico.</p></div>
+    <div class="tarjeta"><h3>Revisor: sin prueba final</h3><p>Sus cifras son de validación, con datos sintéticos y una sola semilla (recall ≈ 0,65).</p></div>
   </div>
   <aside class="notas"><h3>Notas para quien expone</h3>
-    <p>Decir la limitación y explicar por qué ocurre suma puntos: demuestra que se entiende el método. Los rostros girados se pueden mencionar también durante el demo.</p></aside>
+    <p>Decir la limitación y explicar por qué ocurre suma puntos: demuestra que se entiende el método. Los rostros girados se pueden mencionar también durante el demo. El mosaico se puede deshacer (la semilla es pública): es una demostración, no una protección.</p></aside>
 </section>
 
 <section class="tab" id="tab-limites-despues" data-grupo="Límites" data-titulo="Lo que haríamos después">
@@ -412,6 +465,7 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--tarjeta)
     <li>Entrenar con caras de más tamaños de píxel, para fotos con mucha gente.</li>
     <li>Medir el revisor con fotos de cámara anotadas, no solo con imágenes generadas, y repetir con varias semillas.</li>
     <li>Ajustar la caja al contorno ovalado en el desenfoque y el tapado.</li>
+    <li>Integrar los puntos de la cara en la aplicación y hacer una prueba final del revisor.</li>
   </ul>
 </section>
 
@@ -424,7 +478,8 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--tarjeta)
   <h3>Guion de la demo</h3>
   <ol>
     <li>La cámara encuentra la cara principal.</li>
-    <li>Aplicar un efecto (pixelado, desenfoque, tapado o ruido) y capturar.</li>
+    <li>Aplicar un efecto (desenfoque, pixelado, mosaico, tapado o ruido) y capturar.</li>
+    <li>Mostrar el panel de calidad: nitidez y brillo de la cara.</li>
     <li>«Comprobar metadatos»: el JPG no dice dónde está la transformación.</li>
     <li>«Reconocer transformación»: el revisor marca la zona y el tipo.</li>
     <li>Inclinar la cabeza para mostrar los rostros girados (el límite que vimos).</li>
