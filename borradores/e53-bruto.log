@@ -1,0 +1,26 @@
+[pérdida] fusion_rapido: árboles 165; pérdida inicial 0.2753 / 0.2754; final entrenamiento 0.0165, validación interna 0.0473; mínimo de validación interna 0.0470 en el árbol 145; brecha final +0.0308
+[pérdida] fusion_lbp_giros30: árboles 157; pérdida inicial 0.2142 / 0.2143; final entrenamiento 0.0142, validación interna 0.0470; mínimo de validación interna 0.0469 en el árbol 137; brecha final +0.0328
+[cascada] 18 etapas, 516 débiles; acierto por etapa 0.9950–0.9951; falsas por etapa 0.464–0.500; acierto acumulado esperado 0.915; falsas acumuladas medidas tras 18 etapas: 2.69e-05 (producto: 2.36e-06)
+[hogsvm] ronda 0: 7580 positivos, 23999 negativos, exactitud 0.950; ronda 1: 7580 positivos, 53943 negativos, exactitud 0.938; ronda 2: 7580 positivos, 54318 negativos, exactitud 0.933
+[umbral] 2353 imágenes de val desde datos/cache_fusion_e31_lbp80.pkl; 3 procesos de prioridad baja
+[umbral] puntuadas 2353 imágenes en 43 s
+[umbral] fusion_rapido: umbral → WIDER recall / FP por imagen ; Open Images recall / FP por imagen
+    0.020  0.813 / 0.84 ; 0.807 / 0.78
+    0.050  0.799 / 0.51 ; 0.801 / 0.45
+    0.100  0.786 / 0.32 ; 0.789 / 0.29
+    0.200  0.779 / 0.19 ; 0.778 / 0.18
+    0.300  0.775 / 0.12 ; 0.767 / 0.14
+    0.500  0.756 / 0.07 ; 0.754 / 0.09
+    0.700  0.730 / 0.03 ; 0.722 / 0.06
+    0.900  0.687 / 0.01 ; 0.658 / 0.03
+[umbral] fusion_lbp_giros30: umbral → WIDER recall / FP por imagen ; Open Images recall / FP por imagen
+    0.020  0.841 / 0.96 ; 0.831 / 0.91
+    0.050  0.828 / 0.53 ; 0.821 / 0.51
+    0.100  0.817 / 0.31 ; 0.811 / 0.31
+    0.200  0.795 / 0.18 ; 0.795 / 0.19
+    0.300  0.789 / 0.12 ; 0.786 / 0.14
+    0.500  0.777 / 0.06 ; 0.768 / 0.08
+    0.700  0.754 / 0.02 ; 0.744 / 0.05
+    0.900  0.713 / 0.01 ; 0.691 / 0.02
+figuras en borradores/figuras/e53-*.png
+salida: 0
