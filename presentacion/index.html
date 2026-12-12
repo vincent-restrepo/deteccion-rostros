@@ -232,6 +232,19 @@ table.mc td[style*="0.9)"]{color:#14301F!important;font-weight:700}
 #tab-metricas table{margin:0}#tab-metricas th,#tab-metricas td{padding:.7vh 10px}
 #tab-metricas .dos{margin-top:1.4vh}#tab-metricas .tarjeta{padding:1.2vh 18px}#tab-metricas .tarjeta h3{margin:0}
 #tab-metricas .columnas{height:15vh}#tab-metricas .barras{gap:.5vh}
+.mflujo-b .mp{background:rgba(255,255,255,.1)}.lane.b .mp b{color:#9ED06B}.lane.b .mp span{color:#F2F5EE}.lane.b .mp em{color:#C9D8C8}.lane.b .mar::after{border-color:#9ED06B}
+.lane-d{padding-top:.6vh}
+.res-rev{display:grid;grid-template-columns:1.7fr 1fr;gap:20px;align-items:center}.res-rev table.mc{font-size:calc(var(--t)*.78)}.res-rev table.mc td,.res-rev table.mc th{padding:.7vh 6px}
+.kpis{display:grid;gap:1vh}.kpis div{background:var(--realce);border-radius:10px;padding:1vh 14px;display:flex;align-items:baseline;gap:12px}.kpis b{font-size:clamp(26px,5vh,44px);color:var(--verde);font-weight:800;line-height:1}.kpis span{font-size:calc(var(--t)*.85)}
+.gen-flujo{display:flex;align-items:stretch;gap:0}.gp{flex:1;min-width:0;background:var(--tarjeta);border:1px solid var(--borde);border-radius:10px;padding:1.2vh 12px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:.4vh}
+.gp b{font-size:calc(var(--t)*1)}.gp span{font-size:calc(var(--t)*.78);color:var(--suave)}.gp .ico{width:42px;height:42px}
+.gen-flujo .mar{align-self:center}
+.hu-fila{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.hu{background:var(--tarjeta);border:1px solid var(--borde);border-top:6px solid var(--verde);border-radius:8px;padding:1vh 10px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:.4vh}
+.hu img{width:100%;max-height:12vh;object-fit:contain;border-radius:4px}.hu b{font-size:calc(var(--t)*1.05)}.hu span{font-size:calc(var(--t)*.85);color:var(--suave)}
+#tab-t-region .sub{font-size:calc(var(--t)*.95);max-width:none}
+#tab-t-region h2{margin-bottom:.4vh}
+#tab-t-region .nota-mod{padding:.9vh 16px}#tab-t-region .nota-mod p{margin:0;font-size:calc(var(--t)*.85);color:var(--tinta)}
+.sub-wp{margin:-.4vh 0 .6vh;font-size:calc(var(--t)*.95);color:var(--suave);font-style:italic}
 </style>
 </head>
 <body>
@@ -508,76 +521,37 @@ table.mc td[style*="0.9)"]{color:#14301F!important;font-weight:700}
 </section>
 
 <!-- ============================================================ REVISOR (BONUS) -->
-<section class="tab" id="tab-t-region" data-grupo="Revisor (bonus)" data-titulo="De la imagen a la revisión">
-  <!-- PARTE DE: [nombre], ~1 min -->
-  <p class="etiqueta">Revisor: qué hace</p>
-  <h2>Qué hace el revisor y de dónde salen sus datos</h2>
-  <div class="lane">
-    <h3>Generador, prepara imágenes con la alteración conocida</h3>
-    <div class="etapas"><div class="et"><div class="ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-file"/></svg></div><b>Foto del dataset</b><span>Una imagen de entrenamiento o validación</span></div><div class="et"><div class="ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-search"/></svg></div><b>Una cara</b><span>Se elige una de las caras de la foto</span></div><div class="et"><div class="ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-dice"/></svg></div><b>Efecto al azar</b><span>Tipo, margen y forma (rectángulo u óvalo)</span></div><div class="et"><div class="ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-effect"/></svg></div><b>Se aplica</b><span>Con el mismo código que usa la aplicación</span></div><div class="et"><div class="ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-tag"/></svg></div><b>JPG y etiqueta</b><span>Se guarda la imagen y la caja exacta de lo alterado</span></div></div>
-  </div>
-  <div class="muro"><span class="linea"></span><span class="pastilla"><svg class="i" viewBox="0 0 24 24"><use href="#i-file"/></svg>Solo viaja el archivo JPG</span><span class="linea"></span></div>
-  <div class="lane b">
-    <h3>Revisor, encuentra la alteración sin saber qué se hizo</h3>
-    <div class="etapas"><div class="et"><div class="ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-file"/></svg></div><b>Imagen JPG</b><span>Solo llega el archivo, sin datos de la app</span></div><div class="et"><div class="ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-patches"/></svg></div><b>Parches</b><span>Se divide en cuadritos pequeños</span></div><div class="et"><div class="ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-eye"/></svg></div><b>Detectores</b><span>Reglas y aprendizaje buscan señales de alteración</span></div><div class="et"><div class="ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-union"/></svg></div><b>Unir zonas</b><span>Las zonas vecinas se juntan en una sola</span></div><div class="et"><div class="ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-result"/></svg></div><b>Resultado</b><span>Contorno rojo y tipo de alteración</span></div></div>
-  </div>
-  <div class="pendiente"><b>Dato por precisar con Vincent:</b> el resultado medido en las 13 capturas reales de cámara que se revisaron.</div>
+<section class="tab" id="tab-t-region" data-grupo="Revisor (bonus)" data-titulo="Cómo se construyó el revisor">
+  <!-- PARTE DE: [nombre], ~1 min 30 s -->
+  <p class="etiqueta">Revisor: datos y entrenamiento</p>
+  <h2>Cómo se construyó el revisor</h2>
+  <p class="sub">El revisor mira una imagen guardada y dice si se escondió una cara, dónde y con qué efecto. Para enseñarle necesitamos fotos donde ya sepamos la respuesta, y no existían: las fabricamos.</p>
+  <div class="gen-flujo"><div class="gp"><div class="ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-file"/></svg></div><b>Foto con caras</b><span>tomada de WIDER</span></div><i class="mar"></i><div class="gp"><div class="ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-effect"/></svg></div><b>Escondemos una cara</b><span>con uno de los cuatro efectos, con el mismo programa que usa nuestra aplicación</span></div><i class="mar"></i><div class="gp"><div class="ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-file"/></svg></div><b>Guardamos un JPG</b><span>como lo guardaría la aplicación</span></div><i class="mar"></i><div class="gp"><div class="ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-tag"/></svg></div><b>Anotamos la respuesta</b><span>dónde quedó la zona alterada y qué efecto fue</span></div></div>
+  <h3 class="sub-arq">Y aprende a reconocer lo que deja cada efecto</h3>
+  <div class="hu-fila"><div class="hu"><img src="img/pixelado.png" alt="Cara pixelada"><b>Pixelado</b><span>bloques planos en cuadrícula</span></div><div class="hu"><img src="img/desenfoque.png" alt="Cara desenfocada"><b>Desenfoque</b><span>zona lisa, sin bordes</span></div><div class="hu"><img src="img/tapado.png" alt="Cara tapada"><b>Tapado</b><span>un solo color sólido</span></div><div class="hu"><img src="img/ruido.png" alt="Cara con ruido"><b>Ruido</b><span>píxeles al azar</span></div></div>
+  <div class="formula-m izq nota-mod"><p><b>Modelos que usa:</b> reglas directas para el pixelado y el tapado, y dos bosques aleatorios (Random Forest): uno encuentra los recortes alterados y otro dice qué efecto fue. Aprendieron con 3.000 fotos y se comprobaron con 600.</p></div>
   <aside class="notas"><h3>Notas para quien expone</h3>
-    <p>Idea clave: la independencia entre la aplicación y el revisor; el revisor solo recibe el JPG. El generador usa el mismo código de la aplicación, con semilla fija. La reducción de colores se probó y se retiró; no se menciona. Comprobamos que un proceso aparte que solo recibe el JPG da el mismo número de zonas. Cómo se hizo el conjunto del revisor: se alteraron fotos de WIDER con el código de la app; cada cara de 48 px o más se edita con probabilidad 0,6, con tipo al azar, margen de 0 a 0,35, 40 % en óvalo y JPEG de calidad 70 a 98; el 15 % de las fotos queda sin editar; semillas fijas. Entrenamiento con 3.000 fotos (el bosque usa 1.500) y validación con 600; no hay prueba final del revisor.</p></aside>
+    <p>Idea clave: la independencia entre la aplicación y el revisor; el revisor solo recibe el JPG. El generador usa el mismo código de la aplicación (src/ediciones.py), con semilla fija. Cada cara de 48 px o más se edita con probabilidad 0,6, con tipo al azar, margen de 0 a 0,35, 40 % en óvalo y JPEG de calidad 70 a 98; el 15 % de las fotos queda sin editar. La etiqueta es la región exacta y su tipo. Parches de 32x32, uno cada 16 px, alterado si cae completo en la región y natural si no toca nada: 218.743 alterados y 179.880 naturales. Rasgos: nitidez (Laplaciano), bordes, zonas planas, cuadrícula y residuo frente a la mediana. Bosque 1 (alterado o natural): 150 árboles, umbral 0,95, entrenado con 1.500 de las 3.000 fotos. Bosque 2 (qué tipo es): 300 árboles, unas 530 regiones por tipo. Las reglas no se entrenan; sus umbrales se ajustaron en validación. No se compararon otros tipos de modelo. Las alteraciones se hicieron sobre fotos de WIDER con la misma división sin fuga; no hay prueba final del revisor, solo entrenamiento y validación. La reducción de colores se probó y se retiró; no se menciona.</p></aside>
 </section>
 
-<section class="tab" id="tab-revisor-entrenamiento" data-grupo="Revisor (bonus)" data-titulo="Cómo entrenamos el revisor">
-  <!-- PARTE DE: [nombre] · ~1 min -->
-  <p class="etiqueta">Revisor: metodología</p>
-  <h2>Cómo entrenamos el revisor</h2>
-  <p class="sub"><b>Reconoce</b> la huella que deja cada edición: bloques planos en cuadrícula (pixelado), zonas lisas (desenfoque), color sólido (tapado) y píxeles al azar (ruido).</p>
-  <div class="dos">
-    <div class="tarjeta"><h3>Los datos: fotos alteradas por nosotros</h3><ul><li>Fotos de WIDER, con la misma división sin fuga</li><li>3.000 para entrenar y 600 para validar</li><li>Cada cara de 48 px o más se edita con probabilidad 0,6; el 15 % de las fotos queda sin editar</li><li>Tipo al azar entre los 4; el 40 % en óvalo</li><li>Se guardan como JPEG de calidad 70 a 98</li><li>La etiqueta es la región exacta y su tipo</li></ul></div>
-    <div class="tarjeta"><h3>El entrenamiento</h3><ol class="pasos"><li><b>Parches:</b> cuadros de 32x32, uno cada 16 px</li><li><b>Etiqueta:</b> alterado si cae completo en la región; natural si no toca nada</li><li><b>Rasgos:</b> nitidez (Laplaciano), bordes, zonas planas, cuadrícula y residuo frente a la mediana</li><li><b>Bosque 1:</b> decide alterado o natural; 218.743 parches alterados y 179.880 naturales</li><li><b>Bosque 2:</b> decide el tipo de cada zona, con unas 530 regiones por tipo</li><li><b>Umbral:</b> 0,95, elegido con las fotos 1 a 150 de validación</li><li><b>Resultado:</b> recall 0,65, precisión 0,60 y tipo correcto 0,96</li></ol></div>
+<section class="tab" id="tab-modelos-matriz" data-grupo="Revisor (bonus)" data-titulo="Cómo decide el revisor y qué tan bien">
+  <!-- PARTE DE: [nombre], ~1 min 30 s -->
+  <p class="etiqueta">Revisor: cómo decide y resultados</p>
+  <h2>Cómo decide el revisor y qué tan bien lo hace</h2>
+  <p class="sub-wp">(Trabajo en progreso)</p>
+  <div class="lane b lane-d">
+    <div class="etapas"><div class="et"><div class="ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-file"/></svg></div><b>Imagen JPG</b><span>solo llega el archivo</span></div><div class="et"><div class="ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-patches"/></svg></div><b>Parches</b><span>cuadritos de 32×32</span></div><div class="et"><div class="ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-eye"/></svg></div><b>Reglas y clasificador</b><span>las reglas mandan en pixelado y tapado</span></div><div class="et"><div class="ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-union"/></svg></div><b>Unir zonas</b><span>las vecinas se juntan en una</span></div><div class="et"><div class="ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-result"/></svg></div><b>Resultado</b><span>contorno rojo y tipo</span></div></div>
   </div>
-  <p class="pie">Las reglas no se entrenan: sus umbrales se ajustaron en validación. Mandan en pixelado y tapado, y el bosque completa el desenfoque y el ruido.</p>
-  <aside class="notas"><h3>Notas para quien expone</h3>
-    <p>Bosque 1: 150 árboles; bosque 2: 300 árboles. Se entrenó con 1.500 de las 3.000 fotos. No se compararon otros tipos de modelo para el revisor.</p></aside>
-</section>
-
-<section class="tab" id="tab-arq-revisor" data-grupo="Revisor (bonus)" data-titulo="Cómo decide el revisor">
-  <!-- PARTE DE: [nombre], ~40 s -->
-  <p class="etiqueta">Revisor: arquitectura</p>
-  <h2>Cómo decide el revisor</h2>
-  <svg class="diagrama" viewBox="0 0 900 250" role="img" aria-label="Cada parche pasa por reglas directas y por un clasificador entrenado; luego se combinan y se unen las zonas vecinas">
-    <defs><marker id="pt" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 1l8 4-8 4z" fill="var(--verde)"/></marker></defs>
-    <g class="nodo"><rect x="10" y="95" width="150" height="60" rx="10"/><text x="85" y="122" text-anchor="middle">Un parche</text><text x="85" y="142" text-anchor="middle" class="sm">de 32x32 píxeles</text></g>
-    <path d="M160 125 C 210 125 210 55 260 55" class="cx"/><path d="M160 125 C 210 125 210 195 260 195" class="cx"/>
-    <g class="nodo v"><rect x="260" y="20" width="270" height="70" rx="10"/><text x="395" y="48" text-anchor="middle">Reglas directas</text><text x="395" y="70" text-anchor="middle" class="sm">pixelado y tapado: bloques planos</text></g>
-    <g class="nodo v"><rect x="260" y="160" width="270" height="70" rx="10"/><text x="395" y="188" text-anchor="middle">Clasificador entrenado</text><text x="395" y="210" text-anchor="middle" class="sm">desenfoque y ruido: bordes y textura</text></g>
-    <path d="M530 55 C 580 55 580 125 630 125" class="cx"/><path d="M530 195 C 580 195 580 125 630 125" class="cx"/>
-    <g class="nodo o"><rect x="630" y="85" width="260" height="80" rx="10"/><text x="760" y="115" text-anchor="middle">Decisión final</text><text x="760" y="137" text-anchor="middle" class="sm">las reglas mandan donde aplican;</text><text x="760" y="153" text-anchor="middle" class="sm">se unen las zonas vecinas</text></g>
-  </svg>
-  <div class="tarjetas">
-    <div class="tarjeta"><h3>Reglas directas</h3><p>No necesitan entrenamiento y son exactas cuando aplican.</p></div>
-    <div class="tarjeta"><h3>Clasificador entrenado</h3><p>Aprendió con imágenes alteradas por nuestro propio generador.</p></div>
-    <div class="tarjeta"><h3>Una sola zona</h3><p>Las cajas vecinas se unen para no marcar lo mismo en trozos.</p></div>
-  </div>
-  <aside class="notas"><h3>Notas para quien expone</h3>
-    <p>Nombres concretos, si los piden: reglas de píxeles (cuadrícula de bloques planos para el pixelado, componente plano grande para el tapado); bosque aleatorio sobre rasgos de bordes y textura (Laplaciano, gradientes, residuo de mediana).</p></aside>
-</section>
-
-<section class="tab" id="tab-modelos-matriz" data-grupo="Revisor (bonus)" data-titulo="Matriz de confusión">
-  <!-- PARTE DE: [nombre], ~1 min -->
-  <p class="etiqueta">Revisor: resultados</p>
-  <h2>Matriz de confusión del revisor</h2>
-  <table class="mc">
+  <div class="res-rev">
+  <table class="mc mcr">
     <tr><th></th><th>Dijo: desenfoque</th><th>Dijo: pixelado</th><th>Dijo: tapado</th><th>Dijo: ruido</th><th>Dijo: nada</th><th>Total</th></tr>
     <tr><th class="fila">Real: desenfoque</th><td style="background:rgba(46,125,79,0.37);color:inherit">21</td><td class="mc0">0</td><td style="background:rgba(214,110,40,0.18);color:inherit">3</td><td class="mc0">0</td><td style="background:rgba(214,110,40,0.55);color:inherit">38</td><td class="tot">62</td></tr><tr><th class="fila">Real: pixelado</th><td class="mc0">0</td><td style="background:rgba(46,125,79,0.64);color:#fff">46</td><td class="mc0">0</td><td class="mc0">0</td><td style="background:rgba(214,110,40,0.22);color:inherit">7</td><td class="tot">53</td></tr><tr><th class="fila">Real: tapado</th><td style="background:rgba(214,110,40,0.16);color:inherit">1</td><td style="background:rgba(214,110,40,0.16);color:inherit">1</td><td style="background:rgba(46,125,79,0.51);color:inherit">34</td><td class="mc0">0</td><td style="background:rgba(214,110,40,0.4);color:inherit">24</td><td class="tot">60</td></tr><tr><th class="fila">Real: ruido</th><td class="mc0">0</td><td class="mc0">0</td><td style="background:rgba(214,110,40,0.16);color:inherit">1</td><td style="background:rgba(46,125,79,0.69);color:#fff">51</td><td style="background:rgba(214,110,40,0.31);color:inherit">15</td><td class="tot">67</td></tr><tr><th class="fila">Real: nada (falsa alarma)</th><td style="background:rgba(214,110,40,0.32);color:inherit">16</td><td style="background:rgba(214,110,40,0.29);color:inherit">13</td><td style="background:rgba(214,110,40,0.9);color:#fff">71</td><td style="background:rgba(214,110,40,0.21);color:inherit">6</td><td class="mc0">0</td><td class="tot">106</td></tr>
   </table>
-  <ul>
-    <li><b>Casi nunca confunde el tipo:</b> de las 158 zonas que encuentra, acierta el tipo en 152 (0,96).</li>
-    <li><b>Lo que más falla es no encontrar:</b> 84 de 242 zonas reales quedan sin detectar, sobre todo desenfoques (38 de 62).</li>
-    <li><b>Y las falsas alarmas:</b> 106 cajas sobran, 71 de ellas marcadas como tapado.</li>
-  </ul>
-  <p class="pie">Imágenes 150 a 300 de validación (datos sintéticos, una sola semilla). Una zona cuenta como encontrada si la caja la cubre al menos a la mitad (IoU de 0,5 o más). Recall 0,65, precisión 0,60.</p>
+    <div class="kpis"><div><b>0,65</b><span>recall: zonas alteradas que encuentra</span></div><div><b>0,60</b><span>precisión: cajas que sí eran alteración</span></div><div><b>0,96</b><span>tipo correcto cuando encuentra la zona</span></div></div>
+  </div>
+  <p class="pie"><b>Lo que más falla:</b> no encontrar desenfoques (38 de 62) y las falsas alarmas, sobre todo marcadas como tapado (71 de 106). Imágenes 150 a 300 de validación, datos sintéticos, una sola semilla.</p>
   <aside class="notas"><h3>Notas para quien expone</h3>
-    <p>Cómo leerla: cada fila es lo que de verdad se alteró y cada columna lo que dijo el revisor. La diagonal verde son los aciertos. La columna "no detectada" son zonas que el revisor no vio; la fila "falsa alarma" son cajas que marcó donde no había alteración.</p></aside>
+    <p>Cómo leer la matriz: cada fila es lo que de verdad se alteró y cada columna lo que dijo el revisor; la diagonal verde son los aciertos. «Dijo: nada» son zonas que el revisor no vio y la fila «falsa alarma» son cajas donde no había alteración. Una zona cuenta como encontrada si la caja la cubre al menos a la mitad (IoU de 0,5 o más). De las 158 zonas que encuentra, acierta el tipo en 152; no encuentra 84 de 242 zonas reales. Pendiente: medir el revisor en las 13 capturas reales de cámara que se revisaron. Reglas de píxeles: cuadrícula de bloques planos para el pixelado y componente plano grande para el tapado; bosque aleatorio sobre rasgos de bordes y textura para desenfoque y ruido.</p></aside>
 </section>
 
 
