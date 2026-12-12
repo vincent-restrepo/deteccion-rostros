@@ -245,6 +245,16 @@ table.mc td[style*="0.9)"]{color:#14301F!important;font-weight:700}
 #tab-t-region h2{margin-bottom:.4vh}
 #tab-t-region .nota-mod{padding:.9vh 16px}#tab-t-region .nota-mod p{margin:0;font-size:calc(var(--t)*.85);color:var(--tinta)}
 .sub-wp{margin:-.4vh 0 .6vh;font-size:calc(var(--t)*.95);color:var(--suave);font-style:italic}
+.pipe{display:grid;grid-template-columns:1fr auto 1fr auto 1.7fr auto 1.1fr auto 1.2fr auto 1.2fr;align-items:stretch;gap:0;margin-top:1vh}
+.pipe .mar{align-self:center;width:22px;height:10px}
+.pp{position:relative;background:var(--tarjeta);border:1px solid var(--borde);border-radius:10px;padding:1.6vh 10px 1.2vh;display:flex;flex-direction:column;align-items:center;text-align:center;gap:.6vh;min-width:0}
+.pp .ico{width:42px;height:42px}.pp b{font-size:calc(var(--t)*.95);line-height:1.15}.pp>span:not(.pn){font-size:calc(var(--t)*.78);color:var(--suave)}
+.pp .pn{position:absolute;top:6px;left:8px;width:22px;height:22px;border-radius:50%;background:var(--oscuro);color:#9ED06B;font-weight:700;font-size:12px;display:grid;place-items:center}
+.pp-fuentes{border-top:6px solid var(--verde)}
+.chips{display:grid;gap:.5vh;width:100%;margin-top:.4vh}.chips i{font-style:normal;font-size:calc(var(--t)*.78);background:var(--realce);border-radius:999px;padding:2px 8px;color:var(--tinta)}
+.chips i.m{background:var(--verde);color:var(--sobreverde);font-weight:700}
+.lg{font-size:calc(var(--t)*.62);color:var(--suave);display:flex;align-items:center;gap:6px}.lg i{width:10px;height:10px;border-radius:50%;background:var(--verde);display:inline-block}
+.pipe-pie{margin-top:1.6vh;background:var(--realce);border-radius:10px;padding:1vh 16px;font-size:calc(var(--t)*.9);text-align:center}
 </style>
 </head>
 <body>
@@ -435,24 +445,14 @@ table.mc td[style*="0.9)"]{color:#14301F!important;font-weight:700}
 </section>
 
 
-<section class="tab" id="tab-arq-detector" data-grupo="Detector de rostros" data-titulo="Cómo decide el detector">
-  <!-- PARTE DE: [nombre] · ~1 min -->
-  <p class="etiqueta">Detector: arquitectura</p>
-  <h2>Cómo decide el detector</h2>
-  <div class="flujo">
-    <div class="paso">Foto en gris</div><span class="flecha"></span>
-    <div class="paso">7 fuentes proponen cajas</div><span class="flecha"></span>
-    <div class="paso">Agrupar cajas parecidas</div><span class="flecha"></span>
-    <div class="paso">El clasificador decide</div><span class="flecha"></span>
-    <div class="paso b">Cara principal: umbral 0,1, máximo 3</div>
-  </div>
-  <div class="tarjetas">
-    <div class="tarjeta"><h3>Siete fuentes</h3><p>dlib, dlib girado 30° a cada lado, Haar frontal, Haar de perfil, HOG + SVM propio y cascada LBP propia. Cada una cubre un tipo de cara distinto.</p></div>
-    <div class="tarjeta"><h3>Un clasificador decide</h3><p>Mira qué fuentes coinciden, sus puntajes, el tamaño y la nitidez.</p></div>
-    <div class="tarjeta"><h3>En la cámara</h3><p>Cada detección tarda cerca de 1,2 s; entre detecciones, el flujo óptico (Lucas-Kanade) mueve la caja.</p></div>
-  </div>
+<section class="tab" id="tab-arq-detector" data-grupo="Detector de rostros" data-titulo="Pipeline del detector">
+  <!-- PARTE DE: [nombre] · ~1 min 30 s -->
+  <p class="etiqueta">Detector: cómo se encuentra una cara</p>
+  <h2>El pipeline del detector, de la foto a la cara escondida</h2>
+  <div class="pipe"><div class="pp"><div class="ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-cam"/></svg></div><span class="pn">1</span><b>Llega el cuadro</b><span>de la cámara, o una foto</span></div><i class="mar"></i><div class="pp"><div class="ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-patches"/></svg></div><span class="pn">2</span><b>Se prepara</b><span>en gris y a un tamaño de trabajo</span></div><i class="mar"></i><div class="pp pp-fuentes"><div class="ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-search"/></svg></div><span class="pn">3</span><b>Siete fuentes buscan</b><span>cada una propone cajas donde cree ver una cara</span><div class="chips"><i>dlib</i><i>dlib girada +30°</i><i>dlib girada −30°</i><i>Haar frontal</i><i>Haar de perfil</i><i class="m">HOG + SVM propio</i><i class="m">Cascada LBP propia</i></div><small class="lg"><i class="m"></i> entrenado por nosotros</small></div><i class="mar"></i><div class="pp"><div class="ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-merge"/></svg></div><span class="pn">4</span><b>Se agrupan</b><span>las cajas que se solapan más del 40 % cuentan como una</span></div><i class="mar"></i><div class="pp"><div class="ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-eye"/></svg></div><span class="pn">5</span><b>El clasificador decide</b><span>con 32 datos de cada grupo le da un puntaje de 0 a 1 de qué tan probable es que sea cara</span></div><i class="mar"></i><div class="pp"><div class="ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-result"/></svg></div><span class="pn">6</span><b>Se esconde</b><span>se esconden hasta 3 caras, las de mejor puntaje. El corte es permisivo (0,1): preferimos tapar de más</span></div></div>
+  <div class="pipe-pie"><b>Entre una detección y la siguiente</b> (cerca de 1,2 segundos) el flujo óptico mueve la caja para que siga a la cara.</div>
   <aside class="notas"><h3>Notas para quien expone</h3>
-    <p>El clasificador es un HistGradientBoosting; el umbral 0,1 y el máximo de 3 caras se eligieron con validación: es mejor tapar de más que dejar una cara visible. Una cara perdida se sigue escondiendo 1,6 s más.</p></aside>
+    <p>Las siete fuentes son dlib sobre la foto normal y girada 30° a cada lado, Haar frontal, Haar de perfil, el HOG + SVM propio y la cascada LBP propia; Haar de perfil se aplica también a la foto en espejo. Los 32 datos de cada grupo incluyen el puntaje de cada fuente, cuántas fuentes la vieron, tamaño, posición y forma, nitidez, contraste y el lugar que ocupa frente a los demás grupos de la imagen. El clasificador es un HistGradientBoosting de 130 árboles. El puntaje del clasificador no es una probabilidad exacta: se entrenó con muchos más grupos que no son cara que grupos que sí lo son, así que 0,1 no significa un 10 % de seguridad, sino un corte bajo a propósito. El umbral 0,1 y el máximo de 3 caras se eligieron con validación: en validación, con 0,1 se encuentra cerca del 82 % de las caras principales a cambio de unos 0,3 cuadros de más por foto; con 0,5 se encuentra cerca del 78 % con 0,06 de más. Es mejor tapar de más que dejar una cara visible. Una cara perdida se sigue escondiendo 1,6 s más. El revisor (bonus) no participa en este pipeline: solo mira imágenes ya guardadas.</p></aside>
 </section>
 
 <section class="tab" id="tab-modelos-optim" data-grupo="Detector de rostros" data-titulo="Cómo lo optimizamos">
