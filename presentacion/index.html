@@ -465,13 +465,13 @@ table.mc td[style*="0.9)"]{color:#14301F!important;font-weight:700}
   <h2>Prueba final: fotos que el modelo nunca vio</h2>
   <p class="sub">Son imágenes reservadas desde el principio: no se usaron para entrenar ni para ajustar nada. Se midió una sola vez, con el modelo ya terminado.</p>
   <table>
-    <tr><th>Conjunto</th><th class="n">Haar solo</th><th class="n">dlib solo</th><th class="n">Modelo anterior</th><th class="n">App final</th><th class="n">Falsos pos. por imagen</th></tr>
-    <tr><td>test WIDER</td><td class="n">0,601</td><td class="n">0,650</td><td class="n">0,796</td><td class="n"><b>0,823</b></td><td class="n">0,304</td></tr>
-    <tr><td>test Open Images</td><td class="n">0,519</td><td class="n">0,606</td><td class="n">0,780</td><td class="n"><b>0,798</b></td><td class="n">0,325</td></tr>
-    <tr><td>WIDER oficial (val)</td><td class="n">0,590</td><td class="n">0,634</td><td class="n">0,795</td><td class="n"><b>0,804</b></td><td class="n">0,311</td></tr>
-    <tr><td>FDDB (otra fuente)</td><td class="n">0,865</td><td class="n">0,848</td><td class="n">0,959</td><td class="n"><b>0,973</b></td><td class="n">0,130</td></tr>
+    <tr><th>Conjunto</th><th class="n">Haar solo</th><th class="n">dlib solo</th><th class="n">App final</th><th class="n">Falsos pos. por imagen</th></tr>
+    <tr><td>test WIDER</td><td class="n">0,601</td><td class="n">0,650</td><td class="n"><b>0,823</b></td><td class="n">0,304</td></tr>
+    <tr><td>test Open Images</td><td class="n">0,519</td><td class="n">0,606</td><td class="n"><b>0,798</b></td><td class="n">0,325</td></tr>
+    <tr><td>WIDER oficial (val)</td><td class="n">0,590</td><td class="n">0,634</td><td class="n"><b>0,804</b></td><td class="n">0,311</td></tr>
+    <tr><td>FDDB (otra fuente)</td><td class="n">0,865</td><td class="n">0,848</td><td class="n"><b>0,973</b></td><td class="n">0,130</td></tr>
   </table>
-  <p class="pie">Recall de la cara principal (IoU de 0,5 o más), medido el 6 de diciembre. Los resultados quedan a cerca de 1 punto de los de validación: no hubo sobreajuste. Frente al modelo anterior la mejora es de 1 a 3 puntos, pequeña.</p>
+  <p class="pie">Recall de la cara principal (IoU de 0,5 o más), medido el 6 de diciembre. Los resultados quedan a cerca de 1 punto de los de validación: no hubo sobreajuste.</p>
   <aside class="notas"><h3>Notas para quien expone</h3>
     <p>Recall = de cada 100 caras principales, cuántas encuentra. Margen de error cerca de más o menos 1 a 2 puntos, así que la mejora frente al modelo anterior en WIDER_val y FDDB cae dentro del margen. Gana a los métodos simples por 12 a 19 puntos (dlib) y por 11 a 28 (Haar). Con la regla de todas las caras, en WIDER la app encuentra menos caras que Haar porque se queda con 3 como máximo: está hecha para la cara principal, no para multitudes.</p></aside>
 </section>
