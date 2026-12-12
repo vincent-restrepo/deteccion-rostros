@@ -263,3 +263,4 @@
 - 2026-12-12 02:45 — «Cómo lo optimizamos»: se quita la nota del pie (último paso dentro del margen de error y el umbral 0,1).
 - 2026-12-12 02:55 — «Cuatro formas de esconder la cara»: la frase del ruido se reescribe con un ejemplo concreto (a = 0,8: queda 20 % de la cara y 80 % de ruido) en vez de «0 no cambia, 1 no deja nada».
 - 2026-12-12 03:00 — «Cuatro formas de esconder la cara»: en el pixelado «cuadritos de 16x16» pasa a «bloques de 16×16» (coincide con la fórmula: b y B). Se descartó «kernel»: el kernel es el filtro que se desliza por cada píxel (desenfoque), y el pixelado trabaja con bloques que no se solapan.
+- 2026-12-12 03:05 — Propuesta del bonus: se quita de la diapositiva «Cómo se construyó el revisor» la frase sobre WIDER y la prueba final (pasa a las notas). Sigue sin subirse.
