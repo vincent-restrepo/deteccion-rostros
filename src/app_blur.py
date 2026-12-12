@@ -103,7 +103,7 @@ def unir(cajas, umbral=0.3):
 
 
 def aplicar(img, cajas, modo, bloque=16, fuerza=1.0, color="negro", ruido=80):
-    forma = "rect" if modo in ("pixelado", "mosaico") else "ovalo"   # D7/D10/D23: desenfoque, tapado y ruido van en óvalo; pixelado y mosaico, en rectángulo (sus bloques son cuadros)
+    forma = "rect" if modo == "pixelado" else "ovalo"   # D7/D10: desenfoque, tapado y ruido van en óvalo; el pixelado, en rectángulo (sus bloques son cuadros)
     margen = MARGEN_RECT if forma == "rect" else MARGEN_OVALO   # D20
     for caja in unir(cajas):
         editar(img, caja, modo, margen, bloque, fuerza, color, forma, ruido)
@@ -279,7 +279,7 @@ button:hover{border-color:var(--acc)}#err{color:#c0392b;margin-top:8px}
 <div id="como">
 <h2>Cómo esconder</h2>
 <select id="modo" style="width:100%;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;margin-bottom:6px">
-<option value="desenfoque">Desenfoque (óvalo)</option><option value="pixelado">Pixelado (rectángulo)</option><option value="mosaico">Mosaico (rectángulo)</option><option value="tapado">Tapado sólido (óvalo)</option><option value="ruido">Ruido (óvalo)</option></select>
+<option value="desenfoque">Desenfoque (óvalo)</option><option value="pixelado">Pixelado (rectángulo)</option><option value="tapado">Tapado sólido (óvalo)</option><option value="ruido">Ruido (óvalo)</option></select>
 <div id="tam"><label style="display:block"><small>Tamaño del bloque: <b id="bv">16</b> × <b id="bv2">16</b> píxeles de la imagen. <span id="tamtxt">Cada bloque se pinta con su color promedio.</span></small>
 <input type="range" id="bloque" min="4" max="64" step="1" value="16" style="width:100%"></label></div>
 <div id="fz"><label style="display:block"><small>Intensidad del desenfoque: <b id="fv">1.0</b> (kernel gaussiano relativo al tamaño de la cara)</small>
@@ -308,7 +308,7 @@ const $=id=>document.getElementById(id);
 async function envia(){await fetch('/estado',{method:'POST',body:JSON.stringify({esconder:$('esconder').checked,
 modo:$('modo').value,bloque:+$('bloque').value,fuerza:+$('fuerza').value,color:$('color').value,ruido:+$('ruido').value})})}
 function vista(){const on=$('esconder').checked;$('txtesc').textContent=on?'Sí, esconder':'No, mostrar todo';
-$('como').classList.toggle('apagado',!on);$('modo').disabled=!on;const m=$('modo').value;$('tam').classList.toggle('apagado',m!=='pixelado'&&m!=='mosaico');$('tamtxt').textContent=m==='mosaico'?'Los bloques de la cara se revuelven (semilla fija 42; se puede deshacer).':'Cada bloque se pinta con su color promedio.';$('fz').classList.toggle('apagado',m!=='desenfoque');$('tp').classList.toggle('apagado',m!=='tapado');$('rz').classList.toggle('apagado',m!=='ruido');$('rv').textContent=$('ruido').value;$('bv').textContent=$('bv2').textContent=$('bloque').value;$('fv').textContent=(+$('fuerza').value).toFixed(1)}
+$('como').classList.toggle('apagado',!on);$('modo').disabled=!on;const m=$('modo').value;$('tam').classList.toggle('apagado',m!=='pixelado');$('tamtxt').textContent='Cada bloque se pinta con su color promedio.';$('fz').classList.toggle('apagado',m!=='desenfoque');$('tp').classList.toggle('apagado',m!=='tapado');$('rz').classList.toggle('apagado',m!=='ruido');$('rv').textContent=$('ruido').value;$('bv').textContent=$('bv2').textContent=$('bloque').value;$('fv').textContent=(+$('fuerza').value).toFixed(1)}
 ['esconder'].forEach(i=>$(i).onchange=()=>{vista();envia()});vista();envia();['modo','color'].forEach(i=>$(i).onchange=()=>{vista();envia()});['bloque','fuerza','ruido'].forEach(i=>$(i).oninput=()=>{vista();envia()});
 $('cap').onclick=async()=>{const r=await (await fetch('/captura',{method:'POST'})).json();$('msg').textContent=' '+(r.ruta||r.error);$('sig').style.display=r.ruta?'block':'none'}
 $('sig').onclick=()=>{document.querySelector('main').style.display='none';$('p2').style.display='block';$('foto').src='/captura.jpg?'+Date.now();$('lista').innerHTML='';$('estado2').textContent='Esta es la foto que tomaste. Pulsa «Reconocer transformación».'}
@@ -386,7 +386,7 @@ class H(BaseHTTPRequestHandler):
                     if k in d: ESTADO[k] = bool(d[k])
                 if isinstance(d.get("bloque"), int) and 4 <= d["bloque"] <= 64: ESTADO["bloque"] = d["bloque"]
                 if isinstance(d.get("fuerza"), (int, float)) and 0.2 <= d["fuerza"] <= 3.0: ESTADO["fuerza"] = float(d["fuerza"])
-                if d.get("modo") in ("desenfoque", "pixelado", "mosaico", "tapado", "ruido"): ESTADO["modo"] = d["modo"]   # sin campo «semilla»: es fija (D23)
+                if d.get("modo") in ("desenfoque", "pixelado", "tapado", "ruido"): ESTADO["modo"] = d["modo"]
                 if d.get("color") in ("negro", "blanco", "promedio"): ESTADO["color"] = d["color"]
                 if isinstance(d.get("ruido"), (int, float)) and 10 <= d["ruido"] <= 100: ESTADO["ruido"] = float(d["ruido"])
             self._json({"ok": True})
