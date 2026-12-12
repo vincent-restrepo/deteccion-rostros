@@ -229,6 +229,9 @@ a.enlace{color:var(--verde);font-weight:600;text-decoration:underline;text-under
 
 table.mc td[style*="0.9)"]{color:#14301F!important;font-weight:700}
 @media (prefers-color-scheme: dark){.etapa.e3 span,.etapa.e3 em,.etapa.e4 span,.etapa.e4 em{color:var(--tinta)}}
+#tab-metricas table{margin:0}#tab-metricas th,#tab-metricas td{padding:.7vh 10px}
+#tab-metricas .dos{margin-top:1.4vh}#tab-metricas .tarjeta{padding:1.2vh 18px}#tab-metricas .tarjeta h3{margin:0}
+#tab-metricas .columnas{height:15vh}#tab-metricas .barras{gap:.5vh}
 </style>
 </head>
 <body>
@@ -398,7 +401,7 @@ table.mc td[style*="0.9)"]{color:#14301F!important;font-weight:700}
 
 
 <section class="tab" id="tab-metricas" data-grupo="Detector de rostros" data-titulo="Métricas de entrenamiento">
-  <!-- PARTE DE: [nombre] · ~40 s -->
+  <!-- PARTE DE: [nombre] · ~1 min 30 s -->
   <p class="etiqueta">Detector: métricas de entrenamiento</p>
   <h2>Métricas del entrenamiento de los dos modelos propios</h2>
   <table>
@@ -406,15 +409,6 @@ table.mc td[style*="0.9)"]{color:#14301F!important;font-weight:700}
     <tr><td><b>HOG + SVM propio</b></td><td>Por rondas de minado</td><td>Exactitud en la última ronda</td><td class="n"><b>0,933</b></td><td>Solo: recall 0,523 y precisión 0,845</td></tr>
     <tr><td><b>Cascada LBP propia</b></td><td>Por etapas</td><td>Caras y fondos que pasan cada etapa</td><td class="n"><b>99,5 % y 49 %</b></td><td>Suma 0,7 puntos al detector</td></tr>
   </table>
-  <div class="formula-m izq"><p><b>Sin épocas:</b> estos modelos no se entrenan por épocas. La SVM se resuelve completa en cada ronda de minado, y la cascada avanza etapa por etapa hasta cumplir su meta de caras y fondos.</p></div>
-  <aside class="notas"><h3>Notas para quien expone</h3>
-    <p>Exactitud del HOG + SVM por ronda: 0,950, 0,938 y 0,933. Validación del HOG + SVM solo con umbral 0.</p></aside>
-</section>
-
-<section class="tab" id="tab-avance" data-grupo="Detector de rostros" data-titulo="Cómo avanzó el entrenamiento">
-  <!-- PARTE DE: [nombre] · ~50 s -->
-  <p class="etiqueta">Detector: métricas de entrenamiento</p>
-  <h2>Cómo avanzó el entrenamiento</h2>
   <div class="dos">
     <div class="tarjeta"><h3>HOG + SVM</h3><p>Exactitud en cada ronda de minado</p>
       <div class="columnas"><div><span>0,950</span><i style="height:100%"></i><b>Ronda 0</b></div><div><span>0,938</span><i style="height:80%"></i><b>Ronda 1</b></div><div><span>0,933</span><i style="height:72%"></i><b>Ronda 2</b></div></div>
@@ -422,9 +416,11 @@ table.mc td[style*="0.9)"]{color:#14301F!important;font-weight:700}
     <div class="tarjeta"><h3>Cascada LBP</h3><p>De cada 100 fondos, cuántos siguen después de cada etapa</p><div class="barras"><div class="fila-b"><b>Etapa 1</b><i style="width:100%"></i><span>44,3</span></div><div class="fila-b"><b>Etapa 3</b><i style="width:78%"></i><span>12,2</span></div><div class="fila-b"><b>Etapa 6</b><i style="width:58%"></i><span>1,98</span></div><div class="fila-b"><b>Etapa 9</b><i style="width:41%"></i><span>0,348</span></div><div class="fila-b"><b>Etapa 12</b><i style="width:27%"></i><span>0,0639</span></div><div class="fila-b"><b>Etapa 18</b><i style="width:12%"></i><span>0,00268</span></div></div>
       <p>Cada etapa deja pasar el 99,5 % de las caras y descarta cerca de la mitad de los fondos que quedan.</p></div>
   </div>
+  <p class="pie"><b>Sin épocas:</b> estos modelos no se entrenan por épocas. La SVM se resuelve completa en cada ronda de minado, y la cascada avanza etapa por etapa hasta cumplir su meta de caras y fondos.</p>
   <aside class="notas"><h3>Notas para quien expone</h3>
-    <p>Como estos modelos no usan épocas, se muestra cómo avanzó cada uno según su propia forma de entrenar. Las columnas del HOG + SVM empiezan en 0,90 para que se note la diferencia.</p></aside>
+    <p>Exactitud del HOG + SVM por ronda: 0,950, 0,938 y 0,933. Validación del HOG + SVM solo con umbral 0. Como estos modelos no usan épocas, se muestra cómo avanzó cada uno según su propia forma de entrenar. Las columnas del HOG + SVM empiezan en 0,90 para que se note la diferencia.</p></aside>
 </section>
+
 
 <section class="tab" id="tab-matrices-entrenamiento" data-grupo="Detector de rostros" data-titulo="Matrices del entrenamiento">
   <!-- PARTE DE: [nombre] · ~30 s -->
