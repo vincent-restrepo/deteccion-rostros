@@ -429,11 +429,11 @@ table.mc td[style*="0.9)"]{color:#14301F!important;font-weight:700}
   <h2>Métricas del entrenamiento de los dos modelos propios</h2>
   <table>
     <tr><th>Modelo</th><th>Cómo se entrena</th><th>Métrica de entrenamiento</th><th class="n">Valor</th><th>Resultado en validación</th></tr>
-    <tr><td><b>HOG + SVM propio</b></td><td>Por rondas de minado</td><td>Exactitud en la última ronda</td><td class="n"><b>0,933</b></td><td>Solo: recall 0,523 y precisión 0,845</td></tr>
+    <tr><td><b>HOG + SVM propio</b></td><td>Por rondas de minado</td><td>Accuracy en la última ronda</td><td class="n"><b>0,933</b></td><td>Solo: recall 0,523 y precisión 0,845</td></tr>
     <tr><td><b>Cascada LBP propia</b></td><td>Por etapas</td><td>Caras y fondos que pasan cada etapa</td><td class="n"><b>99,5 % y 49 %</b></td><td>Suma 0,7 puntos al detector</td></tr>
   </table>
   <div class="dos">
-    <div class="tarjeta"><h3>HOG + SVM</h3><p>Exactitud en cada ronda de minado</p>
+    <div class="tarjeta"><h3>HOG + SVM</h3><p>Accuracy en cada ronda de minado</p>
       <div class="columnas"><div><span>0,950</span><i style="height:100%"></i><b>Ronda 0</b></div><div><span>0,938</span><i style="height:80%"></i><b>Ronda 1</b></div><div><span>0,933</span><i style="height:72%"></i><b>Ronda 2</b></div></div>
       <p>Baja un poco porque cada ronda agrega fondos más difíciles.</p></div>
     <div class="tarjeta"><h3>Cascada LBP</h3><p>De cada 100 fondos, cuántos siguen después de cada etapa</p><div class="barras"><div class="fila-b"><b>Etapa 1</b><i style="width:100%"></i><span>44,3</span></div><div class="fila-b"><b>Etapa 3</b><i style="width:78%"></i><span>12,2</span></div><div class="fila-b"><b>Etapa 6</b><i style="width:58%"></i><span>1,98</span></div><div class="fila-b"><b>Etapa 9</b><i style="width:41%"></i><span>0,348</span></div><div class="fila-b"><b>Etapa 12</b><i style="width:27%"></i><span>0,0639</span></div><div class="fila-b"><b>Etapa 18</b><i style="width:12%"></i><span>0,00268</span></div></div>
@@ -441,7 +441,7 @@ table.mc td[style*="0.9)"]{color:#14301F!important;font-weight:700}
   </div>
   <p class="pie"><b>Sin épocas:</b> estos modelos no se entrenan por épocas. La SVM se resuelve completa en cada ronda de minado, y la cascada avanza etapa por etapa hasta cumplir su meta de caras y fondos.</p>
   <aside class="notas"><h3>Notas para quien expone</h3>
-    <p>Exactitud del HOG + SVM por ronda: 0,950, 0,938 y 0,933. Validación del HOG + SVM solo con umbral 0. Como estos modelos no usan épocas, se muestra cómo avanzó cada uno según su propia forma de entrenar. Las columnas del HOG + SVM empiezan en 0,90 para que se note la diferencia.</p></aside>
+    <p>Accuracy del HOG + SVM por ronda: 0,950, 0,938 y 0,933. Validación del HOG + SVM solo con umbral 0. Como estos modelos no usan épocas, se muestra cómo avanzó cada uno según su propia forma de entrenar. Las columnas del HOG + SVM empiezan en 0,90 para que se note la diferencia.</p></aside>
 </section>
 
 
