@@ -254,3 +254,4 @@
 - 2026-12-12 01:10 — Explicado a Vincent el umbral 0,1 y por qué no es exageradamente bajo (E53: con el modelo final, de 0,5 a 0,1 el recall de la cara principal sube de 0,777 a 0,817 y los falsos de 0,06 a 0,31 por imagen; 0,2 es el punto medio: 0,795 y 0,18). No se cambió el umbral: sigue en 0,1 por privacidad.
 - 2026-12-12 01:20 — Presentación, «Prueba final» (9/11 del Detector): se quita la columna «Modelo anterior» y la frase del pie que la mencionaba; las cifras del modelo anterior siguen en las notas y en experimentos.md (E51).
 - 2026-12-12 01:25 — Presentación, «Prueba final»: se quita la fila «WIDER oficial (val)»; quedan test WIDER, test Open Images y FDDB. Sus cifras (recall 0,804) siguen en experimentos.md (E51).
+- 2026-12-12 01:30 — Presentación, «Prueba final»: la columna «App final» pasa a llamarse «Detector equipo».
