@@ -78,6 +78,13 @@ td.n,th.n{text-align:right;white-space:nowrap}
 .formula-m{background:var(--tarjeta);border:1px solid var(--borde);border-left:6px solid var(--verde);padding:1.4vh 16px;overflow:hidden}
 .formula-m math{font-size:clamp(18px,3.4vh,30px)}
 .formula-m p{font-size:calc(var(--t)*.85);color:var(--suave);margin:.8vh 0 0}
+.efectos{display:grid;grid-template-columns:.8fr repeat(4,1fr);gap:16px;align-items:stretch}
+.efectos figure{margin:0;display:flex;flex-direction:column;align-items:center}.efectos img{width:100%;max-height:25vh;object-fit:contain;border:1px solid var(--borde);border-radius:6px}.efectos figcaption{font-size:calc(var(--t)*.9);color:var(--suave);margin-top:4px;font-weight:700}
+.efc{background:var(--tarjeta);border:1px solid var(--borde);border-top:6px solid var(--verde);border-radius:8px;padding:1.2vh 12px;display:flex;flex-direction:column;gap:.8vh;min-width:0}
+.efc h3{margin:0}.efc .pastilla{align-self:flex-start;font-size:calc(var(--t)*.72);padding:2px 10px}
+.efc .idea2{margin:0;font-weight:700;font-size:calc(var(--t)*1.02);line-height:1.2}.efc .fr{margin:0;color:var(--suave);font-size:calc(var(--t)*.82)}
+.efc .fm{background:var(--realce);border-radius:6px;padding:.8vh 6px;display:grid;place-items:center;overflow:hidden;margin-top:auto}.efc .fm math{font-size:clamp(15px,2.6vh,24px)}
+.efo{align-self:center}
 .par{display:flex;justify-content:center;gap:16px;min-height:0;flex:1}
 .par figure{margin:0;display:flex;flex-direction:column;align-items:center;min-height:0}
 .par img{max-height:calc(100vh - 380px);min-height:120px;max-width:100%;width:auto;border:1px solid var(--borde);display:block}
@@ -533,39 +540,23 @@ table.mc td[style*="0.9)"]{color:#14301F!important;font-weight:700}
     <p>Recall = de cada 100 caras principales, cuántas encuentra. Margen de error cerca de más o menos 1 a 2 puntos, así que la mejora frente al modelo anterior en WIDER_val y FDDB cae dentro del margen. Gana a los métodos simples por 12 a 19 puntos (dlib) y por 11 a 28 (Haar). Con la regla de todas las caras, en WIDER la app encuentra menos caras que Haar porque se queda con 3 como máximo: está hecha para la cara principal, no para multitudes.</p></aside>
 </section>
 
-<section class="tab" id="tab-t-pixelado-mosaico" data-grupo="Detector de rostros" data-titulo="Pixelado y mosaico">
-  <!-- PARTE DE: [nombre] · ~40 s -->
+<section class="tab" id="tab-t-efectos" data-grupo="Detector de rostros" data-titulo="Cómo se esconde la cara">
+  <!-- PARTE DE: [nombre] · ~1 min 30 s -->
   <p class="etiqueta">Detector: cómo se esconde la cara</p>
-  <h2>Pixelado y mosaico</h2>
-  <div class="dos"><div class="trans"><div class="trans-tit"><h3>Pixelado</h3><span class="pastilla">Submuestreo, operación de vecindad</span></div><div class="par"><figure><img src="img/original.png" alt="Dibujo de una cara, original"><figcaption>Antes</figcaption></figure><figure><img src="img/pixelado.png" alt="El mismo dibujo con la cara en modo pixelado"><figcaption>Después</figcaption></figure></div><div class="formula-m"><p class="idea">cada bloque = promedio de sus píxeles</p>
-      <p>La cara se parte en cuadritos de 16x16 píxeles y cada cuadrito se pinta con el color promedio de lo que tenía dentro.</p></div><div class="formula-m"><math display="block"><mrow><msup><mi>I</mi><mo>′</mo></msup><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo><mo>=</mo><mfrac><mn>1</mn><msup><mi>b</mi><mn>2</mn></msup></mfrac><munder><mo>∑</mo><mrow><mo>(</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo>)</mo><mo>∈</mo><mi>B</mi></mrow></munder><mi>I</mi><mo>(</mo><mi>u</mi><mo>,</mo><mi>v</mi><mo>)</mo></mrow></math>
-      <p>I: imagen original. I′: imagen resultante.<br>b: lado del bloque en píxeles (16 por defecto).<br>B: bloque que contiene al píxel (x,y); (u,v) recorre sus píxeles.</p></div></div><div class="trans"><div class="trans-tit"><h3>Mosaico</h3><span class="pastilla">Transformación geométrica, permutación</span></div><div class="par"><figure><img src="img/original.png" alt="Dibujo de una cara, original"><figcaption>Antes</figcaption></figure><figure><img src="img/mosaico.png" alt="El mismo dibujo con la cara en modo mosaico"><figcaption>Después</figcaption></figure></div><div class="formula-m"><p class="idea">los bloques cambian de lugar</p>
-      <p>La cara se parte en cuadritos y se revuelven de lugar, sin promediarlos. Se puede deshacer: es una demostración, no una protección.</p></div><div class="formula-m"><math display="block"><mrow><msup><mi>B</mi><mo>′</mo></msup><mo>[</mo><mi>i</mi><mo>]</mo><mo>=</mo><mi>B</mi><mo>[</mo><mi>π</mi><mo>(</mo><mi>i</mi><mo>)</mo><mo>]</mo></mrow></math>
-      <p>B[i]: bloque en la posición i. B′[i]: bloque que queda en esa posición.<br>π: orden revuelto fijo, generado con semilla 42.</p></div></div></div>
-</section>
-
-<section class="tab" id="tab-t-desenfoque-tapado" data-grupo="Detector de rostros" data-titulo="Desenfoque y tapado">
-  <!-- PARTE DE: [nombre] · ~40 s -->
-  <p class="etiqueta">Detector: cómo se esconde la cara</p>
-  <h2>Desenfoque y tapado</h2>
-  <div class="dos"><div class="trans"><div class="trans-tit"><h3>Desenfoque</h3><span class="pastilla">Convolución, filtro pasa bajos</span></div><div class="par"><figure><img src="img/original.png" alt="Dibujo de una cara, original"><figcaption>Antes</figcaption></figure><figure><img src="img/desenfoque.png" alt="El mismo dibujo con la cara en modo desenfoque"><figcaption>Después</figcaption></figure></div><div class="formula-m"><p class="idea">cada píxel = promedio ponderado de sus vecinos</p>
-      <p>Cada píxel se mezcla con los que tiene alrededor; los más cercanos pesan más (filtro gaussiano). Para ir rápido se hace sobre la región reducida a 1/4 y luego se agranda.</p></div><div class="formula-m"><math display="block"><mrow><msup><mi>I</mi><mo>′</mo></msup><mo>=</mo><msub><mi>G</mi><mi>σ</mi></msub><mo>∗</mo><mi>I</mi><mo>,</mo><mspace width="1em"/><msub><mi>G</mi><mi>σ</mi></msub><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo><mo>∝</mo><msup><mi>e</mi><mrow><mo>−</mo><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><msup><mi>y</mi><mn>2</mn></msup></mrow><mrow><mn>2</mn><msup><mi>σ</mi><mn>2</mn></msup></mrow></mfrac></mrow></msup></mrow></math>
-      <p>∗: convolución. G: campana gaussiana que da los pesos.<br>σ: ancho de la campana; crece con el tamaño de la cara.<br>x, y: distancia de cada vecino al píxel central.</p></div></div><div class="trans"><div class="trans-tit"><h3>Tapado</h3><span class="pastilla">Máscara, operación binaria</span></div><div class="par"><figure><img src="img/original.png" alt="Dibujo de una cara, original"><figcaption>Antes</figcaption></figure><figure><img src="img/tapado.png" alt="El mismo dibujo con la cara en modo tapado"><figcaption>Después</figcaption></figure></div><div class="formula-m"><p class="idea">región de la cara = un solo color</p>
-      <p>Toda la región se pinta de un color fijo: negro, blanco, el promedio de la región o uno aleatorio.</p></div><div class="formula-m"><math display="block"><mrow><msup><mi>I</mi><mo>′</mo></msup><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo><mo>=</mo><mi>c</mi><mtext>&#160;si&#160;</mtext><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo><mo>∈</mo><mi>R</mi></mrow></math>
-      <p>c: color elegido (negro, blanco o el promedio de la cara).<br>R: región de la cara (óvalo). Fuera de R la imagen no cambia.</p></div></div></div>
-</section>
-
-<section class="tab" id="tab-t-ruido" data-grupo="Detector de rostros" data-titulo="Ruido">
-  <!-- PARTE DE: [nombre], ~20 s -->
-  <p class="etiqueta">Detector: cómo se esconde la cara</p>
-  <h2>Ruido <span class="pastilla">Ruido, operación píxel a píxel</span></h2>
-  <div class="par"><figure><img src="img/original.png" alt="Dibujo de una cara, original"><figcaption>Antes</figcaption></figure><figure><img src="img/ruido.png" alt="El mismo dibujo con la cara en modo ruido"><figcaption>Después</figcaption></figure></div>
-  <div class="dos">
-    <div class="formula-m"><p class="idea">nuevo = cara + puntos al azar</p>
-      <p>Cuánto se mezcla lo decide a: con a = 1 no queda nada de la cara; con a = 0 no cambia. En la foto, a = 0,8.</p></div>
-    <div class="formula-m"><math display="block"><mrow><msup><mi>I</mi><mo>′</mo></msup><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo><mo>=</mo><mo>(</mo><mn>1</mn><mo>−</mo><mi>a</mi><mo>)</mo><mo>&#8290;</mo><mi>I</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo><mo>+</mo><mi>a</mi><mo>&#8290;</mo><mi>N</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo></mrow></math>
-      <p>a: intensidad entre 0 y 1 (0,8 por defecto).<br>N: valor al azar entre 0 y 255 para cada píxel.<br>I: imagen original.</p></div>
+  <h2>Cuatro formas de esconder la cara</h2>
+  <div class="efectos">
+    <div class="efo"><figure><img src="img/original.png" alt="Dibujo de una cara, original"><figcaption>Original</figcaption></figure></div>
+    <div class="efc"><figure><img src="img/pixelado.png" alt="La cara pixelada"></figure><h3>Pixelado</h3><span class="pastilla">Operación de vecindad</span>
+      <p class="idea2">cada bloque = su promedio</p><p class="fr">Cuadritos de 16x16 píxeles, cada uno del color promedio de lo que tenía.</p><div class="fm"><math display="block"><mrow><msup><mi>I</mi><mo>′</mo></msup><mo>=</mo><mfrac><mn>1</mn><msup><mi>b</mi><mn>2</mn></msup></mfrac><munder><mo>∑</mo><mrow><mi>p</mi><mo>∈</mo><mi>B</mi></mrow></munder><mi>I</mi><mo>(</mo><mi>p</mi><mo>)</mo></mrow></math></div></div>
+    <div class="efc"><figure><img src="img/desenfoque.png" alt="La cara desenfocada"></figure><h3>Desenfoque</h3><span class="pastilla">Convolución, pasa bajos</span>
+      <p class="idea2">cada píxel = mezcla de sus vecinos</p><p class="fr">Los más cercanos pesan más (filtro gaussiano).</p><div class="fm"><math display="block"><mrow><msup><mi>I</mi><mo>′</mo></msup><mo>=</mo><msub><mi>G</mi><mi>σ</mi></msub><mo>∗</mo><mi>I</mi></mrow></math></div></div>
+    <div class="efc"><figure><img src="img/tapado.png" alt="La cara tapada"></figure><h3>Tapado</h3><span class="pastilla">Máscara</span>
+      <p class="idea2">la región = un solo color</p><p class="fr">Se pinta toda la región de un color fijo.</p><div class="fm"><math display="block"><mrow><msup><mi>I</mi><mo>′</mo></msup><mo>=</mo><mi>c</mi><mtext>&#160;en&#160;</mtext><mi>R</mi></mrow></math></div></div>
+    <div class="efc"><figure><img src="img/ruido.png" alt="La cara con ruido"></figure><h3>Ruido</h3><span class="pastilla">Píxel a píxel</span>
+      <p class="idea2">cara + puntos al azar</p><p class="fr">El valor a decide cuánto se mezcla: 0 no cambia, 1 no deja nada.</p><div class="fm"><math display="block"><mrow><msup><mi>I</mi><mo>′</mo></msup><mo>=</mo><mo>(</mo><mn>1</mn><mo>−</mo><mi>a</mi><mo>)</mo><mo>&#8290;</mo><mi>I</mi><mo>+</mo><mi>a</mi><mo>&#8290;</mo><mi>N</mi></mrow></math></div></div>
   </div>
+  <aside class="notas"><h3>Notas para quien expone</h3>
+    <p>I: imagen original. I′: imagen resultante. Pixelado: b es el lado del bloque (16 por defecto) y B el bloque que contiene al píxel. Desenfoque: ∗ es convolución, G es una campana gaussiana que da los pesos y σ su ancho, que crece con el tamaño de la cara; para ir rápido se hace sobre la región reducida a 1/4 y luego se agranda. Tapado: c es el color (negro, blanco o el promedio) y R la región de la cara (óvalo); fuera de R la imagen no cambia. Ruido: a es la intensidad entre 0 y 1 (0,8 por defecto) y N un valor al azar entre 0 y 255 por píxel.</p></aside>
 </section>
 
 <section class="tab" id="tab-limites" data-grupo="Detector de rostros" data-titulo="Lo que no hace bien">
