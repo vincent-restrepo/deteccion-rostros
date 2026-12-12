@@ -422,35 +422,6 @@ table.mc td[style*="0.9)"]{color:#14301F!important;font-weight:700}
 </section>
 
 
-<section class="tab" id="tab-matrices-entrenamiento" data-grupo="Detector de rostros" data-titulo="Matrices del entrenamiento">
-  <!-- PARTE DE: [nombre] · ~30 s -->
-  <p class="etiqueta">Detector: métricas de entrenamiento</p>
-  <h2>Matrices de confusión del entrenamiento</h2>
-  <p class="sub">Espacio reservado para pegar cada matriz cuando esté disponible.</p>
-  <div class="dos"><div class="tarjeta punteada"><h3>HOG + SVM propio</h3><table class="mc mc2"><tr><th></th><th>Dijo: cara</th><th>Dijo: fondo</th></tr><tr><th class="fila">Real: cara</th><td class="vacia ok"><b>Por llenar</b><span>Verdaderos positivos</span></td><td class="vacia mal"><b>Por llenar</b><span>Falsos negativos</span></td></tr><tr><th class="fila">Real: fondo</th><td class="vacia mal"><b>Por llenar</b><span>Falsos positivos</span></td><td class="vacia ok"><b>Por llenar</b><span>Verdaderos negativos</span></td></tr></table></div><div class="tarjeta punteada"><h3>Cascada LBP propia</h3><table class="mc mc2"><tr><th></th><th>Dijo: cara</th><th>Dijo: fondo</th></tr><tr><th class="fila">Real: cara</th><td class="vacia ok"><b>Por llenar</b><span>Verdaderos positivos</span></td><td class="vacia mal"><b>Por llenar</b><span>Falsos negativos</span></td></tr><tr><th class="fila">Real: fondo</th><td class="vacia mal"><b>Por llenar</b><span>Falsos positivos</span></td><td class="vacia ok"><b>Por llenar</b><span>Verdaderos negativos</span></td></tr></table></div></div>
-  <div class="pendiente"><b>Por llenar con Vincent:</b> las matrices de confusión de entrenamiento de los dos modelos.</div>
-</section>
-
-<section class="tab" id="tab-modelos-matriz-detector" data-grupo="Detector de rostros" data-titulo="Matriz del detector">
-  <!-- PARTE DE: [nombre], ~1 min -->
-  <p class="etiqueta">Detector: resultados</p>
-  <h2>Matriz de confusión del detector completo</h2>
-  <table class="mc mc2">
-    <tr><th></th><th>Dijo: cara</th><th>Dijo: no cara</th><th>Total</th></tr>
-    <tr><th class="fila">Real: cara</th><td style="background:rgba(46,125,79,0.5);color:inherit">1.324<small>encontradas</small></td><td style="background:rgba(214,110,40,0.36);color:inherit">448<small>perdidas</small></td><td class="tot">1.772</td></tr>
-    <tr><th class="fila">Real: no cara</th><td style="background:rgba(214,110,40,0.33);color:inherit">375<small>falsas alarmas</small></td><td style="background:rgba(46,125,79,0.88);color:#fff">16.451<small>bien descartadas</small></td><td class="tot">16.826</td></tr>
-  </table>
-  <ul>
-    <li><b>Encuentra 1.324 de 1.772 caras (75 %).</b></li>
-    <li><b>Descarta bien lo que no es cara:</b> 16.451 de 16.826 (97,8 %). Las falsas alarmas son 375, cerca de 0,31 por imagen.</li>
-    <li><b>Se le escapan 448 (25 %):</b> en 310 ningún método propuso la caja y en 138 la propuso y el clasificador la descartó.</li>
-    <li><b>Precisión 0,78, recall 0,75</b> sobre todas las caras de 48 px o más; con la cara principal sola el recall es cerca de 0,8.</li>
-  </ul>
-  <p class="pie">Cada unidad es un grupo de cajas candidatas, que es lo que decide el clasificador de boosting; hay muchas más "no cara" que "cara", por eso el número de abajo a la derecha es tan grande. Validación, 1.200 imágenes, umbral 0,1, modelo de 4 fuentes (el final de 7 fuentes se midió en la prueba final).</p>
-  <aside class="notas"><h3>Notas para quien expone</h3>
-    <p>Aquí sí hay "no cara" verdaderas: son los grupos de cajas que de verdad no son una cara y el clasificador descarta. Se cuenta como cara real un grupo que coincide con una cara marcada (IoU de 0,5 o más). Los grupos sobre caras de menos de 48 px no cuentan.</p></aside>
-</section>
-
 <section class="tab" id="tab-arq-detector" data-grupo="Detector de rostros" data-titulo="Cómo decide el detector">
   <!-- PARTE DE: [nombre] · ~1 min -->
   <p class="etiqueta">Detector: arquitectura</p>
