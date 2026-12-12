@@ -205,6 +205,10 @@ a.enlace{color:var(--verde);font-weight:600;text-decoration:underline;text-under
 .mflujo{display:flex;align-items:stretch;gap:0}.mp{flex:1;min-width:0;background:var(--realce);border-radius:10px;padding:1vh 12px;text-align:center;display:flex;flex-direction:column;justify-content:center}
 .mp b{font-size:clamp(24px,4.6vh,40px);line-height:1.05;color:var(--verde);font-weight:800}.mp span{font-weight:700;font-size:calc(var(--t)*.9)}.mp em{font-style:normal;color:var(--suave);font-size:calc(var(--t)*.72);margin-top:2px}
 .mar{flex:none;width:26px;align-self:center;height:10px;position:relative}.mar::after{content:"";position:absolute;left:5px;top:0;border:solid var(--verde);border-width:0 4px 4px 0;padding:4px;transform:rotate(-45deg)}
+.mfin{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.mtag{flex:none;background:var(--oscuro);color:#9ED06B;font-weight:700;font-size:calc(var(--t)*.8);padding:3px 12px;border-radius:999px}
+.mfin p{margin:0;color:var(--suave);font-size:calc(var(--t)*.9)}
+.mbars{flex:1 1 300px;max-width:520px;display:grid;gap:.5vh}.mbars>div{display:grid;grid-template-columns:130px 1fr 44px;align-items:center;gap:8px;font-size:calc(var(--t)*.8)}.mbars em{font-style:normal;color:var(--suave)}.mbars i{display:block;height:1.6vh;min-height:10px;border-radius:6px;background:var(--suave);opacity:.55}.mbars i.p{background:var(--verde);opacity:1}.mbars b{text-align:right}
+.mchips{display:flex;gap:10px;flex-wrap:wrap}.mchips span{background:var(--realce);border-radius:999px;padding:4px 14px;font-size:calc(var(--t)*.9)}.mchips b{color:var(--verde);font-size:calc(var(--t)*1.2)}
 .mres{margin:0;font-size:calc(var(--t)*.95)}.mdat{margin:0;font-size:calc(var(--t)*.72);color:var(--suave)}
 .pre-tam{padding:1.4vh 18px 0;font-size:calc(var(--t)*.72);text-transform:uppercase;letter-spacing:.06em;color:var(--suave);font-weight:700}
 .pre-gran{padding:.4vh 18px .4vh;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.pre-gran b{font-size:clamp(44px,9vh,80px);line-height:1;color:var(--verde);font-weight:800}.pre-gran span{font-size:calc(var(--t)*.95);color:var(--suave)}
@@ -388,13 +392,13 @@ table.mc td[style*="0.9)"]{color:#14301F!important;font-weight:700}
   <div class="mlanes">
     <div class="mlane"><div class="mcab"><h3>HOG + SVM propio</h3><p>Mira la forma de los bordes de la cara, no el color. Aporta caras borrosas.</p></div>
       <div class="mflujo"><div class="mp"><b>7.580</b><span>caras</span><em>recortes de 64×64 en gris, con su espejo</em></div><i class="mar"></i><div class="mp"><b>54.318</b><span>fondos</span><em>23.999 al azar y 30.319 difíciles</em></div><i class="mar"></i><div class="mp"><b>1.764</b><span>números</span><em>HOG de cada recorte</em></div><i class="mar"></i><div class="mp"><b>SVM</b><span>lineal</span><em>C = 0,01, 2 rondas de minado</em></div></div>
-      <p class="mres"><b>Resultado:</b> sola no supera a dlib (0,523 frente a 0,725), así que queda como una fuente más.</p><p class="mdat">Datos: 3.000 imágenes de train y 1.500 para minar errores.</p></div>
+      <div class="mfin"><span class="mtag">Resultado</span><div class="mbars"><div><em>dlib</em><i style="width:72.5%"></i><b>0,725</b></div><div><em>HOG + SVM propio</em><i class="p" style="width:52.3%"></i><b>0,523</b></div></div><p>Sola no supera a dlib: queda como una fuente más.</p></div></div>
     <div class="mlane"><div class="mcab"><h3>Cascada LBP propia</h3><p>Mira contrastes de claro y oscuro entre bloques. Aguanta cambios de luz y es rápida.</p></div>
       <div class="mflujo"><div class="mp"><b>8.000</b><span>caras</span><em>ventanas de 24×24, con su espejo</em></div><i class="mar"></i><div class="mp"><b>26.999</b><span>fondos</span><em>al azar, más los minados en cada etapa</em></div><i class="mar"></i><div class="mp"><b>8.464</b><span>rasgos posibles</span><em>MB-LBP con imagen integral</em></div><i class="mar"></i><div class="mp"><b>Etapas</b><span>AdaBoost</span><em>cierra al pasar 99,5 % de caras y la mitad de fondos</em></div></div>
-      <p class="mres"><b>Resultado:</b> 18 etapas y 516 rasgos elegidos de 8.464.</p><p class="mdat">Datos: las mismas 4.500 imágenes de train.</p></div>
+      <div class="mfin"><span class="mtag">Resultado</span><div class="mchips"><span><b>18</b> etapas</span><span><b>516</b> rasgos elegidos de 8.464</span></div></div></div>
   </div>
   <aside class="notas"><h3>Notas para quien expone</h3>
-    <p>El minado de negativos difíciles: se corre el detector sobre otras fotos y sus errores se agregan como fondos. En la segunda ronda casi no aparecían errores nuevos. En la cascada, quedarse con 516 de 8.464 rasgos es selección de características.</p></aside>
+    <p>Datos de entrenamiento: el HOG + SVM usó 3.000 imágenes de train y 1.500 más para minar errores; la cascada LBP usó las mismas 4.500 imágenes de train. El minado de negativos difíciles: se corre el detector sobre otras fotos y sus errores se agregan como fondos. En la segunda ronda casi no aparecían errores nuevos. En la cascada, quedarse con 516 de 8.464 rasgos es selección de características.</p></aside>
 </section>
 
 <section class="tab" id="tab-arq-hog" data-grupo="Detector de rostros" data-titulo="Arquitectura del HOG + SVM">
