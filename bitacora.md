@@ -260,3 +260,4 @@
 - 2026-12-12 02:15 — Presentación, «Las fuentes de datos»: los enlaces de Kaggle ya no muestran el usuario que subió el dataset (mksaad, fareselmenshawii, faizanarif15) sino el nombre del dataset (WIDER FACE for YOLO, WIDER FACE benchmark, Face detection dataset, Dataset FDDB); los usuarios pasan a las notas.
 - 2026-12-12 02:25 — «Las fuentes de datos»: las dos descargas de WIDER se llaman simplemente «WIDER FACE» (en vez de «for YOLO» y «benchmark»), como pidió Vincent.
 - 2026-12-12 02:35 — «Las fuentes de datos»: la primera descarga de WIDER se llama «WIDER FACE YOLO» y la segunda «WIDER FACE», a pedido de Vincent.
+- 2026-12-12 02:45 — «Cómo lo optimizamos»: se quita la nota del pie (último paso dentro del margen de error y el umbral 0,1).
