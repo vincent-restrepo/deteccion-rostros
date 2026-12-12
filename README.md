@@ -53,14 +53,26 @@ Abre <http://localhost:8765>. A la derecha eliges el filtro en un menú (desenfo
 
 ## 3. Datos (no vienen en el repo)
 
-Los datasets pesan GB y las fotos de personas no se publican. Todo lo derivado se regenera con los scripts de `src/`.
+Los datasets pesan GB y las fotos de personas no se publican. Todo lo derivado se regenera con los scripts de `src/`. Se usan estos (todos en Kaggle):
+
+| Dataset | Enlace | Para qué |
+|---|---|---|
+| WIDER FACE YOLO (`lylmsc/wider-face-for-yolo-training`) | <https://www.kaggle.com/datasets/lylmsc/wider-face-for-yolo-training> | Entrenar y validar (es el `WIDER_train` oficial) |
+| WIDER FACE (`mksaad/wider-face-a-face-detection-benchmark`) | <https://www.kaggle.com/datasets/mksaad/wider-face-a-face-detection-benchmark> | Solo la parte de validación, para la prueba final |
+| Face detection dataset, de Open Images (`fareselmenshawii/face-detection-dataset`) | <https://www.kaggle.com/datasets/fareselmenshawii/face-detection-dataset> | Entrenar y validar |
+| Dataset FDDB (`faizanarif15/dataset-fddb`) | <https://www.kaggle.com/datasets/faizanarif15/dataset-fddb> | Prueba externa, una sola vez |
+| Facial Keypoints (`drgilermo/face-images-with-marked-landmark-points`) | <https://www.kaggle.com/datasets/drgilermo/face-images-with-marked-landmark-points> | Opcional: no lo usan la app ni la presentación |
+
+Las cajas de las caras las dibujaron personas en esos datasets; nosotros solo las leemos y las pasamos a un mismo formato `(x, y, ancho, alto)`.
 
 ```bash
 pip install -r requirements-datos.txt
 # Credenciales de Kaggle: crea un token en https://www.kaggle.com/settings y guárdalo en ~/.kaggle/kaggle.json
 python src/descargar_kaggle.py lylmsc/wider-face-for-yolo-training=entradas/wider-yolo   # WIDER (2,6 GB, CC0)
 python src/descargar_kaggle.py fareselmenshawii/face-detection-dataset=entradas/faces-openimages   # Open Images, segundo dataset (4,6 GB)
-python3 src/descargar_kaggle.py drgilermo/face-images-with-marked-landmark-points=entradas/keypoints-fkd   # Facial Keypoints (landmarks, 0,5 GB)
+python3 src/descargar_kaggle.py mksaad/wider-face-a-face-detection-benchmark=entradas/wider-mksaad   # WIDER (validación oficial, prueba final)
+python3 src/descargar_kaggle.py faizanarif15/dataset-fddb=entradas/fddb   # FDDB (prueba externa)
+python3 src/descargar_kaggle.py drgilermo/face-images-with-marked-landmark-points=entradas/keypoints-fkd   # opcional: Facial Keypoints (0,5 GB)
 python src/dividir_wider.py                    # división sin fuga → datos/division_wider.csv (ya viene en el repo)
 python src/generar_alteraciones.py train 3000 1 && python src/generar_alteraciones.py val 600 2 && python src/generar_alteraciones.py test 600 3
 # versión 2 (4 tipos + óvalos): añade «v2» a cada comando; el revisor la usa con REVISOR_V2=1
@@ -72,7 +84,7 @@ python src/generar_alteraciones.py train 3000 1 && python src/generar_alteracion
 
 ## 3b. Detector de la cara principal (modelos que hay que entrenar)
 
-Los modelos no vienen en el repo (`modelos/` está en `.gitignore`). Con los datasets ya descargados (sección 3) y las divisiones generadas, se entrenan en unos 15 minutos (las divisiones `datos/division_*.csv` ya vienen en el repo):
+Los modelos no vienen en el repo (`modelos/` está en `.gitignore`); quien los necesite listos los recibe aparte (por ejemplo, por Drive) y los copia en una carpeta `modelos/` en la raíz. Con los datasets ya descargados (sección 3) y las divisiones generadas, las versiones rápidas se entrenan en unos 15 minutos y el **modelo final, con la cascada LBP propia, tarda entre 3 y 4 horas** (las divisiones `datos/division_*.csv` ya vienen en el repo):
 
 ```bash
 python src/hog_svm_cara.py entrenar 3000 1500 2 1                                   # HOG+SVM propio (2 min) → modelos/hogsvm_cara.npz
@@ -82,6 +94,16 @@ python src/ablacion_fusion.py modelo dlib+haar+hogsvm+haar_perfil+extra+corr mod
 python src/ablacion_fusion.py modelo dlib+dlib_espejo+haar+hogsvm+haar_perfil+extra+corr modelos/fusion_equilibrado.pkl
 python src/ablacion_fusion.py modelo dlib+dlib_clahe+dlib_espejo+dlib_rot_mas+dlib_rot_menos+haar+hogsvm+haar_perfil+dlib_pad+dlib_rot_90+dlib_rot_270+extra+corr modelos/fusion_completo.pkl
 ```
+
+**Modelo final de la app** (`modelos/fusion_lbp_giros30.pkl`, 7 fuentes: dlib, dlib girado ±30°, Haar frontal, Haar de perfil, HOG + SVM propio y cascada LBP propia):
+
+```bash
+python src/cascada_lbp.py entrenar --horas-max 3 --procesos 3                       # cascada LBP propia (≈ 1 h con 3 procesos) → modelos/cascada_lbp.pkl
+python src/ablacion_fusion.py cache 1000 0                                          # candidatas con todas las fuentes (≈ 10 min)
+python src/ablacion_fusion.py modelo dlib+haar+hogsvm+haar_perfil+extra+corr+lbp_propia+dlib_rot_mas30+dlib_rot_menos30 modelos/fusion_lbp_giros30.pkl
+```
+
+La app lo usa por defecto; si falta, usa `modelos/fusion_rapido.pkl` y avisa. En la corrida del 11 de diciembre de 2026 la cascada llegó a 20 etapas (la de la presentación, de otro integrante, llegó a 18). Medidas del modelo final en `borradores/experimentos.md` (E41, E51, E53) y matriz del detector en `bitacora.md`.
 
 Medir: `python src/evaluar_principal.py val 5000 1 fusionrapido_t0.2` (también `fusioneq_t0.2` y `fusioncompleto_t0.2`; toda la validación; ver `borradores/experimentos.md`, E12–E18). **No uses `test`** hasta la evaluación final.
 
@@ -124,6 +146,12 @@ src/generar_alteraciones.py  imágenes con caras alteradas y su verdad exacta
 src/reconocer_transformacion.py  «Reconocer transformación»: contornos rojos por tipo sobre una foto (usa el revisor combinado)
 src/comprobar_metadatos.py       «Comprobar metadatos»: qué lleva el archivo de la captura (sin pistas de dónde se alteró)
 src/evaluar_caras.py         evaluación de detectores
+src/cascada_lbp.py           cascada LBP propia (MB-LBP + AdaBoost), parte del detector final
+src/prueba_final.py          prueba final del detector (E51), una sola vez
+src/graficas_entrenamiento.py gráficas de entrenamiento y de validación (E53)
+src/matriz_confusion_detector.py   matriz de confusión del detector (por grupos de cajas)
+src/matriz_confusion_revisor.py    matriz de confusión del revisor
+presentacion/                la presentación (index.html, una diapositiva por pantalla; ver presentacion/README.md)
 brief.md, bitacora.md        objetivo, reglas y registro de cada paso
 borradores/                  decisiones, experimentos, procesamiento de datos
 entrega/                     material de la presentación (página interactiva del desenfoque)
