@@ -344,9 +344,9 @@ table.mc td[style*="0.9)"]{color:#14301F!important;font-weight:700}
   <div class="origen">
     <div class="grupo-f">
       <p class="cab-f"><span class="pastilla gris">Ya venían entrenados</span></p>
-      <div class="fuente ext"><span class="fico"><svg class="i" viewBox="0 0 24 24"><use href="#i-file"/></svg></span><div><b>dlib HOG</b><span>LFW · HOG + SVM · 5 filtros · también girada 30°</span></div></div>
-      <div class="fuente ext"><span class="fico"><svg class="i" viewBox="0 0 24 24"><use href="#i-file"/></svg></span><div><b>Haar frontal</b><span>Intel · Viola-Jones + AdaBoost · 20 etapas · cajas ajustadas</span></div></div>
-      <div class="fuente ext"><span class="fico"><svg class="i" viewBox="0 0 24 24"><use href="#i-file"/></svg></span><div><b>Haar de perfil</b><span>Princeton · Viola-Jones + AdaBoost · 26 etapas · también en espejo</span></div></div>
+      <div class="fuente ext"><span class="fico"><svg class="i" viewBox="0 0 24 24"><use href="#i-file"/></svg></span><div><b>dlib HOG</b><span>HOG + SVM · 5 filtros · también girada 30°</span></div></div>
+      <div class="fuente ext"><span class="fico"><svg class="i" viewBox="0 0 24 24"><use href="#i-file"/></svg></span><div><b>Haar frontal</b><span>Viola-Jones + AdaBoost · 20 etapas · cajas ajustadas</span></div></div>
+      <div class="fuente ext"><span class="fico"><svg class="i" viewBox="0 0 24 24"><use href="#i-file"/></svg></span><div><b>Haar de perfil</b><span>Viola-Jones + AdaBoost · 26 etapas · también en espejo</span></div></div>
       <p class="cab-f"><span class="pastilla">Los entrenamos nosotros</span></p>
       <div class="fuente prop"><span class="fico"><svg class="i" viewBox="0 0 24 24"><use href="#i-eye"/></svg></span><div><b>HOG + SVM propio</b><span>4.500 imágenes de entrenamiento</span></div></div>
       <div class="fuente prop"><span class="fico"><svg class="i" viewBox="0 0 24 24"><use href="#i-eye"/></svg></span><div><b>Cascada LBP propia</b><span>las mismas 4.500 imágenes</span></div></div>
@@ -364,7 +364,7 @@ table.mc td[style*="0.9)"]{color:#14301F!important;font-weight:700}
   </div>
   <p class="pie">Validación solo se usó para elegir el umbral; la prueba se usó una vez.</p>
   <aside class="notas"><h3>Notas para quien expone</h3>
-    <p>Hay dos tipos de modelos. Tres ya venían entrenados por otros y los usamos tal cual. Dos los entrenamos nosotros. Todos proponen cajas y un clasificador final, también entrenado por nosotros, decide cuáles son cara. Ese clasificador aprende con 2.000 imágenes distintas de las 4.500 que usaron los modelos propios, para que no aprenda con fotos que ya conocen. dlib también se aplica a la foto girada 30 grados a cada lado; por eso en total hay 7 fuentes. Detalle de los preentrenados: dlib entrena su HOG con el método MMOD y sus 5 filtros son de frente, de lado a cada lado y de frente girado 27 grados a cada lado; las dos Haar usan rasgos Haar sobre la imagen integral (la frontal es de Rainer Lienhart, Intel, y la de perfil de David Bradley, Princeton) y OpenCV no dice con qué fotos se entrenaron; las cajas de las Haar se corrigen con un desplazamiento medido en entrenamiento. Girar o espejar la foto no es reentrenar: se usa el mismo modelo sobre la foto transformada.</p></aside>
+    <p>Hay dos tipos de modelos. Tres ya venían entrenados por otros y los usamos tal cual. Dos los entrenamos nosotros. Todos proponen cajas y un clasificador final, también entrenado por nosotros, decide cuáles son cara. Ese clasificador aprende con 2.000 imágenes distintas de las 4.500 que usaron los modelos propios, para que no aprenda con fotos que ya conocen. dlib también se aplica a la foto girada 30 grados a cada lado; por eso en total hay 7 fuentes. Detalle de los preentrenados: dlib se entrenó con fotos de LFW (4.748 caras de frente y 493 de perfil) y su HOG con el método MMOD y sus 5 filtros son de frente, de lado a cada lado y de frente girado 27 grados a cada lado; las dos Haar usan rasgos Haar sobre la imagen integral (la frontal es de Rainer Lienhart, Intel, y la de perfil de David Bradley, Princeton) y OpenCV no dice con qué fotos se entrenaron; las cajas de las Haar se corrigen con un desplazamiento medido en entrenamiento. Girar o espejar la foto no es reentrenar: se usa el mismo modelo sobre la foto transformada.</p></aside>
 </section>
 
 
