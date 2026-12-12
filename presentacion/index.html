@@ -244,6 +244,7 @@ table.mc td[style*="0.9)"]{color:#14301F!important;font-weight:700}
 #tab-t-region .sub{font-size:calc(var(--t)*.95);max-width:none}
 #tab-t-region h2{margin-bottom:.4vh}
 #tab-t-region .nota-mod{padding:.9vh 16px}#tab-t-region .nota-mod p{margin:0;font-size:calc(var(--t)*.85);color:var(--tinta)}
+.sub-wp{margin:-.4vh 0 .6vh;font-size:calc(var(--t)*.95);color:var(--suave);font-style:italic}
 </style>
 </head>
 <body>
@@ -537,6 +538,7 @@ table.mc td[style*="0.9)"]{color:#14301F!important;font-weight:700}
   <!-- PARTE DE: [nombre], ~1 min 30 s -->
   <p class="etiqueta">Revisor: cómo decide y resultados</p>
   <h2>Cómo decide el revisor y qué tan bien lo hace</h2>
+  <p class="sub-wp">(Trabajo en progreso)</p>
   <div class="lane b lane-d">
     <div class="etapas"><div class="et"><div class="ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-file"/></svg></div><b>Imagen JPG</b><span>solo llega el archivo</span></div><div class="et"><div class="ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-patches"/></svg></div><b>Parches</b><span>cuadritos de 32×32</span></div><div class="et"><div class="ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-eye"/></svg></div><b>Reglas y clasificador</b><span>las reglas mandan en pixelado y tapado</span></div><div class="et"><div class="ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-union"/></svg></div><b>Unir zonas</b><span>las vecinas se juntan en una</span></div><div class="et"><div class="ico"><svg class="i" viewBox="0 0 24 24"><use href="#i-result"/></svg></div><b>Resultado</b><span>contorno rojo y tipo</span></div></div>
   </div>
@@ -548,9 +550,8 @@ table.mc td[style*="0.9)"]{color:#14301F!important;font-weight:700}
     <div class="kpis"><div><b>0,65</b><span>recall: zonas alteradas que encuentra</span></div><div><b>0,60</b><span>precisión: cajas que sí eran alteración</span></div><div><b>0,96</b><span>tipo correcto cuando encuentra la zona</span></div></div>
   </div>
   <p class="pie"><b>Lo que más falla:</b> no encontrar desenfoques (38 de 62) y las falsas alarmas, sobre todo marcadas como tapado (71 de 106). Imágenes 150 a 300 de validación, datos sintéticos, una sola semilla.</p>
-  <div class="pendiente"><b>Dato por precisar con Vincent:</b> el resultado medido en las 13 capturas reales de cámara que se revisaron.</div>
   <aside class="notas"><h3>Notas para quien expone</h3>
-    <p>Cómo leer la matriz: cada fila es lo que de verdad se alteró y cada columna lo que dijo el revisor; la diagonal verde son los aciertos. «Dijo: nada» son zonas que el revisor no vio y la fila «falsa alarma» son cajas donde no había alteración. Una zona cuenta como encontrada si la caja la cubre al menos a la mitad (IoU de 0,5 o más). De las 158 zonas que encuentra, acierta el tipo en 152; no encuentra 84 de 242 zonas reales. Reglas de píxeles: cuadrícula de bloques planos para el pixelado y componente plano grande para el tapado; bosque aleatorio sobre rasgos de bordes y textura para desenfoque y ruido.</p></aside>
+    <p>Cómo leer la matriz: cada fila es lo que de verdad se alteró y cada columna lo que dijo el revisor; la diagonal verde son los aciertos. «Dijo: nada» son zonas que el revisor no vio y la fila «falsa alarma» son cajas donde no había alteración. Una zona cuenta como encontrada si la caja la cubre al menos a la mitad (IoU de 0,5 o más). De las 158 zonas que encuentra, acierta el tipo en 152; no encuentra 84 de 242 zonas reales. Pendiente: medir el revisor en las 13 capturas reales de cámara que se revisaron. Reglas de píxeles: cuadrícula de bloques planos para el pixelado y componente plano grande para el tapado; bosque aleatorio sobre rasgos de bordes y textura para desenfoque y ruido.</p></aside>
 </section>
 
 
