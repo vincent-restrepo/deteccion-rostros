@@ -199,6 +199,17 @@ a.enlace{color:var(--verde);font-weight:600;text-decoration:underline;text-under
 .pre dt{font-size:calc(var(--t)*.72);text-transform:uppercase;letter-spacing:.06em;color:var(--suave);font-weight:700;margin-top:.6vh}
 .pre dd{margin:0;font-size:calc(var(--t)*.95);color:var(--tinta)}
 .pre .hicimos{margin:0 18px 1.6vh}
+.mlanes{display:grid;gap:1.6vh}
+.mlane{background:var(--tarjeta);border:1px solid var(--borde);border-left:6px solid var(--verde);border-radius:10px;padding:1.4vh 18px;display:grid;gap:.8vh}
+.mcab{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}.mcab h3{margin:0}.mcab p{margin:0;color:var(--suave);font-size:calc(var(--t)*.9)}
+.mflujo{display:flex;align-items:stretch;gap:0}.mp{flex:1;min-width:0;background:var(--realce);border-radius:10px;padding:1vh 12px;text-align:center;display:flex;flex-direction:column;justify-content:center}
+.mp b{font-size:clamp(24px,4.6vh,40px);line-height:1.05;color:var(--verde);font-weight:800}.mp span{font-weight:700;font-size:calc(var(--t)*.9)}.mp em{font-style:normal;color:var(--suave);font-size:calc(var(--t)*.72);margin-top:2px}
+.mar{flex:none;width:26px;align-self:center;height:10px;position:relative}.mar::after{content:"";position:absolute;left:5px;top:0;border:solid var(--verde);border-width:0 4px 4px 0;padding:4px;transform:rotate(-45deg)}
+.mres{margin:0;font-size:calc(var(--t)*.95)}.mdat{margin:0;font-size:calc(var(--t)*.72);color:var(--suave)}
+.pre-tam{padding:1.4vh 18px 0;font-size:calc(var(--t)*.72);text-transform:uppercase;letter-spacing:.06em;color:var(--suave);font-weight:700}
+.pre-gran{padding:.4vh 18px .4vh;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.pre-gran b{font-size:clamp(44px,9vh,80px);line-height:1;color:var(--verde);font-weight:800}.pre-gran span{font-size:calc(var(--t)*.95);color:var(--suave)}
+.pre-datos{list-style:none;margin:0;padding:1vh 18px;display:grid;gap:1vh;flex:1}.pre-datos li{font-size:calc(var(--t)*1.05);color:var(--tinta);display:grid;gap:2px}.pre-datos i{font-style:normal;font-size:calc(var(--t)*.72);text-transform:uppercase;letter-spacing:.06em;color:var(--suave);font-weight:700}
+
 table.mc td[style*="0.9)"]{color:#14301F!important;font-weight:700}
 @media (prefers-color-scheme: dark){.etapa.e3 span,.etapa.e3 em,.etapa.e4 span,.etapa.e4 em{color:var(--tinta)}}
 </style>
@@ -348,17 +359,23 @@ table.mc td[style*="0.9)"]{color:#14301F!important;font-weight:700}
 <section class="tab" id="tab-preentrenados" data-grupo="Detector de rostros" data-titulo="Los preentrenados">
   <!-- PARTE DE: [nombre] · ~1 min -->
   <p class="etiqueta">Detector: metodología</p>
-  <h2>Cómo se preentrenaron los modelos externos</h2>
+  <h2>Tres modelos que ya venían entrenados</h2>
   <div class="tarjetas">
     <div class="pre"><div class="pre-cab"><h3>dlib HOG</h3><span>dlib</span></div>
-      <dl><dt>Cómo funciona</dt><dd>HOG con SVM lineal</dd><dt>Con qué se entrenó</dt><dd>4.748 caras de frente y 493 de perfil (LFW)</dd><dt>Tamaño</dt><dd>5 filtros de 80x80 px</dd></dl>
-      <p class="hicimos"><b>Lo que hicimos:</b> la aplicamos también a la foto girada 30° a cada lado.</p></div>
-    <div class="pre"><div class="pre-cab"><h3>Haar frontal</h3><span>OpenCV, Intel</span></div>
-      <dl><dt>Cómo funciona</dt><dd>Viola-Jones con AdaBoost</dd><dt>Con qué se entrenó</dt><dd>No publicado</dd><dt>Tamaño</dt><dd>20 etapas, ventana de 20x20 px</dd></dl>
-      <p class="hicimos"><b>Lo que hicimos:</b> la usamos tal cual, con las cajas corregidas.</p></div>
-    <div class="pre"><div class="pre-cab"><h3>Haar de perfil</h3><span>OpenCV, Princeton</span></div>
-      <dl><dt>Cómo funciona</dt><dd>Viola-Jones con AdaBoost</dd><dt>Con qué se entrenó</dt><dd>No publicado</dd><dt>Tamaño</dt><dd>26 etapas, ventana de 20x20 px</dd></dl>
-      <p class="hicimos"><b>Lo que hicimos:</b> la aplicamos también a la foto espejada, para ver el otro lado.</p></div>
+      <div class="pre-tam">Tamaño del modelo</div>
+      <div class="pre-gran"><b>5</b><span>filtros de 80×80 px</span></div>
+      <ul class="pre-datos"><li><i>Técnica</i>HOG + SVM lineal</li></ul>
+      <p class="hicimos"><b>Cómo la usamos:</b> también con la foto inclinada 30° a cada lado, para cabezas ladeadas</p></div>
+    <div class="pre"><div class="pre-cab"><h3>Haar frontal</h3><span>OpenCV · Intel</span></div>
+      <div class="pre-tam">Tamaño del modelo</div>
+      <div class="pre-gran"><b>20</b><span>etapas, ventana de 20×20 px</span></div>
+      <ul class="pre-datos"><li><i>Técnica</i>Viola-Jones + AdaBoost</li></ul>
+      <p class="hicimos"><b>Cómo la usamos:</b> igual que viene, pero ajustamos la forma de sus cajas</p></div>
+    <div class="pre"><div class="pre-cab"><h3>Haar de perfil</h3><span>OpenCV · Princeton</span></div>
+      <div class="pre-tam">Tamaño del modelo</div>
+      <div class="pre-gran"><b>26</b><span>etapas, ventana de 20×20 px</span></div>
+      <ul class="pre-datos"><li><i>Técnica</i>Viola-Jones + AdaBoost</li></ul>
+      <p class="hicimos"><b>Cómo la usamos:</b> también con la foto en espejo, para ver el otro lado</p></div>
   </div>
   <aside class="notas"><h3>Notas para quien expone</h3>
     <p>dlib entrena su HOG con el método MMOD; sus 5 filtros son de frente, de lado a cada lado y de frente girado 27 grados a cada lado. Las dos Haar usan rasgos Haar sobre la imagen integral; la frontal es de Rainer Lienhart (Intel) y la de perfil de David Bradley (Princeton). OpenCV no dice con qué fotos se entrenaron. Las cajas de las Haar se corrigen con un desplazamiento medido en entrenamiento.</p></aside>
@@ -368,11 +385,13 @@ table.mc td[style*="0.9)"]{color:#14301F!important;font-weight:700}
   <!-- PARTE DE: [nombre] · ~1 min 30 s -->
   <p class="etiqueta">Detector: metodología</p>
   <h2>Cómo entrenamos nuestros dos modelos</h2>
-  <div class="dos">
-    <div class="tarjeta"><h3>HOG + SVM propio</h3><p class="reconoce"><b>Reconoce</b> la forma de los bordes de la cara (contorno, ojos, nariz, boca), no el color. <b>Se eligió</b> porque es un detector clásico que podíamos entrenar desde cero; aporta caras borrosas.</p>
-      <ol class="pasos"><li><b>Datos:</b> 3.000 imágenes de train y 1.500 para minar errores</li><li><b>Caras:</b> recortes de 64x64 en gris, con su espejo: 7.580</li><li><b>Fondos:</b> 23.999 ventanas al azar sin caras</li><li><b>Rasgos:</b> HOG, 1.764 números por recorte</li><li><b>Entrenar:</b> SVM lineal (LinearSVC, C = 0,01)</li><li><b>Minar errores:</b> 2 rondas; 54.318 fondos en total</li><li><b>Resultado:</b> sola no supera a dlib (0,523 frente a 0,725): queda como fuente</li></ol></div>
-    <div class="tarjeta"><h3>Cascada LBP propia</h3><p class="reconoce"><b>Reconoce</b> contrastes de claro y oscuro entre bloques, como los ojos más oscuros que las mejillas. <b>Se eligió</b> porque aguanta cambios de luz y es rápida.</p>
-      <ol class="pasos"><li><b>Datos:</b> las mismas 4.500 imágenes de train</li><li><b>Caras:</b> ventanas de 24x24, con su espejo: 8.000</li><li><b>Fondos:</b> 26.999 al azar, más los minados en cada etapa</li><li><b>Rasgos:</b> MB-LBP con imagen integral: 8.464 posibles</li><li><b>Entrenar etapa:</b> Gentle AdaBoost elige el rasgo que mejor separa</li><li><b>Cerrar etapa:</b> cuando pasa el 99,5 % de las caras y la mitad de los fondos</li><li><b>Resultado:</b> 18 etapas y 516 rasgos elegidos de 8.464</li></ol></div>
+  <div class="mlanes">
+    <div class="mlane"><div class="mcab"><h3>HOG + SVM propio</h3><p>Mira la forma de los bordes de la cara, no el color. Aporta caras borrosas.</p></div>
+      <div class="mflujo"><div class="mp"><b>7.580</b><span>caras</span><em>recortes de 64×64 en gris, con su espejo</em></div><i class="mar"></i><div class="mp"><b>54.318</b><span>fondos</span><em>23.999 al azar y 30.319 difíciles</em></div><i class="mar"></i><div class="mp"><b>1.764</b><span>números</span><em>HOG de cada recorte</em></div><i class="mar"></i><div class="mp"><b>SVM</b><span>lineal</span><em>C = 0,01, 2 rondas de minado</em></div></div>
+      <p class="mres"><b>Resultado:</b> sola no supera a dlib (0,523 frente a 0,725), así que queda como una fuente más.</p><p class="mdat">Datos: 3.000 imágenes de train y 1.500 para minar errores.</p></div>
+    <div class="mlane"><div class="mcab"><h3>Cascada LBP propia</h3><p>Mira contrastes de claro y oscuro entre bloques. Aguanta cambios de luz y es rápida.</p></div>
+      <div class="mflujo"><div class="mp"><b>8.000</b><span>caras</span><em>ventanas de 24×24, con su espejo</em></div><i class="mar"></i><div class="mp"><b>26.999</b><span>fondos</span><em>al azar, más los minados en cada etapa</em></div><i class="mar"></i><div class="mp"><b>8.464</b><span>rasgos posibles</span><em>MB-LBP con imagen integral</em></div><i class="mar"></i><div class="mp"><b>Etapas</b><span>AdaBoost</span><em>cierra al pasar 99,5 % de caras y la mitad de fondos</em></div></div>
+      <p class="mres"><b>Resultado:</b> 18 etapas y 516 rasgos elegidos de 8.464.</p><p class="mdat">Datos: las mismas 4.500 imágenes de train.</p></div>
   </div>
   <aside class="notas"><h3>Notas para quien expone</h3>
     <p>El minado de negativos difíciles: se corre el detector sobre otras fotos y sus errores se agregan como fondos. En la segunda ronda casi no aparecían errores nuevos. En la cascada, quedarse con 516 de 8.464 rasgos es selección de características.</p></aside>
