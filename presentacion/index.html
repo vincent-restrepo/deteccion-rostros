@@ -29,7 +29,7 @@
   --t:clamp(15px,2.35vh,22px);
 }
 @media (prefers-color-scheme: dark){
-  :root{ --fondo:#0F2217; --tinta:#EAF1E6; --suave:#B9CBB9; --verde:#9ED06B; --claro:#9ED06B;
+  :root{ --oscuro:#2A5A3F; --fondo:#0F2217; --tinta:#EAF1E6; --suave:#B9CBB9; --verde:#9ED06B; --claro:#9ED06B;
          --tarjeta:#173325; --borde:#2A4A37; --aviso:#3A3217; --avisoborde:#8A7424; --realce:#1F4630; --avisotxt:#E8C65A; --sobreverde:#0F2217;
          --e0:#1B3A29; --e1:#21472F; --e2:#285536; --e3:#30633E; --e4:#3A7547; }
 }
@@ -176,6 +176,31 @@ ol.aprendizajes{gap:1.6vh}ol.aprendizajes li{font-size:calc(var(--t)*1.05)}
 h2 .pastilla{vertical-align:middle;margin-left:12px}
 .flecha{font-size:0;display:flex;align-items:center}.flecha::before{content:"";border:solid var(--verde);border-width:0 4px 4px 0;padding:6px;transform:rotate(-45deg)}
 .capa:not(:last-child)::after{content:"";border:solid var(--verde);border-width:0 4px 4px 0;padding:5px;transform:rotate(-45deg);right:-16px}
+
+/* Ajustes: origen de los modelos, preentrenados y enlaces */
+a.enlace{color:var(--verde);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+.origen{display:grid;grid-template-columns:1.15fr .35fr 1fr;align-items:stretch;gap:0;flex:1;min-height:0;max-height:58vh}
+.grupo-f{display:flex;flex-direction:column;justify-content:space-between;gap:.8vh}
+.cab-f{margin:0}.pastilla.gris{background:var(--realce);color:var(--tinta)}
+.fuente{display:flex;align-items:center;gap:12px;background:var(--tarjeta);border:1px solid var(--borde);border-radius:10px;padding:.9vh 14px}
+.fuente.prop{border:2px solid var(--verde)}
+.fuente b{display:block;font-size:calc(var(--t)*.95)}.fuente div span{font-size:calc(var(--t)*.78);color:var(--suave)}
+.fico{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--realce);color:var(--tinta)}
+.fuente.prop .fico{background:var(--verde);color:var(--sobreverde)}
+.embudo{width:100%;height:100%}.embudo path{fill:none;stroke:var(--verde);stroke-width:2.5;vector-effect:non-scaling-stroke}
+.final{display:flex;flex-direction:column;justify-content:center;gap:.6vh}
+.paso-f{background:var(--tarjeta);border:2px solid var(--tinta);border-radius:10px;padding:1.2vh 16px}
+.paso-f b{display:block}.paso-f span{font-size:calc(var(--t)*.8);color:var(--suave)}
+.paso-f.oscuro{background:var(--oscuro);border-color:var(--oscuro)}.paso-f.oscuro b{color:#F2F5EE}.paso-f.oscuro span{color:#C9D8C8}
+.flecha.abajo{align-self:center;transform:rotate(90deg)}
+.pre{background:var(--tarjeta);border:1px solid var(--borde);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.pre-cab{background:var(--oscuro);padding:1.2vh 18px}.pre-cab h3{color:#F2F5EE;margin:0}.pre-cab span{color:#9ED06B;font-size:calc(var(--t)*.8);font-weight:600}
+.pre dl{margin:0;padding:1.2vh 18px;display:grid;gap:.3vh;flex:1}
+.pre dt{font-size:calc(var(--t)*.72);text-transform:uppercase;letter-spacing:.06em;color:var(--suave);font-weight:700;margin-top:.6vh}
+.pre dd{margin:0;font-size:calc(var(--t)*.95);color:var(--tinta)}
+.pre .hicimos{margin:0 18px 1.6vh}
+table.mc td[style*="0.9)"]{color:#14301F!important;font-weight:700}
+@media (prefers-color-scheme: dark){.etapa.e3 span,.etapa.e3 em,.etapa.e4 span,.etapa.e4 em{color:var(--tinta)}}
 </style>
 </head>
 <body>
@@ -198,7 +223,7 @@ h2 .pastilla{vertical-align:middle;margin-left:12px}
 <section class="tab" id="tab-portada" data-grupo="Portada" data-titulo="Portada">
   <!-- PARTE DE: [nombre] · ~30 s -->
   <p class="etiqueta">Visión por Computador, proyecto final</p>
-  <h1>Detector de rostros con visión clásica</h1>
+  <h1>Detección de rostros</h1>
   <div class="dos">
     <ul class="grande">
       <li><b>Proyecto principal:</b> un detector que encuentra la cara y la esconde con un efecto</li>
@@ -206,7 +231,7 @@ h2 .pastilla{vertical-align:middle;margin-left:12px}
     </ul>
     <div class="tarjeta"><h3>Integrantes</h3><ul><li>Edgar Fernando Vega Morales</li><li>Juan Carlos Hurtado Martínez</li><li>Luis Fernando Becerra Monsalve</li><li>María Valentina Buitrago Aristizábal</li><li>Vincent David Restrepo Tangarife</li></ul></div>
   </div>
-  <p><span class="cuando">Universidad Nacional de Colombia, sede Medellín</span><span class="cuando">Prof. John W. Branch</span></p>
+  <p><span class="cuando">Universidad Nacional de Colombia, sede Medellín</span><span class="cuando">Prof. John W. Branch</span><span class="cuando">Monitor: Jesús David Ríos Pérez</span></p>
   <aside class="notas"><h3>Notas para quien expone</h3>
     <p>Presentar al equipo y los dos proyectos: el principal es el detector de rostros; el revisor es un bonus. En toda la presentación se usa una cara dibujada por código, nunca fotos de personas reales.</p></aside>
 </section>
@@ -216,7 +241,7 @@ h2 .pastilla{vertical-align:middle;margin-left:12px}
   <h1>Qué quisimos hacer</h1>
   <div class="proyectos">
     <div class="proy-principal"><span class="pastilla">Proyecto principal</span><h2>Detector de rostros</h2><ul><li>Encuentra la cara principal en una foto o en el video de la cámara</li><li>Combina dos modelos que entrenamos con tres preentrenados</li><li>El visor esconde la cara con un efecto, en tiempo real</li></ul></div>
-    <div class="tarjeta"><span class="cuando">Bonus</span><h3>Revisor de alteraciones</h3><ul><li>Recibe solo la imagen guardada</li><li>Detecta qué cambio hubo en la cara y dónde</li><li>No sabe qué hizo la aplicación</li></ul></div>
+    <div class="tarjeta"><span class="cuando">Bonus</span><h3>Revisor de alteraciones</h3><ul><li>Recibe solo la imagen guardada, sin ningún dato de la aplicación</li><li>Detecta qué cambio hubo en la cara y dónde</li></ul></div>
   </div>
   <p class="sub"><b>El visor une los dos:</b> primero detecta y esconde la cara, y después revisa la captura guardada.</p>
   <aside class="notas"><h3>Notas para quien expone</h3>
@@ -244,13 +269,12 @@ h2 .pastilla{vertical-align:middle;margin-left:12px}
   <h2>Tres fuentes de imágenes en cuatro descargas</h2>
   <table>
     <tr><th>Fuente</th><th>Descarga en Kaggle</th><th>Parte que usamos</th><th class="n">Imágenes</th><th>Para qué</th></tr>
-    <tr><td rowspan="2"><b>WIDER</b></td><td>wider-yolo</td><td>Entrenamiento</td><td class="n">12.880</td><td><b>Entrenar y validar</b></td></tr>
-    <tr><td>mksaad</td><td>Solo validación</td><td class="n">3.226</td><td><b>Prueba final</b></td></tr>
-    <tr><td><b>Open Images</b></td><td>fareselmenshawii</td><td>Todo</td><td class="n">16.733</td><td><b>Entrenar y validar</b></td></tr>
-    <tr><td><b>FDDB</b></td><td>faizanarif15</td><td>Las fotos con cajas</td><td class="n">2.835</td><td><b>Prueba externa</b></td></tr>
+    <tr><td rowspan="2"><b>WIDER</b></td><td><a class="enlace" href="https://www.kaggle.com/datasets/lylmsc/wider-face-for-yolo-training" target="_blank" rel="noopener">wider-yolo</a></td><td>Entrenamiento</td><td class="n">12.880</td><td><b>Entrenar y validar</b></td></tr>
+    <tr><td><a class="enlace" href="https://www.kaggle.com/datasets/mksaad/wider-face-a-face-detection-benchmark" target="_blank" rel="noopener">mksaad</a></td><td>Solo validación</td><td class="n">3.226</td><td><b>Prueba final</b></td></tr>
+    <tr><td><b>Open Images</b></td><td><a class="enlace" href="https://www.kaggle.com/datasets/fareselmenshawii/face-detection-dataset" target="_blank" rel="noopener">fareselmenshawii</a></td><td>Todo</td><td class="n">16.733</td><td><b>Entrenar y validar</b></td></tr>
+    <tr><td><b>FDDB</b></td><td><a class="enlace" href="https://www.kaggle.com/datasets/faizanarif15/dataset-fddb" target="_blank" rel="noopener">faizanarif15</a></td><td>Las fotos con cajas</td><td class="n">2.835</td><td><b>Prueba externa</b></td></tr>
   </table>
   <div class="formula-m izq"><p><b>WIDER viene en dos descargas.</b> De wider-yolo usamos la parte de entrenamiento y de mksaad solo la de validación, así que las fotos de prueba nunca se usaron para entrenar.</p></div>
-  <p class="pie">Cada descarga se verifica con su huella SHA-256.</p>
   <aside class="notas"><h3>Notas para quien expone</h3>
     <p>Tres fuentes en cuatro descargas. Comprobamos por huella de imagen que wider-yolo es el mismo WIDER_train oficial y sacamos 19 fotos de validación que se repetían. Open Images aporta caras grandes y cercanas, como las de una cámara. FDDB es una prueba externa que se usó una sola vez. </p></aside>
 </section>
@@ -271,8 +295,8 @@ h2 .pastilla{vertical-align:middle;margin-left:12px}
     <div><p class="num">2.353</p><p><b>Validar:</b> se elige el umbral</p></div>
     <div><p class="num">2.407</p><p><b>Probar:</b> se usa una sola vez</p></div>
   </div>
-  <div class="formula-m izq"><p><b>Sin fuga de datos:</b> las fotos casi iguales se agrupan y cada grupo va entero a un solo lado. Se sacaron 93 imágenes repetidas de la prueba y los píxeles originales no se modificaron.</p></div>
-  <p class="pie">Semilla fija: 20261114. Una cara cuenta como encontrada si su caja coincide con la etiqueta en IoU de 0,5 o más.</p>
+  <div class="formula-m izq"><p><b>93 imágenes repetidas fuera de la prueba:</b> 19 del WIDER oficial y 74 de Open Images.</p></div>
+  <p class="pie">Una cara cuenta como encontrada si su caja coincide con la etiqueta en IoU de 0,5 o más.</p>
   <aside class="notas"><h3>Notas para quien expone</h3>
     <p>Si una foto cae en entrenamiento y también en prueba, el modelo parece mejor de lo que es: eso es fuga de datos. Se dejaron imágenes con 1 a 3 caras donde la mayor mide al menos 96 px. Se sacaron 19 fotos del WIDER oficial y 74 de Open Images. Las cajas de FDDB vienen como x1 y1 x2 y2 y se unificaron.</p></aside>
 </section>
@@ -295,18 +319,30 @@ h2 .pastilla{vertical-align:middle;margin-left:12px}
   <!-- PARTE DE: [nombre] · ~1 min -->
   <p class="etiqueta">Detector: metodología</p>
   <h2>De dónde sale cada modelo</h2>
-  <div class="dos">
-    <div class="tarjeta gris"><h3>Preentrenados por otros, sin nuestros datos</h3><ul><li><b>dlib HOG:</b> fotos de LFW</li><li><b>Haar frontal:</b> Intel, en OpenCV</li><li><b>Haar de perfil:</b> Princeton, en OpenCV</li></ul></div>
-    <div class="tarjeta"><h3>Entrenados por nosotros con 4.500 imágenes de train</h3><ul><li><b>HOG + SVM propio</b></li><li><b>Cascada LBP propia</b></li></ul></div>
+  <div class="origen">
+    <div class="grupo-f">
+      <p class="cab-f"><span class="pastilla gris">Ya venían entrenados</span></p>
+      <div class="fuente ext"><span class="fico"><svg class="i" viewBox="0 0 24 24"><use href="#i-file"/></svg></span><div><b>dlib HOG</b><span>entrenado con fotos de LFW</span></div></div>
+      <div class="fuente ext"><span class="fico"><svg class="i" viewBox="0 0 24 24"><use href="#i-file"/></svg></span><div><b>Haar frontal</b><span>de Intel, viene en OpenCV</span></div></div>
+      <div class="fuente ext"><span class="fico"><svg class="i" viewBox="0 0 24 24"><use href="#i-file"/></svg></span><div><b>Haar de perfil</b><span>de Princeton, viene en OpenCV</span></div></div>
+      <p class="cab-f"><span class="pastilla">Los entrenamos nosotros</span></p>
+      <div class="fuente prop"><span class="fico"><svg class="i" viewBox="0 0 24 24"><use href="#i-eye"/></svg></span><div><b>HOG + SVM propio</b><span>4.500 imágenes de entrenamiento</span></div></div>
+      <div class="fuente prop"><span class="fico"><svg class="i" viewBox="0 0 24 24"><use href="#i-eye"/></svg></span><div><b>Cascada LBP propia</b><span>las mismas 4.500 imágenes</span></div></div>
+    </div>
+    <svg class="embudo" viewBox="0 0 100 400" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 40 C60 40 40 200 100 200 M0 105 C60 105 40 200 100 200 M0 170 C60 170 40 200 100 200 M0 290 C60 290 40 200 100 200 M0 355 C60 355 40 200 100 200"/>
+    </svg>
+    <div class="final">
+      <div class="paso-f"><b>Cajas candidatas</b><span>cada modelo propone dónde cree que hay una cara</span></div>
+      <span class="flecha abajo"></span>
+      <div class="paso-f oscuro"><b>Clasificador final</b><span>entrenado por nosotros con otras 2.000 imágenes: decide qué cajas son cara</span></div>
+      <span class="flecha abajo"></span>
+      <div class="paso-f"><b>Cara principal</b><span>umbral 0,1 y máximo 3 caras</span></div>
+    </div>
   </div>
-  <div class="flujo">
-    <div class="paso">Las fuentes proponen cajas</div><span class="flecha"></span>
-    <div class="paso">Un clasificador decide qué cajas son cara</div><span class="flecha"></span>
-    <div class="paso b">Cara principal: umbral 0,1, máximo 3</div>
-  </div>
-  <p class="pie">Girar o espejar la foto no es reentrenar: se usa el mismo modelo sobre la foto transformada. Validación solo se usó para elegir el umbral; la prueba se usó una vez.</p>
+  <p class="pie">Validación solo se usó para elegir el umbral; la prueba se usó una vez.</p>
   <aside class="notas"><h3>Notas para quien expone</h3>
-    <p>El conjunto de entrenamiento se partió en dos grupos: 4.500 imágenes para los modelos propios y otras 2.000, distintas, para el clasificador final, que así aprende con fotos que los modelos propios no vieron.</p></aside>
+    <p>Hay dos tipos de modelos. Tres ya venían entrenados por otros y los usamos tal cual. Dos los entrenamos nosotros. Todos proponen cajas y un clasificador final, también entrenado por nosotros, decide cuáles son cara. Ese clasificador aprende con 2.000 imágenes distintas de las 4.500 que usaron los modelos propios, para que no aprenda con fotos que ya conocen. dlib también se aplica a la foto girada 30 grados a cada lado; por eso en total hay 7 fuentes.</p></aside>
 </section>
 
 <section class="tab" id="tab-preentrenados" data-grupo="Detector de rostros" data-titulo="Los preentrenados">
@@ -314,12 +350,18 @@ h2 .pastilla{vertical-align:middle;margin-left:12px}
   <p class="etiqueta">Detector: metodología</p>
   <h2>Cómo se preentrenaron los modelos externos</h2>
   <div class="tarjetas">
-    <div class="tarjeta gris"><h3>dlib HOG</h3><p><b>Algoritmo:</b> HOG con SVM lineal, entrenada con el método MMOD de dlib.</p><p><b>Datos:</b> fotos de LFW, 4.748 frontales con su espejo y 493 de perfil.</p><p><b>Modelo:</b> 5 filtros de 80x80 px: de frente, de lado a cada lado y de frente girado 27° a cada lado.</p><p class="hicimos"><b>Lo que hicimos:</b> también la aplicamos a la foto girada 30° a cada lado.</p></div>
-    <div class="tarjeta gris"><h3>Haar frontal (alt2)</h3><p><b>Algoritmo:</b> Viola-Jones: rasgos Haar sobre la imagen integral y Gentle AdaBoost con árboles.</p><p><b>Datos:</b> OpenCV no publica con qué fotos se entrenó.</p><p><b>Modelo:</b> ventana de 20x20 px y cascada de 20 etapas.</p><p class="hicimos"><b>Lo que hicimos:</b> la usamos tal cual, con la corrección de cajas medida en train.</p></div>
-    <div class="tarjeta gris"><h3>Haar de perfil</h3><p><b>Algoritmo:</b> Viola-Jones: rasgos Haar y AdaBoost en cascada.</p><p><b>Datos:</b> OpenCV no publica con qué fotos se entrenó.</p><p><b>Modelo:</b> ventana de 20x20 px y cascada de 26 etapas.</p><p class="hicimos"><b>Lo que hicimos:</b> para ver el otro lado, la aplicamos también a la foto espejada.</p></div>
+    <div class="pre"><div class="pre-cab"><h3>dlib HOG</h3><span>dlib</span></div>
+      <dl><dt>Cómo funciona</dt><dd>HOG con SVM lineal</dd><dt>Con qué se entrenó</dt><dd>4.748 caras de frente y 493 de perfil (LFW)</dd><dt>Tamaño</dt><dd>5 filtros de 80x80 px</dd></dl>
+      <p class="hicimos"><b>Lo que hicimos:</b> la aplicamos también a la foto girada 30° a cada lado.</p></div>
+    <div class="pre"><div class="pre-cab"><h3>Haar frontal</h3><span>OpenCV, Intel</span></div>
+      <dl><dt>Cómo funciona</dt><dd>Viola-Jones con AdaBoost</dd><dt>Con qué se entrenó</dt><dd>No publicado</dd><dt>Tamaño</dt><dd>20 etapas, ventana de 20x20 px</dd></dl>
+      <p class="hicimos"><b>Lo que hicimos:</b> la usamos tal cual, con las cajas corregidas.</p></div>
+    <div class="pre"><div class="pre-cab"><h3>Haar de perfil</h3><span>OpenCV, Princeton</span></div>
+      <dl><dt>Cómo funciona</dt><dd>Viola-Jones con AdaBoost</dd><dt>Con qué se entrenó</dt><dd>No publicado</dd><dt>Tamaño</dt><dd>26 etapas, ventana de 20x20 px</dd></dl>
+      <p class="hicimos"><b>Lo que hicimos:</b> la aplicamos también a la foto espejada, para ver el otro lado.</p></div>
   </div>
   <aside class="notas"><h3>Notas para quien expone</h3>
-    <p>Datos tomados del registro de entrenamiento que trae el código de dlib y de las cabeceras de las cascadas de OpenCV: la frontal es de Rainer Lienhart (Intel) y la de perfil de David Bradley (Princeton).</p></aside>
+    <p>dlib entrena su HOG con el método MMOD; sus 5 filtros son de frente, de lado a cada lado y de frente girado 27 grados a cada lado. Las dos Haar usan rasgos Haar sobre la imagen integral; la frontal es de Rainer Lienhart (Intel) y la de perfil de David Bradley (Princeton). OpenCV no dice con qué fotos se entrenaron. Las cajas de las Haar se corrigen con un desplazamiento medido en entrenamiento.</p></aside>
 </section>
 
 <section class="tab" id="tab-propios" data-grupo="Detector de rostros" data-titulo="Cómo entrenamos los dos modelos">
