@@ -207,6 +207,11 @@ a.enlace{color:var(--verde);font-weight:600;text-decoration:underline;text-under
 .pre dt{font-size:calc(var(--t)*.72);text-transform:uppercase;letter-spacing:.06em;color:var(--suave);font-weight:700;margin-top:.6vh}
 .pre dd{margin:0;font-size:calc(var(--t)*.95);color:var(--tinta)}
 .pre .hicimos{margin:0 18px 1.6vh}
+#tab-arq-hog .sub-arq{margin:.4vh 0 -.4vh;font-size:calc(var(--t)*1.05)}
+#tab-arq-hog .capa img,#tab-arq-hog .barritas,#tab-arq-hog .frontera{max-height:11vh;height:11vh}
+#tab-arq-hog .capas{gap:18px}#tab-arq-hog .capa{padding:8px}
+#tab-arq-hog .etapa.e0{min-height:11vh}#tab-arq-hog .etapa.e1{min-height:10vh}#tab-arq-hog .etapa.e2{min-height:9vh}#tab-arq-hog .etapa.e3{min-height:8vh}#tab-arq-hog .etapa.e4{min-height:7vh}#tab-arq-hog .etapa.e5{min-height:6vh}
+#tab-arq-hog .cascada figure img{max-height:12vh;width:auto}
 .mlanes{display:grid;gap:1.6vh}
 .mlane{background:var(--tarjeta);border:1px solid var(--borde);border-left:6px solid var(--verde);border-radius:10px;padding:1.4vh 18px;display:grid;gap:.8vh}
 .mcab{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}.mcab h3{margin:0}.mcab p{margin:0;color:var(--suave);font-size:calc(var(--t)*.9)}
@@ -369,10 +374,11 @@ table.mc td[style*="0.9)"]{color:#14301F!important;font-weight:700}
 </section>
 
 
-<section class="tab" id="tab-arq-hog" data-grupo="Detector de rostros" data-titulo="Arquitectura del HOG + SVM">
-  <!-- PARTE DE: [nombre] · ~1 min -->
+<section class="tab" id="tab-arq-hog" data-grupo="Detector de rostros" data-titulo="Arquitectura de los modelos propios">
+  <!-- PARTE DE: [nombre] · ~1 min 30 s -->
   <p class="etiqueta">Detector: arquitectura de los modelos propios</p>
-  <h2>Arquitectura del HOG + SVM propio</h2>
+  <h2>Arquitectura de los dos modelos propios</h2>
+  <h3 class="sub-arq">HOG + SVM</h3>
   <div class="capas">
     <div class="capa"><span class="nro">1</span><img src="img/rasgo-gris.png" alt=""><b>Entrada</b><span>recorte de 64x64 en gris</span></div>
     <div class="capa"><span class="nro">2</span><img src="img/rasgo-gradientes.png" alt=""><b>Gradientes</b><span>dirección y fuerza del borde</span></div>
@@ -380,26 +386,16 @@ table.mc td[style*="0.9)"]{color:#14301F!important;font-weight:700}
     <div class="capa"><span class="nro">4</span><div class="barritas"><i style="height:40%"></i><i style="height:80%"></i><i style="height:25%"></i><i style="height:95%"></i><i style="height:55%"></i><i style="height:35%"></i><i style="height:85%"></i><i style="height:50%"></i></div><b>Vector</b><span>1.764 números por recorte</span></div>
     <div class="capa oscura"><span class="nro">5</span><div class="frontera"></div><b>SVM lineal</b><span>puntaje = w x + b</span></div>
   </div>
-  <aside class="notas"><h3>Notas para quien expone</h3>
-    <p>Bloques de 2x2 celdas normalizados: 7x7 bloques dan 1.764 números. Entrenamiento: 7.580 caras con su espejo y 54.318 fondos (30.319 difíciles), LinearSVC con C = 0,01 y 2 rondas de minado. Al detectar en una foto: escala de la pirámide 1,05, paso de la ventana de 8 px, umbral permisivo de menos 0,5 y las 15 mejores cajas. El umbral es bajo a propósito porque el clasificador final filtra después.</p></aside>
-</section>
-
-<section class="tab" id="tab-arq-lbp" data-grupo="Detector de rostros" data-titulo="Arquitectura de la cascada LBP">
-  <!-- PARTE DE: [nombre] · ~1 min -->
-  <p class="etiqueta">Detector: arquitectura de los modelos propios</p>
-  <h2>Arquitectura de la cascada LBP propia</h2>
+  <h3 class="sub-arq">Cascada LBP</h3>
   <div class="cascada">
     <figure><img src="img/rasgo-lbp.png" alt="Códigos LBP de la cara dibujada"><figcaption><b>Ventana de 24x24</b>rasgos LBP con imagen integral</figcaption></figure>
     <span class="flecha"></span><div class="etapa e0"><b>Etapa 1</b><span>13 débiles</span><em>pasan 44,3</em></div><div class="etapa e1"><b>Etapa 2</b><span>18 débiles</span><em>pasan 22,9</em></div><div class="etapa e2"><b>Etapa 3</b><span>20 débiles</span><em>pasan 12,2</em></div><div class="etapa e3"><b>Etapa 6</b><span>25 débiles</span><em>pasan 1,98</em></div><div class="etapa e4"><b>Etapa 12</b><span>34 débiles</span><em>pasan 0,0639</em></div><div class="etapa e5"><b>Etapa 18</b><span>34 débiles</span><em>pasan 0,00268</em></div><span class="flecha"></span><span class="pastilla">Cara</span>
   </div>
   <p class="pie">Se muestran 6 de las 18 etapas. "Pasan" son los fondos que siguen, de cada 100, después de esa etapa y las anteriores; el resto se descarta.</p>
-  <div class="dos">
-    <div><h3>Entrenamiento</h3><div class="stats"><div><b>8.000</b><span>caras con su espejo</span></div><div><b>3.000</b><span>rasgos sorteados por etapa</span></div><div><b>99,5 %</b><span>de caras pasa cada etapa</span></div><div><b>516</b><span>clasificadores débiles</span></div></div></div>
-    <div><h3>Al detectar en una foto</h3><div class="stats"><div><b>640 px</b><span>ancho de la foto</span></div><div><b>80 px</b><span>cara mínima</span></div><div><b>16 de 18</b><span>etapas para aceptar</span></div><div><b>15</b><span>mejores cajas</span></div></div></div>
-  </div>
   <aside class="notas"><h3>Notas para quien expone</h3>
-    <p>Cada débil es una tabla de 256 votos sobre un rasgo LBP. Si una etapa dice que no, la ventana se descarta: por eso es rápida. El entrenamiento se cortó por tiempo en 18 de 20 etapas, a las 2 h 57 min.</p></aside>
+    <p>Bloques de 2x2 celdas normalizados: 7x7 bloques dan 1.764 números. Entrenamiento: 7.580 caras con su espejo y 54.318 fondos (30.319 difíciles), LinearSVC con C = 0,01 y 2 rondas de minado. Al detectar en una foto: escala de la pirámide 1,05, paso de la ventana de 8 px, umbral permisivo de menos 0,5 y las 15 mejores cajas. El umbral es bajo a propósito porque el clasificador final filtra después. Cascada LBP: cada débil es una tabla de 256 votos sobre un rasgo LBP; si una etapa dice que no, la ventana se descarta, por eso es rápida. Entrenamiento de la cascada: 8.000 caras con su espejo, 3.000 rasgos sorteados por etapa, 99,5 % de caras pasa cada etapa y 516 clasificadores débiles. Al detectar en una foto: ancho de 640 px, cara mínima de 80 px, 16 de 18 etapas para aceptar y las 15 mejores cajas. El entrenamiento se cortó por tiempo en 18 de 20 etapas, a las 2 h 57 min.</p></aside>
 </section>
+
 
 <section class="tab" id="tab-metricas" data-grupo="Detector de rostros" data-titulo="Métricas de entrenamiento">
   <!-- PARTE DE: [nombre] · ~40 s -->
