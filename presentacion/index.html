@@ -430,7 +430,7 @@ table.mc td[style*="0.9)"]{color:#14301F!important;font-weight:700}
   <table>
     <tr><th>Modelo</th><th>Cómo se entrena</th><th>Métrica de entrenamiento</th><th class="n">Valor</th><th>Resultado en validación</th></tr>
     <tr><td><b>HOG + SVM propio</b></td><td>Por rondas de minado</td><td>Accuracy en la última ronda</td><td class="n"><b>0,933</b></td><td>Solo: recall 0,523 y precisión 0,845</td></tr>
-    <tr><td><b>Cascada LBP propia</b></td><td>Por etapas</td><td>Caras y fondos que pasan cada etapa</td><td class="n"><b>99,5 % y 49 %</b></td><td>Suma 0,7 puntos al detector</td></tr>
+    <tr><td><b>Cascada LBP propia</b></td><td>Por etapas</td><td>Caras y fondos que pasan cada etapa</td><td class="n"><b>99,5 % y 49 %</b></td><td>Suma 0,007 al detector</td></tr>
   </table>
   <div class="dos">
     <div class="tarjeta"><h3>HOG + SVM</h3><p>Accuracy en cada ronda de minado</p>
@@ -462,9 +462,9 @@ table.mc td[style*="0.9)"]{color:#14301F!important;font-weight:700}
   <p class="sub">Cada paso se agregó, se midió y solo se dejó si mejoraba. Cara principal encontrada (recall), en validación WIDER:</p>
   <div class="ruta">
     <div class="paso2"><p class="num">0,733</p><h3>Método simple</h3><p>dlib + clasificador</p></div>
-    <div class="paso2"><p class="num">0,786</p><h3>Fusión de fuentes</h3><p>4 fuentes que se combinan</p><span class="gan">+5,3 puntos</span></div>
-    <div class="paso2"><p class="num">0,810</p><h3>Giros de 30°</h3><p>Cabezas inclinadas</p><span class="gan">+2,4 puntos</span></div>
-    <div class="paso2"><p class="num">0,817</p><h3>Cascada LBP</h3><p>Caras de 80 px o más</p><span class="gan">+0,7 puntos</span></div>
+    <div class="paso2"><p class="num">0,786</p><h3>Fusión de fuentes</h3><p>4 fuentes que se combinan</p><span class="gan">+0,053</span></div>
+    <div class="paso2"><p class="num">0,810</p><h3>Giros de 30°</h3><p>Cabezas inclinadas</p><span class="gan">+0,024</span></div>
+    <div class="paso2"><p class="num">0,817</p><h3>Cascada LBP</h3><p>Caras de 80 px o más</p><span class="gan">+0,007</span></div>
   </div>
   <div class="tarjetas">
     <div class="tarjeta"><h3>Aplicación</h3><p>Margen de la caja según la forma y suavizado del movimiento: la cobertura sube de 0,71 a 0,81 y el temblor baja 37 %.</p></div>

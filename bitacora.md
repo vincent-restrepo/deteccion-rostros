@@ -278,3 +278,4 @@
 - 2026-12-12 08:00 — Diapositiva «De dónde sale cada modelo»: se quita del cuadro «Clasificador final» el texto «entrenado por nosotros con otras 2.000 imágenes: decide qué cajas son cara» (a pedido de Vincent). Solo cambia la presentación.
 - 2026-12-12 08:05 — Presentación: «Exactitud» pasa a «Accuracy» en la tabla de métricas, la tarjeta del HOG + SVM y sus notas (a pedido de Vincent). Solo cambia la presentación.
 - 2026-12-12 08:10 — Presentación, diapositiva del pipeline: el paso «El clasificador decide» ya no menciona los «32 datos de cada grupo» (a pedido de Vincent); el detalle queda en las notas de quien expone. Solo cambia la presentación.
+- 2026-12-12 08:15 — Presentación: los saltos de recall de «Cómo lo optimizamos» pasan de «puntos» a la misma escala 0–1 de las cifras (+0,053, +0,024, +0,007) y la tabla de métricas dice «Suma 0,007 al detector» (a pedido de Vincent). Solo cambia la presentación.
