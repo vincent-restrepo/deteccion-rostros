@@ -588,32 +588,12 @@ table.mc td[style*="0.9)"]{color:#14301F!important;font-weight:700}
   <h2>Lo que aprendimos y lo que haríamos después</h2>
   <div class="dos">
     <ol class="aprendizajes">
-      <li><b>La combinación gana a cualquier método solo.</b> Llega a 0,80 a 0,82 de la cara principal solo con métodos clásicos.</li>
-      <li><b>El protocolo de datos pesa tanto como el modelo.</b> Validación y prueba quedaron a 1 punto de diferencia.</li>
-      <li><b>Las mejoras se agotan rápido.</b> Después de la fusión y los giros, lo demás aportó dentro del margen.</li>
-      <li><b>En el revisor (bonus), reglas donde hay estructura.</b> El pixelado se reconoce con reglas; el desenfoque sigue siendo el límite.</li>
+      <li><b>La combinación gana a cualquier método en solitario.</b></li>
+      <li><b>Las mejoras se agotan rápido.</b> Al juntar las fuentes y agregar los giros se ganó casi todo; lo que vino después casi no cambió el resultado.</li>
+      <li><b>Al revisor lo limita el desenfoque.</b> El pixelado y el tapado dejan una huella clara y se reconocen con reglas; el desenfoque deja pocas pistas.</li>
     </ol>
-    <div class="tarjeta"><h3>Siguientes pasos</h3><ul><li>Entrenar con caras pequeñas, para fotos con mucha gente.</li><li>Medir el revisor con fotos reales de cámara y varias semillas.</li><li>Ajustar la caja al contorno ovalado.</li></ul></div>
+    <div class="tarjeta"><h3>Siguientes pasos</h3><ul><li>Entrenar con caras pequeñas, para fotos con mucha gente.</li><li>Aprender a reconocer cabezas más giradas, por ejemplo de 45°: hoy cubrimos inclinaciones de hasta 30°.</li></ul></div>
   </div>
-</section>
-
-<section class="tab" id="tab-demo" data-grupo="Cierre" data-titulo="Antes de empezar">
-  <!-- PARTE DE: [nombre], 2 a 3 min (más si el profesor da tiempo) -->
-  <p class="etiqueta">Cierre: demo</p>
-  <h2>La aplicación en vivo</h2>
-  <p class="sub">Corre en el computador de quien presenta y se muestra en la siguiente diapositiva.</p>
-  <h3>Guion de la demo</h3>
-  <ol>
-    <li>La cámara encuentra la cara principal.</li>
-    <li>Aplicar un efecto y capturar.</li>
-    <li>Mostrar el panel de calidad: nitidez y brillo de la cara.</li>
-    <li>"Comprobar metadatos": el JPG no dice dónde está la transformación.</li>
-    <li>Bonus, "Reconocer transformación": el revisor marca la zona y el tipo.</li>
-    <li>Inclinar la cabeza para mostrar los rostros girados (el límite que vimos).</li>
-  </ol>
-  <div class="pendiente"><b>Antes de presentar:</b> encender la app en el computador de quien presenta. Plan B si falla la cámara: usar capturas que ya hayas guardado (no subirlas al repositorio).</div>
-  <aside class="notas"><h3>Notas para quien expone</h3>
-    <p>El demo es el mejor resultado y va al final; nadie se queja si se alarga. La app solo escucha en 127.0.0.1: nadie más puede verla. Se enciende con .venv/bin/python src/app_blur.py y queda en http://127.0.0.1:8765. Si el marco sale en blanco, usar "Abrir en otra pestaña".</p></aside>
 </section>
 
 <section class="tab" id="tab-demo-app" data-grupo="Cierre" data-titulo="La app">
@@ -623,6 +603,8 @@ table.mc td[style*="0.9)"]{color:#14301F!important;font-weight:700}
     <span id="estado" role="status" aria-live="polite"></span>
   </div>
   <iframe class="demo-marco" id="marco" title="Aplicación de detección de rostros" allow="camera; microphone" referrerpolicy="no-referrer"></iframe>
+  <aside class="notas"><h3>Notas para quien expone</h3>
+    <p>Guion de la demo (2 a 3 minutos, más si el profesor da tiempo): 1) la cámara encuentra la cara principal; 2) aplicar un efecto y capturar; 3) mostrar el panel de calidad (nitidez y brillo de la cara); 4) «Comprobar metadatos»: el JPG no dice dónde está la transformación; 5) bonus, «Reconocer transformación»: el revisor marca la zona y el tipo; 6) inclinar la cabeza para mostrar los rostros girados (el límite que vimos). Antes de presentar: encender la app en el computador de quien presenta con .venv/bin/python src/app_blur.py (queda en http://127.0.0.1:8765 y solo escucha en 127.0.0.1). Si el marco sale en blanco, usar «Abrir en otra pestaña». Plan B si falla la cámara: usar capturas ya guardadas (no subirlas al repositorio).</p></aside>
 </section>
 
 </main>
