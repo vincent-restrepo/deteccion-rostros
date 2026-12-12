@@ -58,7 +58,7 @@ svg .ln { stroke: #444441; fill: none; }
 <div class="sub">Proyecto final de Visión por Computador · documento técnico · 2026-12-10 · el detector incluye su prueba final (E51); el revisor de la parte B tiene solo cifras de validación</div>
 
 <h2>1. Qué hace la aplicación</h2>
-<p><b>Parte A.</b> Una app web local (solo en <code>127.0.0.1</code>; el video no sale de la máquina) encuentra la <b>cara principal</b> de la imagen (de 1 a 3 caras, la mayor de 96 px o más) y la esconde con desenfoque, pixelado, mosaico, tapado o ruido. <b>Parte B.</b> Dada una foto guardada, un revisor dice <b>dónde</b> se alteró una cara y <b>de qué tipo</b>, mirando solo los píxeles.</p>
+<p><b>Parte A.</b> Una app web local (solo en <code>127.0.0.1</code>; el video no sale de la máquina) encuentra la <b>cara principal</b> de la imagen (de 1 a 3 caras, la mayor de 96 px o más) y la esconde con desenfoque, pixelado, tapado o ruido. <b>Parte B.</b> Dada una foto guardada, un revisor dice <b>dónde</b> se alteró una cara y <b>de qué tipo</b>, mirando solo los píxeles.</p>
 <p><b>Regla del curso:</b> solo visión clásica. No se usa ninguna red neuronal (ni YOLO, SSD, MediaPipe, MTCNN, etc.). «Formato YOLO» en un dataset solo describe cómo vienen escritas las cajas. <b>Prioridad:</b> una cara visible (falso negativo) es peor que tapar de más (falso positivo).</p>
 
 <h2>2. El detector de la cara principal</h2>
@@ -85,7 +85,7 @@ svg .ln { stroke: #444441; fill: none; }
 <line class="ar" x1="340" y1="436" x2="340" y2="456" marker-end="url(#m1)"/>
 <g class="te"><rect x="190" y="460" width="300" height="56" rx="6"/><text class="th" x="340" y="478" text-anchor="middle" dominant-baseline="central">4. Umbral 0,1 y máximo 3 caras</text><text class="ts" x="340" y="498" text-anchor="middle" dominant-baseline="central">Elegidos con val</text></g>
 <line class="ar" x1="340" y1="516" x2="340" y2="536" marker-end="url(#m1)"/>
-<g class="bx"><rect x="190" y="540" width="300" height="56" rx="6"/><text class="th" x="340" y="558" text-anchor="middle" dominant-baseline="central">5. Esconder la cara (parte A)</text><text class="ts" x="340" y="578" text-anchor="middle" dominant-baseline="central">Desenfoque, pixelado, mosaico, tapado, ruido</text></g>
+<g class="bx"><rect x="190" y="540" width="300" height="56" rx="6"/><text class="th" x="340" y="558" text-anchor="middle" dominant-baseline="central">5. Esconder la cara (parte A)</text><text class="ts" x="340" y="578" text-anchor="middle" dominant-baseline="central">Desenfoque, pixelado, tapado, ruido</text></g>
 <g class="pu"><rect x="50" y="620" width="180" height="52" rx="6"/><text class="th" x="140" y="636" text-anchor="middle" dominant-baseline="central">Train · 11.334 img</text><text class="ts" x="140" y="656" text-anchor="middle" dominant-baseline="central">WIDER 3.809 + OI 7.525</text></g>
 <g class="te"><rect x="250" y="620" width="180" height="52" rx="6"/><text class="th" x="340" y="636" text-anchor="middle" dominant-baseline="central">Val · 2.353 img</text><text class="ts" x="340" y="656" text-anchor="middle" dominant-baseline="central">WIDER 804 + OI 1.549</text></g>
 <g class="co"><rect x="450" y="620" width="180" height="52" rx="6"/><text class="th" x="540" y="636" text-anchor="middle" dominant-baseline="central">Prueba final (E51)</text><text class="ts" x="540" y="656" text-anchor="middle" dominant-baseline="central">Test, WIDER_val, FDDB · 1 vez</text></g>
@@ -315,15 +315,15 @@ svg .ln { stroke: #444441; fill: none; }
 <p>Sobre cada caja del detector (como mucho 3) se agranda la región, un 25 % en óvalo y un 10 % en rectángulo (E38), y se aplica el efecto. Si la cara se pierde, se sigue escondiendo 1,6 s más. Antes de esconderla, el panel de calidad mide su nitidez (varianza del Laplaciano) y su brillo (promedio del gris).</p>
 <div class="fig s85">
 <svg viewBox="0 0 680 200" role="img" aria-label="Efectos">
+<g transform="translate(60.5,0)">
 <g class="bx"><rect x="40" y="10" width="116" height="180" rx="6"/></g>
 <ellipse cx="98" cy="70" rx="28" ry="34" fill="#5f5e5a" opacity="0.12"/><ellipse cx="96" cy="70" rx="22" ry="27" fill="none" stroke="#5f5e5a" stroke-width="5" opacity="0.18"/><ellipse cx="100" cy="70" rx="22" ry="27" fill="none" stroke="#5f5e5a" stroke-width="5" opacity="0.18"/><circle cx="90" cy="64" r="5" fill="#5f5e5a" opacity="0.2"/><circle cx="106" cy="64" r="5" fill="#5f5e5a" opacity="0.2"/>
 <text class="th" x="98" y="142" text-anchor="middle">Desenfoque</text><text class="ts" x="98" y="164" text-anchor="middle">Gauss doble · óvalo</text>
 <g class="bx"><rect x="161" y="10" width="116" height="180" rx="6"/></g>
 <g fill="#5f5e5a"><rect x="189" y="40" width="12" height="12" opacity="0.15"/><rect x="201" y="40" width="12" height="12" opacity="0.3"/><rect x="213" y="40" width="12" height="12" opacity="0.35"/><rect x="225" y="40" width="12" height="12" opacity="0.3"/><rect x="237" y="40" width="12" height="12" opacity="0.15"/><rect x="189" y="52" width="12" height="12" opacity="0.3"/><rect x="201" y="52" width="12" height="12" opacity="0.8"/><rect x="213" y="52" width="12" height="12" opacity="0.4"/><rect x="225" y="52" width="12" height="12" opacity="0.8"/><rect x="237" y="52" width="12" height="12" opacity="0.3"/><rect x="189" y="64" width="12" height="12" opacity="0.3"/><rect x="201" y="64" width="12" height="12" opacity="0.45"/><rect x="213" y="64" width="12" height="12" opacity="0.6"/><rect x="225" y="64" width="12" height="12" opacity="0.45"/><rect x="237" y="64" width="12" height="12" opacity="0.3"/><rect x="189" y="76" width="12" height="12" opacity="0.3"/><rect x="201" y="76" width="12" height="12" opacity="0.4"/><rect x="213" y="76" width="12" height="12" opacity="0.7"/><rect x="225" y="76" width="12" height="12" opacity="0.4"/><rect x="237" y="76" width="12" height="12" opacity="0.3"/><rect x="189" y="88" width="12" height="12" opacity="0.15"/><rect x="201" y="88" width="12" height="12" opacity="0.3"/><rect x="213" y="88" width="12" height="12" opacity="0.35"/><rect x="225" y="88" width="12" height="12" opacity="0.3"/><rect x="237" y="88" width="12" height="12" opacity="0.15"/></g>
 <text class="th" x="219" y="142" text-anchor="middle">Pixelado</text><text class="ts" x="219" y="164" text-anchor="middle">Promedio por bloque</text>
-<g class="bx"><rect x="282" y="10" width="116" height="180" rx="6"/></g>
-<g fill="#5f5e5a"><rect x="310" y="40" width="12" height="12" opacity="0.45"/><rect x="322" y="40" width="12" height="12" opacity="0.15"/><rect x="334" y="40" width="12" height="12" opacity="0.8"/><rect x="346" y="40" width="12" height="12" opacity="0.3"/><rect x="358" y="40" width="12" height="12" opacity="0.6"/><rect x="310" y="52" width="12" height="12" opacity="0.3"/><rect x="322" y="52" width="12" height="12" opacity="0.35"/><rect x="334" y="52" width="12" height="12" opacity="0.15"/><rect x="346" y="52" width="12" height="12" opacity="0.7"/><rect x="358" y="52" width="12" height="12" opacity="0.3"/><rect x="310" y="64" width="12" height="12" opacity="0.8"/><rect x="322" y="64" width="12" height="12" opacity="0.3"/><rect x="334" y="64" width="12" height="12" opacity="0.4"/><rect x="346" y="64" width="12" height="12" opacity="0.15"/><rect x="358" y="64" width="12" height="12" opacity="0.45"/><rect x="310" y="76" width="12" height="12" opacity="0.15"/><rect x="322" y="76" width="12" height="12" opacity="0.4"/><rect x="334" y="76" width="12" height="12" opacity="0.3"/><rect x="346" y="76" width="12" height="12" opacity="0.35"/><rect x="358" y="76" width="12" height="12" opacity="0.3"/><rect x="310" y="88" width="12" height="12" opacity="0.3"/><rect x="322" y="88" width="12" height="12" opacity="0.3"/><rect x="334" y="88" width="12" height="12" opacity="0.15"/><rect x="346" y="88" width="12" height="12" opacity="0.3"/><rect x="358" y="88" width="12" height="12" opacity="0.35"/></g>
-<text class="th" x="340" y="142" text-anchor="middle">Mosaico</text><text class="ts" x="340" y="164" text-anchor="middle">Bloques revueltos</text>
+</g>
+<g transform="translate(-60.5,0)">
 <g class="bx"><rect x="403" y="10" width="116" height="180" rx="6"/></g>
 <ellipse cx="461" cy="70" rx="28" ry="34" fill="#5f5e5a" opacity="0.85"/>
 <text class="th" x="461" y="142" text-anchor="middle">Tapado</text><text class="ts" x="461" y="164" text-anchor="middle">Color sólido · óvalo</text>
@@ -331,6 +331,7 @@ svg .ln { stroke: #444441; fill: none; }
 <ellipse cx="582" cy="70" rx="28" ry="34" fill="none" stroke="#5f5e5a" stroke-width="1" opacity="0.3"/>
 <g fill="#5f5e5a"><rect x="562" y="46" width="4" height="4" opacity="0.7"/><rect x="574" y="42" width="4" height="4" opacity="0.4"/><rect x="590" y="44" width="4" height="4" opacity="0.8"/><rect x="598" y="54" width="4" height="4" opacity="0.5"/><rect x="566" y="58" width="4" height="4" opacity="0.5"/><rect x="580" y="52" width="4" height="4" opacity="0.9"/><rect x="586" y="62" width="4" height="4" opacity="0.4"/><rect x="558" y="68" width="4" height="4" opacity="0.6"/><rect x="572" y="70" width="4" height="4" opacity="0.8"/><rect x="594" y="72" width="4" height="4" opacity="0.6"/><rect x="602" y="66" width="4" height="4" opacity="0.4"/><rect x="564" y="82" width="4" height="4" opacity="0.9"/><rect x="578" y="84" width="4" height="4" opacity="0.5"/><rect x="590" y="88" width="4" height="4" opacity="0.7"/><rect x="570" y="94" width="4" height="4" opacity="0.4"/><rect x="584" y="98" width="4" height="4" opacity="0.8"/><rect x="598" y="82" width="4" height="4" opacity="0.5"/><rect x="576" y="62" width="4" height="4" opacity="0.3"/><rect x="560" y="76" width="4" height="4" opacity="0.3"/><rect x="588" y="76" width="4" height="4" opacity="0.9"/></g>
 <text class="th" x="582" y="142" text-anchor="middle">Ruido</text><text class="ts" x="582" y="164" text-anchor="middle">Mezcla con azar</text>
+</g>
 </svg>
 <div class="cap">Figura 5. Las cinco formas de esconder la cara.</div>
 </div>
@@ -338,7 +339,6 @@ svg .ln { stroke: #444441; fill: none; }
 <tr><th>Efecto</th><th>Qué hace exactamente</th><th>Concepto del curso</th></tr>
 <tr><td>Desenfoque</td><td>Achica la región a ¼, le pasa dos veces un filtro gaussiano (núcleo ≈ ancho/8) y la vuelve a agrandar. En óvalo.</td><td>Convolución, filtro pasa bajos</td></tr>
 <tr><td>Pixelado</td><td>Bloques de b×b px (4–64, por defecto 16), cada uno pintado con su color promedio. La cuadrícula parte del (0,0). En rectángulo.</td><td>Submuestreo</td></tr>
-<tr><td>Mosaico</td><td>Revuelve los bloques con una permutación fija (semilla 42), sin promediar. <b>Se puede deshacer</b>: es una demostración, no una protección.</td><td>Permutación y reproducibilidad</td></tr>
 <tr><td>Tapado</td><td>Color sólido: negro, blanco o el promedio de la cara. En óvalo.</td><td>Máscara</td></tr>
 <tr><td>Ruido</td><td>(1 − a)·imagen + a·ruido uniforme 0–255, con a = intensidad / 100 (por defecto 0,8). En óvalo.</td><td>Mezcla lineal, ruido</td></tr>
 </table>
@@ -407,7 +407,7 @@ en la prueba final faltan ≈ 2 de cada 10 caras principales (recall 0,80–0,82
 la mejora frente al modelo anterior en datos nuevos es de 1–3 puntos, y en 2 de 4 conjuntos cae dentro del margen;
 la app se queda con 3 caras como máximo, así que no sirve para multitudes;
 ≈ 1,2 s por detección con la cámara;
-el desenfoque es el punto débil del revisor, que además no conoce el mosaico;
+el desenfoque es el punto débil del revisor;
 la parte B no tiene prueba final y sus datos son sintéticos, con una sola semilla;
 una sola corrida de la prueba final y márgenes de ±1–2 puntos por conjunto.
 </p>

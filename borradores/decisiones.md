@@ -112,3 +112,9 @@ Límites: se midió dado que la cara principal se detectó (79 % de las imágene
 - **Experimentos:** E49 (costo de medir la calidad en la app) y E50 (el revisor frente al mosaico), pendientes de definir y correr.
 - Especificación, plan y tareas: archivos locales de Edgar (`especificaciones/punto5-mosaico-calidad*.md`, fuera del repo).
 - Aprobó: las decisiones del mosaico, la semilla, las medidas y medir en el hilo de detección, y las aclaraciones 1–4, el equipo, comunicado por Edgar Fernando Vega Morales (2026-12-01). Las aclaraciones 5–9 (qué pistas se miden, unir las cajas, hora local con zona, `--caja` solo con un archivo y `calidad_activa`) las decidió Edgar solo (2026-12-01).
+
+## D24 · 2026-12-12 · Se retira el mosaico de la app, del código y de la documentación
+- **Qué:** el mosaico (D23) deja de existir en el producto: sale del menú de la app, de `src/ediciones.py`, de `src/generar_mosaicos.py` (script de E50), de sus pruebas, del README y del documento técnico. Quedan los cuatro filtros: desenfoque, pixelado, tapado sólido y ruido.
+- **Por qué:** lo pidió Vincent. La técnica se podía deshacer (semilla pública) y no era una protección. Quitarla deja el producto más simple y sin una opción que no protege.
+- **Qué se conserva:** D23 y E50 quedan escritos como registro histórico de lo que se hizo y midió; la prueba de regresión del pixelado (M0) pasó a `tests/test_bdd_punto5_pixelado.py`. El código del mosaico sigue en el historial de git.
+- Aprobó: Vincent Restrepo (2026-12-12).

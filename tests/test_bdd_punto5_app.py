@@ -1,4 +1,4 @@
-"""Punto 5 · app (escenarios M5, M6 y C7–C11 de especificaciones/punto5-mosaico-calidad.md, más opciones de arranque).
+"""Punto 5 · app (escenarios C7–C11 de especificaciones/punto5-mosaico-calidad.md, más opciones de arranque).
 Adaptación declarada (§5): el servidor se levanta en 127.0.0.1, puerto 0, sin cámara ni hilo de video; el hilo de detección no
 se corre (bucle infinito que necesita los modelos): se llaman las funciones que usa, lista_calidad() y publicar_vuelta()."""
 import copy, json, threading, urllib.request
@@ -50,32 +50,6 @@ def gris_con_cara():
     import numpy as np
     g = np.full((240, 320), 90, np.uint8); c = cara_sintetica(96); g[60:60 + c.shape[0], 100:100 + c.shape[1]] = c
     return g, (100, 60, c.shape[1], c.shape[0])
-
-
-def test_bdd_M5_app_acepta_mosaico(servidor):
-    get, post = servidor
-    # Given la app en marcha con el modo «desenfoque»
-    post("/estado", {"modo": "desenfoque"})
-    # When se envía POST /estado con {"modo": "mosaico", "bloque": 24}
-    r = post("/estado", {"modo": "mosaico", "bloque": 24})
-    # Then la respuesta es {"ok": true} / And GET /estado muestra "modo": "mosaico" y "bloque": 24
-    e = get("/estado")
-    assert r == {"ok": True} and e["modo"] == "mosaico" and e["bloque"] == 24
-
-
-def test_bdd_M6_semilla_no_se_cambia(servidor):
-    get, post = servidor
-    # Given la app en marcha / When se envía POST /estado con {"modo": "mosaico", "semilla": 7}
-    r = post("/estado", {"modo": "mosaico", "semilla": 7})
-    # Then la respuesta es {"ok": true} / And GET /estado no tiene ninguna clave semilla
-    assert r == {"ok": True} and "semilla" not in get("/estado")
-
-
-def test_aplicar_mosaico_va_en_rectangulo(monkeypatch):
-    llamadas = []
-    monkeypatch.setattr(app_blur, "editar", lambda img, caja, modo, margen, *a: llamadas.append((modo, margen, a[3])))
-    app_blur.aplicar(None, [(0, 0, 50, 50)], "mosaico", 16)
-    assert llamadas == [("mosaico", app_blur.MARGEN_RECT, "rect")]
 
 
 def test_bdd_C7_calidad_apagada(servidor, tmp_path, monkeypatch):
@@ -147,8 +121,8 @@ def test_opciones_de_main_se_conservan():
     assert (a.fuente, a.puerto, a.detector, a.umbral) == ("x.mp4", 9000, "haar", 0.2)
 
 
-def test_pagina_ofrece_mosaico_y_panel(servidor):
+def test_pagina_ofrece_panel_y_no_mosaico(servidor):
     pag = app_blur.PAGINA
-    assert 'value="mosaico"' in pag and 'id="cal"' in pag and "panelCalidad(e)" in pag
+    assert 'value="mosaico"' not in pag and 'id="cal"' in pag and "panelCalidad(e)" in pag
     # el panel se rellena antes del aviso de cámara (que corta con return)
     assert pag.index("panelCalidad(e);") < pag.index("if(e.camara!=='ok')")
