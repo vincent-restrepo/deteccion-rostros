@@ -250,3 +250,4 @@
 - 2026-12-12 00:20 — Diapositiva 5/15 «Arquitectura del HOG + SVM propio»: se quitan los bloques «Entrenamiento» y «Al detectar en una foto»; sus cifras pasan a las notas de quien expone.
 - 2026-12-12 00:35 — Presentación: la arquitectura del HOG + SVM y la de la cascada LBP se juntan en una sola diapositiva («Arquitectura de los dos modelos propios»), sin los bloques de entrenamiento y detección (sus cifras pasan a las notas). Quedan 23 diapositivas.
 - 2026-12-12 00:50 — Presentación: «Métricas de entrenamiento» y «Cómo avanzó el entrenamiento» se juntan en una diapositiva (tabla arriba, gráficas de HOG + SVM y de la cascada abajo). Quedan 22 diapositivas.
+- 2026-12-12 01:00 — Presentación: se quitan «Matrices del entrenamiento» (casillas por llenar) y «Matriz del detector» (7 y 8 del grupo Detector); quedan 20 diapositivas. La matriz del modelo final (1.374/402/432/24.172) y la del modelo de 4 fuentes siguen en el historial y en la bitácora.
