@@ -385,21 +385,6 @@ table.mc td[style*="0.9)"]{color:#14301F!important;font-weight:700}
     <p>dlib entrena su HOG con el método MMOD; sus 5 filtros son de frente, de lado a cada lado y de frente girado 27 grados a cada lado. Las dos Haar usan rasgos Haar sobre la imagen integral; la frontal es de Rainer Lienhart (Intel) y la de perfil de David Bradley (Princeton). OpenCV no dice con qué fotos se entrenaron. Las cajas de las Haar se corrigen con un desplazamiento medido en entrenamiento.</p></aside>
 </section>
 
-<section class="tab" id="tab-propios" data-grupo="Detector de rostros" data-titulo="Cómo entrenamos los dos modelos">
-  <!-- PARTE DE: [nombre] · ~1 min 30 s -->
-  <p class="etiqueta">Detector: metodología</p>
-  <h2>Cómo entrenamos nuestros dos modelos</h2>
-  <div class="mlanes">
-    <div class="mlane"><div class="mcab"><h3>HOG + SVM propio</h3><p>Mira la forma de los bordes de la cara, no el color. Aporta caras borrosas.</p></div>
-      <div class="mflujo"><div class="mp"><b>7.580</b><span>caras</span><em>recortes de 64×64 en gris, con su espejo</em></div><i class="mar"></i><div class="mp"><b>54.318</b><span>fondos</span><em>23.999 al azar y 30.319 difíciles</em></div><i class="mar"></i><div class="mp"><b>1.764</b><span>números</span><em>HOG de cada recorte</em></div><i class="mar"></i><div class="mp"><b>SVM</b><span>lineal</span><em>C = 0,01, 2 rondas de minado</em></div></div>
-      <div class="mfin"><span class="mtag">Resultado</span><div class="mchips"><span>dlib solo <b>0,725</b></span><span>HOG + SVM solo <b>0,523</b></span></div><p>No supera a dlib: queda como una fuente más.</p></div></div>
-    <div class="mlane"><div class="mcab"><h3>Cascada LBP propia</h3><p>Mira contrastes de claro y oscuro entre bloques. Aguanta cambios de luz y es rápida.</p></div>
-      <div class="mflujo"><div class="mp"><b>8.000</b><span>caras</span><em>ventanas de 24×24, con su espejo</em></div><i class="mar"></i><div class="mp"><b>26.999</b><span>fondos</span><em>al azar, más los minados en cada etapa</em></div><i class="mar"></i><div class="mp"><b>8.464</b><span>rasgos posibles</span><em>MB-LBP con imagen integral</em></div><i class="mar"></i><div class="mp"><b>Etapas</b><span>AdaBoost</span><em>cierra al pasar 99,5 % de caras y la mitad de fondos</em></div></div>
-      <div class="mfin"><span class="mtag">Resultado</span><div class="mchips"><span><b>18</b> etapas</span><span><b>516</b> rasgos elegidos de 8.464</span></div></div></div>
-  </div>
-  <aside class="notas"><h3>Notas para quien expone</h3>
-    <p>Datos de entrenamiento: el HOG + SVM usó 3.000 imágenes de train y 1.500 más para minar errores; la cascada LBP usó las mismas 4.500 imágenes de train. El minado de negativos difíciles: se corre el detector sobre otras fotos y sus errores se agregan como fondos. En la segunda ronda casi no aparecían errores nuevos. En la cascada, quedarse con 516 de 8.464 rasgos es selección de características.</p></aside>
-</section>
 
 <section class="tab" id="tab-arq-hog" data-grupo="Detector de rostros" data-titulo="Arquitectura del HOG + SVM">
   <!-- PARTE DE: [nombre] · ~1 min -->
