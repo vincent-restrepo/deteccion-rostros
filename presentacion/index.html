@@ -380,12 +380,8 @@ table.mc td[style*="0.9)"]{color:#14301F!important;font-weight:700}
     <div class="capa"><span class="nro">4</span><div class="barritas"><i style="height:40%"></i><i style="height:80%"></i><i style="height:25%"></i><i style="height:95%"></i><i style="height:55%"></i><i style="height:35%"></i><i style="height:85%"></i><i style="height:50%"></i></div><b>Vector</b><span>1.764 números por recorte</span></div>
     <div class="capa oscura"><span class="nro">5</span><div class="frontera"></div><b>SVM lineal</b><span>puntaje = w x + b</span></div>
   </div>
-  <div class="dos">
-    <div><h3>Entrenamiento</h3><div class="stats"><div><b>7.580</b><span>caras con su espejo</span></div><div><b>54.318</b><span>fondos, 30.319 difíciles</span></div><div><b>C = 0,01</b><span>LinearSVC</span></div><div><b>2</b><span>rondas de minado</span></div></div></div>
-    <div><h3>Al detectar en una foto</h3><div class="stats"><div><b>1,05</b><span>escala de la pirámide</span></div><div><b>8 px</b><span>paso de la ventana</span></div><div><b>menos 0,5</b><span>umbral permisivo</span></div><div><b>15</b><span>mejores cajas</span></div></div></div>
-  </div>
   <aside class="notas"><h3>Notas para quien expone</h3>
-    <p>Bloques de 2x2 celdas normalizados: 7x7 bloques dan 1.764 números. El umbral es bajo a propósito porque el clasificador final filtra después.</p></aside>
+    <p>Bloques de 2x2 celdas normalizados: 7x7 bloques dan 1.764 números. Entrenamiento: 7.580 caras con su espejo y 54.318 fondos (30.319 difíciles), LinearSVC con C = 0,01 y 2 rondas de minado. Al detectar en una foto: escala de la pirámide 1,05, paso de la ventana de 8 px, umbral permisivo de menos 0,5 y las 15 mejores cajas. El umbral es bajo a propósito porque el clasificador final filtra después.</p></aside>
 </section>
 
 <section class="tab" id="tab-arq-lbp" data-grupo="Detector de rostros" data-titulo="Arquitectura de la cascada LBP">

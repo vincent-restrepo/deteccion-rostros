@@ -247,3 +247,4 @@
 - 2026-12-11 23:55 — «De dónde sale cada modelo»: se agrega la técnica a cada preentrenado (HOG + SVM para dlib; Viola-Jones + AdaBoost para las dos Haar).
 - 2026-12-12 00:00 — «De dónde sale cada modelo»: se quitan LFW, Intel y Princeton de los recuadros de los preentrenados (el origen queda en las notas de quien expone).
 - 2026-12-12 00:10 — Matriz del detector en la presentación: cada casilla dice qué es (encontradas, perdidas, falsas alarmas, bien descartadas) y se agrega la línea «Encuentra 1.324 de 1.772 caras (75 %)». Siguen las cifras del modelo de 4 fuentes; falta decidir si pasan a las del modelo final (1.374 de 1.776).
+- 2026-12-12 00:20 — Diapositiva 5/15 «Arquitectura del HOG + SVM propio»: se quitan los bloques «Entrenamiento» y «Al detectar en una foto»; sus cifras pasan a las notas de quien expone.
